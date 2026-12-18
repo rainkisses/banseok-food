@@ -53,12 +53,18 @@
   .meta b{color:var(--ink-2);font-weight:600}
 
   /* ---------- quick picks ---------- */
-  .quick{margin:34px 0 6px;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px 22px 10px;box-shadow:var(--shadow)}
+  .quick{margin:34px 0 6px;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px 22px 14px;box-shadow:var(--shadow)}
   .quick h2{font-size:19px;margin:0 0 4px;letter-spacing:-.02em}
-  .quick .sub{color:var(--ink-3);font-size:13.5px;margin:0 0 14px}
-  .quick-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px 28px}
-  .quick-item{display:flex;gap:12px;padding:11px 0;border-top:1px solid var(--line);align-items:baseline}
-  .quick-item .k{flex:none;width:104px;font-weight:700;font-size:14.5px;color:var(--green-deep)}
+  .quick .sub{color:var(--ink-3);font-size:13.5px;margin:0 0 6px}
+  .quick-regions{display:grid;grid-template-columns:repeat(3,1fr)}
+  .quick-region{padding:14px 22px 4px 0}
+  .quick-region + .quick-region{border-left:2px solid var(--line);padding-left:22px}
+  .quick-region-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px;padding-bottom:8px;border-bottom:2px solid var(--green)}
+  .quick-region-head .r{font-size:17px;font-weight:800;letter-spacing:-.02em}
+  .quick-region-head .note{color:var(--ink-3);font-size:12.5px;font-weight:600}
+  .quick-item{padding:9px 0;border-top:1px solid var(--line)}
+  .quick-item:first-of-type{border-top:0}
+  .quick-item .k{display:block;font-weight:700;font-size:13.5px;color:var(--green-deep);margin-bottom:2px}
   .quick-item .v{color:var(--ink-2);font-size:14.5px}
   .quick-item .v button{
     background:none;border:0;padding:2px 0;color:var(--ink);font-weight:600;font-size:14.5px;
@@ -80,7 +86,7 @@
   .rec-head{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
   .rec-name{background:none;border:0;padding:2px 0;color:var(--ink);font-weight:700;font-size:16.5px;text-align:left;min-height:28px}
   .rec-name:hover{color:var(--green-deep);text-decoration:underline;text-underline-offset:3px}
-  .rec-meta{color:var(--ink-3);font-size:12.5px;font-weight:600;white-space:nowrap}
+  .rec-meta{color:var(--ink-3);font-size:12.5px;font-weight:600;text-align:right;overflow-wrap:break-word}
   .rec-reason{margin:4px 0 0;color:var(--ink-2);font-size:13.5px}
   .rec-reason b{color:var(--green-deep)}
   @media (max-width:620px){ .rec-list{grid-template-columns:1fr} }
@@ -169,14 +175,14 @@
 
   @media (max-width:920px){
     .grid{grid-template-columns:repeat(2,1fr)}
-    .quick-grid{grid-template-columns:repeat(2,1fr)}
+    .quick-regions{grid-template-columns:1fr}
+    .quick-region{padding-right:0}
+    .quick-region + .quick-region{border-left:0;border-top:2px solid var(--line);padding-left:0;margin-top:10px}
   }
   @media (max-width:620px){
     .wrap{padding:0 16px}
     header{padding-top:30px}
     .grid{grid-template-columns:1fr}
-    .quick-grid{grid-template-columns:1fr}
-    .quick-item .k{width:96px}
     .search{flex:1 1 100%;order:2}
     .toolbar-row{gap:8px}
     .filter-btn{padding:8px 13px;font-size:14.5px}
@@ -186,22 +192,22 @@
 <body>
 <div class="wrap">
   <header>
-    <div class="station"><span class="badge" aria-hidden="true">1</span> 대전 1호선 반석역 · 신성동 · 대평리 인근</div>
-    <h1>지역·종목별로 추린<br /><span class="accent">맛집·카페 95곳</span></h1>
-    <p class="lede">통합 50곳이 아닙니다. 반석역·신성동·대평리 각 지역, 맛집과 카페·베이커리 각 종목마다 후기 기준을 통과한 곳만 남겼습니다. 개수를 맞추지 않아 지역·종목마다 수가 다릅니다.</p>
+    <div class="station"><span class="badge" aria-hidden="true">1</span> 대전 1호선 반석역 · 신성동(자운대 인근) · 대평리(세종 금남면)</div>
+    <h1>지역·종목별로 추린<br /><span class="accent">맛집·카페 91곳</span></h1>
+    <p class="lede">통합 50곳이 아닙니다. 반석역, 자운대 인근 신성동, 세종 금남면 대평리 각 지역과 맛집·카페·베이커리 각 종목마다 후기 기준을 통과한 곳만 남겼습니다. 연구소는 대전 유성구 수남동 236번지입니다. 개수를 맞추지 않아 지역·종목마다 수가 다릅니다.</p>
     <div class="meta">
       <span>작성일 <b>2026-12-18</b></span>
       <span>반석역 맛집 <b>45곳</b></span>
-      <span>신성동 맛집 <b>12곳</b> · 카페·베이커리 <b>12곳</b></span>
-      <span>대평리 맛집 <b>14곳</b> · 카페·베이커리 <b>12곳</b></span>
+      <span>신성동(자운대 인근) 맛집 <b>12곳</b> · 카페·베이커리 <b>12곳</b></span>
+      <span>대평리(세종 금남면) 맛집 <b>10곳</b> · 카페·베이커리 <b>12곳</b></span>
       <span>기준 미달은 <b>제외</b>, 확인 안 된 항목은 <b>확인 불가</b></span>
     </div>
   </header>
 
   <section class="quick" aria-labelledby="quick-title">
     <h2 id="quick-title">상황별 빠른 추천</h2>
-    <p class="sub">식당 이름을 누르면 아래 카드로 이동합니다.</p>
-    <div class="quick-grid" id="quick-grid"></div>
+    <p class="sub">지역으로 선을 그어 나눴습니다. 각 지역 안에서는 상황 기준으로만 골랐고, 괄호 안은 추천메뉴입니다. 이름을 누르면 아래 카드로 이동합니다.</p>
+    <div class="quick-regions" id="quick-grid"></div>
   </section>
 
   <section class="finder" aria-labelledby="finder-title">
@@ -245,7 +251,7 @@
       <li><b>기준</b> · 네이버 방문자 평점 4.5 이상+리뷰 100건 이상, 또는 4.7 이상+50건 이상, 또는 다이닝코드·구글·맛플·캐치테이블 등 타 플랫폼 평점 4.3 이상+평가 30건 이상의 준하는 근거가 있는 곳만 남겼습니다. 추천메뉴·가격 확인이 안 되는 곳과 흔한 전국 프랜차이즈는 제외했습니다.</li>
       <li><b>개수</b> · 지역·종목마다 기준을 통과한 만큼만 있어 수가 다릅니다. 50곳 같은 숫자에 맞추지 않았습니다.</li>
       <li><b>반석역</b> · 카페·디저트 성격의 곳(라다크·소로소로 등)은 반석역 맛집 목록 안에 함께 넣었습니다. 카페·베이커리를 별도 종목으로 나눈 것은 신성동·대평리입니다.</li>
-      <li><b>대평리</b> · 국방과학연구소 인근 대동 일대(대동 중심+자양·신흥·소제동) 범위입니다. 세종 금남면 대평리가 아닙니다.</li>
+      <li><b>지역 기준</b> · 연구소는 대전 유성구 수남동 236번지입니다. 신성동은 자운대 인근, 대평리는 세종 금남면 대평리 인근(용포리·대평시장·발산리·성덕리·호탄리·용담리·부용리 등 금남면 일대)입니다. 대전 동구 대동 일대와 세종 신도시 대평동은 아닙니다. 대평리에서 순수 베이커리(빵집) 중 기준을 통과한 곳은 없었습니다.</li>
       <li>평점·리뷰 수는 출처마다 다릅니다. 카드마다 후기 근거와 출처 링크를 함께 적었으니, 절대 비교보다는 리뷰 수와 함께 보세요.</li>
     </ul>
     <p class="warn"><b>방문 전 확인</b> · 가격과 영업시간은 바뀔 수 있으니, 가기 전에 한 번 확인하세요.</p>
@@ -1437,295 +1443,220 @@ var PLACES = [
     ]
   },
   {
-    "name": "비범",
+    "name": "용포호랑이칼국수",
     "region": "대평리",
     "kind": "맛집",
-    "cat": "퓨전 한식·수육",
-    "menu": "비범 크림 튀김 수육, 미소 된장 항정 수육, 아보카도육회비빔밥",
-    "price": "수육 29,800~35,000원, 육회비빔밥 14,500원",
-    "hours": "매일 11:30–21:00",
-    "evidence": "네이버 평점 <b>4.88</b>, 방문자 리뷰 4,742",
+    "cat": "한식·칼국수",
+    "menu": "닭칼국수, 조개부추칼국수(2인 이상), 眞콩국수",
+    "price": "각 9,000원",
+    "hours": "월–토 11:00–21:00, 브레이크 15:00–16:30, 일 휴무",
+    "evidence": "네이버 평점 <b>4.89</b>, 방문자 리뷰 1,925건",
     "tags": [
-      "데이트",
-      "모임",
-      "가족"
-    ],
-    "src": [
-      [
-        "출처 보기",
-        "https://daejeon.ferrorium.com/p/food/1617575885"
-      ]
-    ]
-  },
-  {
-    "name": "한밭대가",
-    "region": "대평리",
-    "kind": "맛집",
-    "cat": "한식·백숙·삼계탕",
-    "menu": "얼큰전복칼국수, 흑미전복삼계탕, 토종옻닭",
-    "price": "칼국수 15,000원, 삼계탕 22,000원, 옻닭 60,000원",
-    "hours": "월–토 11:00–21:00, 일 휴무",
-    "evidence": "네이버 평점 <b>4.63</b>, 방문자 리뷰 530",
-    "tags": [
+      "가성비",
       "가족",
-      "보양",
       "모임"
     ],
     "src": [
       [
         "출처 보기",
-        "https://daejeon.ferrorium.com/p/food/480527088"
+        "https://eatrank.co.kr/%EB%A7%A4%EC%9E%A5/%EC%9A%A9%ED%8F%AC%ED%98%B8%EB%9E%91%EC%9D%B4%EC%B9%BC%EA%B5%AD%EC%88%98"
       ]
     ]
   },
   {
-    "name": "맛좋은선지해장국",
+    "name": "밀밭길",
     "region": "대평리",
     "kind": "맛집",
-    "cat": "한식·해장국",
-    "menu": "양선지해장국, 황태해장국, 사골순대국밥",
-    "price": "각 9,000원",
-    "hours": "매일 09:00–20:00, 브레이크 15:00–17:00(주말 14:30–17:00)",
-    "evidence": "네이버 평점 <b>4.57</b>, 방문자 리뷰 689",
+    "cat": "한식·고기국수·국밥",
+    "menu": "고기국수, 고기 비빔국수, 고기국밥",
+    "price": "각 10,000원, 특/곱빼기 11,000원",
+    "hours": "화–일 10:30–20:00, 월 휴무",
+    "evidence": "네이버 평점 <b>4.92</b>, 방문자 리뷰 155건",
     "tags": [
-      "해장",
       "혼밥",
-      "든든한 점심"
+      "가성비",
+      "해장"
     ],
     "src": [
       [
         "출처 보기",
-        "https://reviewade.com/restaurant/628"
+        "https://eatrank.co.kr/%EB%A7%A4%EC%9E%A5/%EB%B0%80%EB%B0%AD%EA%B8%B8"
       ]
     ]
   },
   {
-    "name": "낮밤",
+    "name": "충남순대",
     "region": "대평리",
     "kind": "맛집",
-    "cat": "한식·제육·찌개 백반",
-    "menu": "제육덮밥+찌개 세트, 제육볶음+찌개 세트",
-    "price": "덮밥세트 12,900원, 볶음세트 16,500원",
-    "hours": "월–금 11:00–익일 02:00, 토 18:00–익일 02:00, 일 휴무",
-    "evidence": "네이버 평점 <b>4.90</b>, 방문자 리뷰 68",
+    "cat": "한식·순대·순댓국",
+    "menu": "순대국밥, 순대국밥(특), 뼈다귀 해장국",
+    "price": "10,000원 / 11,000원 / 11,000원",
+    "hours": "월–금 09:30–20:00(브레이크 14:00–16:30), 토 09:30–14:00, 일 휴무",
+    "evidence": "구글 평점 <b>4.4</b>, 평가 861건으로 타 플랫폼 기준 통과. 네이버 <b>4.45</b>·2,529건은 네이버 기준 미달",
     "tags": [
-      "점심",
-      "저녁 술자리",
+      "해장",
+      "혼밥",
       "가성비"
     ],
     "src": [
       [
         "출처 보기",
-        "https://daejeon.ferrorium.com/p/food/1611735512"
+        "https://exa.ai/library/place/jwbrxm75xbn"
+      ],
+      [
+        "출처 보기 2",
+        "https://eatrank.co.kr/%EB%A7%A4%EC%9E%A5/%EC%B6%A9%EB%82%A8%EC%88%9C%EB%8C%80"
       ]
     ]
   },
   {
-    "name": "복짬뽕",
+    "name": "물맷돌한우곰탕",
     "region": "대평리",
     "kind": "맛집",
-    "cat": "중식·짬뽕 전문",
-    "menu": "짬뽕, 매운짬뽕, 짜장면",
-    "price": "짜장 8,000원, 짬뽕 11,000원, 매운짬뽕 12,000원",
-    "hours": "화–일 11:00–20:00, 월 휴무",
-    "evidence": "네이버 평점 <b>4.86</b>, 방문자 리뷰 6,064",
+    "cat": "한식·곰탕·육개장",
+    "menu": "곰탕, 육개장, 갈비곰탕",
+    "price": "13,000원 / 13,000원 / 20,000원",
+    "hours": "월–토 09:00–21:00, 일 휴무(출처별 시작시간 09:00/09:30 상이)",
+    "evidence": "구글 평점 <b>4.4</b>, 평가 72건으로 타 플랫폼 기준 통과. 맛플 표기 네이버 <b>4.5</b>·373건도 확인",
     "tags": [
       "해장",
-      "매운맛",
-      "혼밥"
-    ],
-    "src": [
-      [
-        "출처 보기",
-        "https://daejeon.ferrorium.com/p/food/1934578617"
-      ]
-    ]
-  },
-  {
-    "name": "초미당 세번째",
-    "region": "대평리",
-    "kind": "맛집",
-    "cat": "일식·초밥",
-    "menu": "초미당 스페셜초밥 12pcs, 바라즈시, 가지초밥",
-    "price": "스페셜 23,000원, 바라즈시 18,000원, 초밥 18,000원",
-    "hours": "매일 11:30–21:00, 브레이크 14:30–17:30",
-    "evidence": "캐치테이블 평점 <b>4.5</b>, 리뷰 1,545 (네이버 방문자 리뷰 9,157건 별도 확인, 평점 미표기)",
-    "tags": [
-      "데이트",
       "가족",
-      "특별한 날"
+      "모임"
     ],
     "src": [
       [
         "출처 보기",
-        "https://www.catchtable.net/shop/chomidang3"
-      ]
-    ]
-  },
-  {
-    "name": "고담꽃대패 우송대본점",
-    "region": "대평리",
-    "kind": "맛집",
-    "cat": "고기·대패삼겹살",
-    "menu": "남다른 대패삼겹살",
-    "price": "5,500원",
-    "hours": "월–금 15:00–24:00, 토·일 12:00–24:00",
-    "evidence": "네이버 평점 <b>4.67</b>, 방문자 리뷰 488",
-    "tags": [
-      "가성비",
-      "모임",
-      "저녁 고기"
-    ],
-    "src": [
+        "https://matple.com/place-detail?id=wHvlFPPH"
+      ],
       [
-        "출처 보기",
-        "https://daejeon.ferrorium.com/p/food/37896386"
+        "출처 보기 2",
+        "https://restaurantguru.com/%EB%AC%BC%EB%A7%B7%EB%8F%8C%ED%95%9C%EC%9A%B0%EA%B3%B0%ED%83%95-Yeongi-gun"
       ]
     ]
   },
   {
-    "name": "대복삼겹 우송대점",
+    "name": "황금옻닭",
     "region": "대평리",
     "kind": "맛집",
-    "cat": "고기·삼겹살",
-    "menu": "돼지한판, 대패삼겹살",
-    "price": "돼지한판 39,000원, 대패삼겹살 4,300원",
-    "hours": "매일 00:00–24:00, 브레이크 09:00–11:00",
-    "evidence": "네이버 평점 <b>4.68</b>, 방문자 리뷰 242",
-    "tags": [
-      "회식",
-      "단체",
-      "늦은 저녁"
-    ],
-    "src": [
-      [
-        "출처 보기",
-        "https://xn--299ayyj02d.com/%EB%A7%A4%EC%9E%A5/%EB%8C%80%EB%B3%B5%EC%82%BC%EA%B2%B9-%EC%9A%B0%EC%86%A1%EB%8C%80%EC%A0%90"
-      ]
-    ]
-  },
-  {
-    "name": "브라더화로구이 대동점",
-    "region": "대평리",
-    "kind": "맛집",
-    "cat": "고기·화로구이·삼겹살",
-    "menu": "브라더삼겹한판(600g), 브라더한판(480g)",
-    "price": "한판 33,000~45,000원",
-    "hours": "월–금 16:00–23:00, 토·일 12:00–23:00",
-    "evidence": "네이버 평점 <b>4.86</b>, 방문자 리뷰 346",
-    "tags": [
-      "모임",
-      "가족",
-      "저녁 고기"
-    ],
-    "src": [
-      [
-        "출처 보기",
-        "https://daejeon.ferrorium.com/p/food/2052556045"
-      ]
-    ]
-  },
-  {
-    "name": "한양고깃집 대동점",
-    "region": "대평리",
-    "kind": "맛집",
-    "cat": "고기·약돌삼겹살·목살",
-    "menu": "약돌생삼겹살, 약돌생목살, 부대찌개",
-    "price": "삼겹살·목살 각 16,000원, 부대찌개 11,000원",
-    "hours": "월–목 11:30–22:30, 금–일 12:00–22:30",
-    "evidence": "네이버 평점 <b>4.58</b>, 방문자 리뷰 322",
+    "cat": "한식·옻닭·백숙",
+    "menu": "황금옻닭, 한방백숙, 닭볶음탕",
+    "price": "황금옻닭 60,000원(2025-08 후기 기준)",
+    "hours": "확인 불가(출처 간 영업시간·휴무일 상이)",
+    "evidence": "구글 평점 <b>4.7</b>, 평가 52건으로 타 플랫폼 기준 통과",
     "tags": [
       "가족",
       "모임",
-      "점심 고기"
+      "몸보신"
     ],
     "src": [
       [
         "출처 보기",
-        "https://xn--299ayyj02d.com/%EB%A7%A4%EC%9E%A5/%ED%95%9C%EC%96%91%EA%B3%A0%EA%B9%83%EC%A7%91-%EB%8C%80%EB%8F%99%EC%A0%90"
+        "https://exa.ai/library/place/g1gkmfrlh2h"
       ]
     ]
   },
   {
-    "name": "대전버거",
+    "name": "세종옥",
     "region": "대평리",
     "kind": "맛집",
-    "cat": "양식·수제버거",
-    "menu": "대전버거, 대전엑스포버거, 더블패티버거",
-    "price": "11,900~14,900원",
-    "hours": "수–일 11:00–20:50, 월·화 휴무",
-    "evidence": "네이버 평점 <b>4.64</b>, 방문자 리뷰 311",
+    "cat": "한식·한정식",
+    "menu": "간장꽃게장 정식, 보리굴비정식",
+    "price": "간장꽃게장 정식 38,000원",
+    "hours": "매일 11:30–21:30, 브레이크 14:30–17:30, 비정기 휴무 안내",
+    "evidence": "맛플 통합 평점 <b>4.4</b>, 리뷰 184건으로 타 플랫폼 기준 통과. 네이버 단독 <b>4.4</b>·157건은 네이버 기준 미달",
     "tags": [
-      "데이트",
-      "가벼운 점심"
-    ],
-    "src": [
-      [
-        "출처 보기",
-        "https://daejeon.ferrorium.com/p/food/1361327777"
-      ]
-    ]
-  },
-  {
-    "name": "홀스타코 소제",
-    "region": "대평리",
-    "kind": "맛집",
-    "cat": "양식·멕시코·타코",
-    "menu": "비리아타코, 비리아 부리또, 부리또세트",
-    "price": "타코 5,400원, 부리또 11,300원, 세트 31,000원",
-    "hours": "화–일 11:30–20:00, 월 휴무",
-    "evidence": "네이버 평점 <b>4.91</b>, 방문자 리뷰 2,547",
-    "tags": [
-      "데이트",
-      "가성비",
-      "혼밥"
-    ],
-    "src": [
-      [
-        "출처 보기",
-        "https://daejeon.ferrorium.com/p/food/1698780244"
-      ]
-    ]
-  },
-  {
-    "name": "치앙마이방콕",
-    "region": "대평리",
-    "kind": "맛집",
-    "cat": "태국음식",
-    "menu": "팟 카파오 무쌉, 쉬림프 팟타이, 푸팟퐁커리",
-    "price": "15,000~38,000원",
-    "hours": "매일 11:30–21:00",
-    "evidence": "네이버 평점 <b>4.60</b>, 방문자 리뷰 3,466",
-    "tags": [
-      "데이트",
+      "가족",
       "모임",
-      "특별한 날"
+      "회식"
     ],
     "src": [
       [
         "출처 보기",
-        "https://daejeon.ferrorium.com/p/food/1364238250"
+        "https://matple.com/place-detail?id=ccJgwmm1"
       ]
     ]
   },
   {
-    "name": "끄앙반",
+    "name": "피제리아무로",
     "region": "대평리",
     "kind": "맛집",
-    "cat": "태국음식·쌀국수",
-    "menu": "푸팟퐁커리, 에그 쉬림프 팟타이, 얼큰 대창 쌀국수",
-    "price": "10,500~19,900원",
+    "cat": "양식·화덕피자·파스타",
+    "menu": "나폴리 전통 스트라치아텔라, 진한 만조스테이크 크림파스타, 프리미엄 우드파이어 스테이크",
+    "price": "25,000원 / 23,000원 / 48,000원",
+    "hours": "매일 11:00–21:30, 브레이크 15:00–17:00",
+    "evidence": "네이버 평점 <b>4.89</b>, 방문자 리뷰 3,216건",
+    "tags": [
+      "가족",
+      "모임",
+      "데이트"
+    ],
+    "src": [
+      [
+        "출처 보기",
+        "https://eatrank.co.kr/%EB%A7%A4%EC%9E%A5/%ED%94%BC%EC%A0%9C%EB%A6%AC%EC%95%84%EB%AC%B4%EB%A1%9C"
+      ]
+    ]
+  },
+  {
+    "name": "브리오",
+    "region": "대평리",
+    "kind": "맛집",
+    "cat": "양식·브런치·파스타",
+    "menu": "참나물 파스타, 화이트라구파스타, 한우채끝스테이크",
+    "price": "19,000원 / 19,000원 / 50,000원",
+    "hours": "월–금 09:30–20:30, 토·일 10:00–20:30, 브레이크 15:00–17:00",
+    "evidence": "네이버 평점 <b>4.85</b>, 방문자 리뷰 8,365건",
+    "tags": [
+      "가족",
+      "모임",
+      "데이트"
+    ],
+    "src": [
+      [
+        "출처 보기",
+        "https://eatrank.co.kr/%EB%A7%A4%EC%9E%A5/%EB%B8%8C%EB%A6%AC%EC%98%A4"
+      ]
+    ]
+  },
+  {
+    "name": "덴스모크",
+    "region": "대평리",
+    "kind": "맛집",
+    "cat": "양식·텍사스 바베큐",
+    "menu": "2인 플래터, 3인 플래터",
+    "price": "59,900원 / 89,400원",
+    "hours": "월·수–일 11:30–21:00, 브레이크 15:00–17:00, 화 휴무",
+    "evidence": "네이버 평점 <b>4.87</b>, 방문자 리뷰 2,963건",
+    "tags": [
+      "가족",
+      "모임",
+      "회식"
+    ],
+    "src": [
+      [
+        "출처 보기",
+        "https://eatrank.co.kr/%EB%A7%A4%EC%9E%A5/%EB%8D%B4%EC%8A%A4%EB%AA%A8%ED%81%AC"
+      ]
+    ]
+  },
+  {
+    "name": "초정약수식당",
+    "region": "대평리",
+    "kind": "맛집",
+    "cat": "한식·닭백숙",
+    "menu": "능이한방백숙, 토종닭 한방백숙, 토종닭볶음탕",
+    "price": "75,000원 / 65,000원 / 60,000원",
     "hours": "매일 11:00–21:00",
-    "evidence": "네이버 평점 <b>4.91</b>, 방문자 리뷰 2,972",
+    "evidence": "맛플 통합 평점 <b>4.5</b>, 리뷰 111건으로 타 플랫폼 기준 통과. 구글 단독 <b>4.2</b>·47건은 미달",
     "tags": [
-      "가성비",
-      "데이트",
-      "혼밥"
+      "가족",
+      "모임",
+      "몸보신"
     ],
     "src": [
       [
         "출처 보기",
-        "https://daejeon.ferrorium.com/p/food/1221806408"
+        "https://matple.com/area/%EC%84%B8%EC%A2%85/%EA%B8%88%EB%82%A8%EB%A9%B4/c/%ED%95%9C%EC%8B%9D"
       ]
     ]
   },
@@ -1981,118 +1912,14 @@ var PLACES = [
     ]
   },
   {
-    "name": "사잇길 디저트카페",
-    "region": "대평리",
-    "kind": "카페·베이커리",
-    "cat": "디저트카페",
-    "menu": "시그니처 푸딩파르페, 티라미수 타르트",
-    "price": "3,500~9,500원 (푸딩파르페 9,500원)",
-    "hours": "월~금 11:00~20:30, 토·일 12:00~20:30",
-    "evidence": "네이버 평점 <b>4.90</b>, 리뷰 291",
-    "tags": [
-      "작업",
-      "모임",
-      "포장"
-    ],
-    "src": [
-      [
-        "출처 보기",
-        "https://hamgae.com/place/40574/%EC%82%AC%EC%9E%87%EA%B8%B8-%EB%94%94%EC%A0%80%ED%8A%B4%EC%B9%B4%ED%8E%98/"
-      ]
-    ]
-  },
-  {
-    "name": "톤블랙로스터스",
-    "region": "대평리",
-    "kind": "카페·베이커리",
-    "cat": "로스터리 카페",
-    "menu": "아메리카노A(웰-밸런스), 아메리카노B(산도·플레이버), 스페셜티 핸드드립",
-    "price": "4,000~6,000원 (아메리카노A 4,000원, B 5,000원, 핸드드립 가격 변동)",
-    "hours": "매일 11:00~24:00",
-    "evidence": "네이버 평점 <b>4.61</b>, 방문자 리뷰 304",
-    "tags": [
-      "작업",
-      "데이트",
-      "혼카페",
-      "늦게까지"
-    ],
-    "src": [
-      [
-        "출처 보기",
-        "https://daejeon.ferrorium.com/p/food/1077955028"
-      ]
-    ]
-  },
-  {
-    "name": "마드몽",
+    "name": "히피",
     "region": "대평리",
     "kind": "카페·베이커리",
     "cat": "카페·디저트",
-    "menu": "몽이 라떼 슈페너, 바스크 치즈 케이크",
-    "price": "5,500~6,500원 (바스크 치즈 케이크·몽이 라떼 슈페너 각 6,000원)",
-    "hours": "목 휴무, 그 외 10:00~22:00",
-    "evidence": "네이버 평점 <b>4.96</b>, 방문자 리뷰 762",
-    "tags": [
-      "데이트",
-      "모임"
-    ],
-    "src": [
-      [
-        "출처 보기",
-        "https://daejeon.ferrorium.com/p/cafe/1126582751"
-      ]
-    ]
-  },
-  {
-    "name": "디카페",
-    "region": "대평리",
-    "kind": "카페·베이커리",
-    "cat": "쌀빵·디저트 카페",
-    "menu": "쌀소금빵, 고구마쌀빵",
-    "price": "쌀소금빵 3,000원~, 고구마쌀빵 3,000원~",
-    "hours": "09:00~19:30, 일 휴무, 월 12:00 오픈(복지관 강의)",
-    "evidence": "당근 평점 <b>4.9</b>, 후기 59 (<b>4.7</b> 이상+50건 이상에 준함)",
-    "tags": [
-      "포장",
-      "예약",
-      "선물"
-    ],
-    "src": [
-      [
-        "출처 보기",
-        "https://www.daangn.com/kr/local-profile/%EB%94%94%EC%B9%B4%ED%8E%98-v5n4ng98xfs6/"
-      ]
-    ]
-  },
-  {
-    "name": "빵 한모금",
-    "region": "대평리",
-    "kind": "카페·베이커리",
-    "cat": "베이커리 카페",
-    "menu": "크로와상, 미트파이, 소금빵",
-    "price": "2,700~5,500원 (크로와상 3,300원~, 미트파이 5,000원~, 소금빵 2,700원)",
-    "hours": "10:00~20:00",
-    "evidence": "당근 평점 <b>4.9</b>, 후기 59 (<b>4.7</b> 이상+50건 이상에 준함)",
-    "tags": [
-      "포장",
-      "예약"
-    ],
-    "src": [
-      [
-        "출처 보기",
-        "https://www.daangn.com/kr/local-profile/%EB%B9%B5-%ED%95%9C%EB%AA%A8%EA%B8%88-6336nsyvcigx/"
-      ]
-    ]
-  },
-  {
-    "name": "베이커리킥",
-    "region": "대평리",
-    "kind": "카페·베이커리",
-    "cat": "베이커리 카페",
-    "menu": "핑크 솔트크림 라떼, 명란 매쉬드포테이토 소금빵, 과일산도",
-    "price": "2,800~6,000원 (핑크 솔트크림 라떼 6,000원, 아메리카노 4,000원)",
-    "hours": "매일 11:00~20:30",
-    "evidence": "네이버 평점 <b>4.61</b>, 방문자 리뷰 167",
+    "menu": "히피산도, 꿀배티, 딸기레어치즈케이크",
+    "price": "음료 4,000–7,000원, 디저트 7,500–8,500원",
+    "hours": "월–토 11:00–18:00, 일 휴무",
+    "evidence": "네이버 평점 <b>4.90</b>, 리뷰 187건 (2026-11-21 기준)",
     "tags": [
       "데이트",
       "포장"
@@ -2100,80 +1927,40 @@ var PLACES = [
     "src": [
       [
         "출처 보기",
-        "https://daejeon.ferrorium.com/p/cafe/2032242378"
+        "https://hamgae.com/place/70112/%ED%9E%88%ED%94%BC/"
       ]
     ]
   },
   {
-    "name": "카페사소한",
+    "name": "카페 시유재 세종금남본점",
     "region": "대평리",
     "kind": "카페·베이커리",
-    "cat": "카페·디저트",
-    "menu": "화로당고 3개, 우유커피, 사소한 인절미라떼",
-    "price": "4,600~12,000원 (화로당고 3개 7,800원, 우유커피 5,600원)",
-    "hours": "월·목~토 11:30~21:00, 화·수·일 11:30~18:30 (출처 상이)",
-    "evidence": "네이버 평점 <b>4.75</b>, 리뷰 230",
+    "cat": "카페·디저트·브런치",
+    "menu": "프렌치토스트(브리오슈/제철과일), 프렌치토스트(클래식), 시유크림라떼",
+    "price": "음료 4,500–6,500원, 브런치 9,000–17,500원",
+    "hours": "월–금 09:30–18:00, 토·일 12:00–18:00",
+    "evidence": "네이버 평점 <b>4.91</b>, 방문자 리뷰 524건 (2026-10-13 조회)",
     "tags": [
       "데이트",
-      "혼카페"
-    ],
-    "src": [
-      [
-        "출처 보기",
-        "https://reviewade.com/restaurant/3064"
-      ]
-    ]
-  },
-  {
-    "name": "여기소제",
-    "region": "대평리",
-    "kind": "카페·베이커리",
-    "cat": "카페·디저트",
-    "menu": "말차크림라떼, 아인슈페너",
-    "price": "6,500~7,000원 (말차크림라떼 7,000원, 아인슈페너 6,800원)",
-    "hours": "매일 11:30~22:00",
-    "evidence": "네이버 평점 <b>4.62</b>, 방문자 리뷰 651",
-    "tags": [
-      "데이트",
+      "아침",
       "모임"
     ],
     "src": [
       [
         "출처 보기",
-        "https://daejeon.ferrorium.com/p/cafe/1661978498"
+        "https://eatrank.co.kr/%EB%A7%A4%EC%9E%A5/%EC%B9%B4%ED%8E%98-%EC%8B%9C%EC%9C%A0%EC%9E%AC-%EC%84%B8%EC%A2%85%EA%B8%88%EB%82%A8%EB%B3%B8%EC%A0%90"
       ]
     ]
   },
   {
-    "name": "유어메이",
+    "name": "가배서림",
     "region": "대평리",
     "kind": "카페·베이커리",
-    "cat": "카페·디저트",
-    "menu": "옥수수크림 라떼, 레몬 파운드 케이크",
-    "price": "4,500~6,300원 (옥수수크림 라떼 6,300원, 레몬 파운드 케이크 5,800원)",
-    "hours": "월 휴무, 화~토 12:00~19:00, 일 10:00~17:00",
-    "evidence": "네이버 평점 <b>4.95</b>, 방문자 리뷰 67",
-    "tags": [
-      "작업",
-      "데이트",
-      "모임"
-    ],
-    "src": [
-      [
-        "출처 보기",
-        "https://daejeon.ferrorium.com/p/cafe/2051177335"
-      ]
-    ]
-  },
-  {
-    "name": "챔프스페이스 커피로스터스",
-    "region": "대평리",
-    "kind": "카페·베이커리",
-    "cat": "카페·디저트/로스터리",
-    "menu": "트로피레이어, 챔스 크림 탑, 아메리카노",
-    "price": "5,300~10,500원 (트로피레이어 10,500원, 챔스 크림 탑 7,300원, 아메리카노 5,300원)",
-    "hours": "매일 11:00~21:00",
-    "evidence": "네이버 평점 <b>4.59</b>, 리뷰 7,214 (대전한콕 방문자 리뷰 7,399)",
+    "cat": "카페·디저트(도넛)·브런치",
+    "menu": "바질 에그 베네딕트, 수제 순우유 도넛, 인절미 크림 가배",
+    "price": "도넛 4,800원, 브런치 18,000–21,000원",
+    "hours": "매일 10:00–22:00(타 출처는 19:00/20:00 마감으로 상이, 확인 필요)",
+    "evidence": "네이버 평점 <b>4.7</b>, 방문자 리뷰 2,030건 (2026-10-13 조회)",
     "tags": [
       "데이트",
       "모임",
@@ -2182,71 +1969,229 @@ var PLACES = [
     "src": [
       [
         "출처 보기",
-        "https://reviewade.com/restaurant/1274"
-      ],
-      [
-        "출처 보기 2",
-        "https://daejeon.ferrorium.com/p/cafe/1303922193"
+        "https://eatrank.co.kr/%EB%A7%A4%EC%9E%A5/%EA%B0%80%EB%B0%B0%EC%84%9C%EB%A6%BC"
       ]
     ]
   },
   {
-    "name": "킷사코오리",
+    "name": "카페용담 세종본점",
     "region": "대평리",
     "kind": "카페·베이커리",
-    "cat": "카페·디저트",
-    "menu": "푸딩빙수, 미니 화로 당고, 핸드드립커피",
-    "price": "5,500~18,900원 (푸딩빙수 17,900원, 미니 화로 당고 10,000원, 핸드드립커피 5,500원)",
-    "hours": "월·화 휴무, 수·목 12:30~19:00, 금 12:00~19:00, 토·일 12:00~19:30",
-    "evidence": "네이버 평점 <b>4.91</b>, 방문자 리뷰 2,698",
+    "cat": "카페·디저트(빙수)",
+    "menu": "신선로 전통빙수, 신선로 망고빙수, 가래떡츄러스",
+    "price": "음료 5,500–7,500원, 빙수 16,000–19,000원",
+    "hours": "월–금 11:00–19:00, 토·일 11:00–20:00",
+    "evidence": "네이버 평점 <b>4.55</b>, 리뷰 1,931건 (2026-12-11 기준)",
     "tags": [
       "데이트",
-      "혼카페"
+      "모임"
     ],
     "src": [
       [
         "출처 보기",
-        "https://daejeon.ferrorium.com/soje/food"
-      ],
-      [
-        "출처 보기 2",
-        "https://www.diningcode.com/profile.php?rid=ckEHPOHKd5lP"
+        "https://hamgae.com/place/41216/%EC%B9%B4%ED%8E%98%EC%9A%A9%EB%8B%B4-%EC%84%B8%EC%A2%88%EB%B3%B8%EC%A0%90/"
       ]
     ]
   },
   {
-    "name": "카페베르데",
+    "name": "이룰",
+    "region": "대평리",
+    "kind": "카페·베이커리",
+    "cat": "브런치카페",
+    "menu": "오믈렛 브런치, 통다리살브런치, 흑임자라떼",
+    "price": "음료 7,000–7,500원, 브런치 14,800–17,800원",
+    "hours": "매일 10:30–18:00 (브런치 시간 10:30–15:00 병기)",
+    "evidence": "네이버 평점 <b>4.8</b>, 방문자 리뷰 2,516건 (2026-10-13 조회)",
+    "tags": [
+      "데이트",
+      "모임"
+    ],
+    "src": [
+      [
+        "출처 보기",
+        "https://eatrank.co.kr/%EB%A7%A4%EC%9E%A5/%EC%9D%B4%EB%A3%B0"
+      ]
+    ]
+  },
+  {
+    "name": "나만,봄 카페",
     "region": "대평리",
     "kind": "카페·베이커리",
     "cat": "카페·디저트",
-    "menu": "흑임자크림라떼, 아인슈페너라떼, 애플유자티",
-    "price": "5,000~6,500원 (흑임자크림라떼·아인슈페너라떼 각 6,500원, 아이스아메리카노 5,000원)",
-    "hours": "월~금 11:00~20:00, 토·일 12:00~21:00",
-    "evidence": "네이버 평점 <b>4.80</b>, 방문자 리뷰 110",
+    "menu": "아메리카노+소금빵, 코코넛 드립커피",
+    "price": "6,000–7,000원",
+    "hours": "월–금 11:00–17:00, 토·일 10:00–20:00",
+    "evidence": "네이버 평점 <b>4.77</b>, 방문자 리뷰 358건 (2026-11-15 기준)",
     "tags": [
       "데이트",
+      "모임"
+    ],
+    "src": [
+      [
+        "출처 보기",
+        "https://hamgae.com/place/41210/%EB%82%98%EB%A7%8C%EB%B4%84-%EC%B9%B4%ED%8E%98/"
+      ]
+    ]
+  },
+  {
+    "name": "카페리즌",
+    "region": "대평리",
+    "kind": "카페·베이커리",
+    "cat": "카페·디저트·브런치",
+    "menu": "글루텐프리 바스크 치즈케이크, 리즌 깜빠뉴",
+    "price": "디저트 7,000–9,000원, 브런치 16,000–30,000원",
+    "hours": "화–토 11:00–18:00, 일·월 휴무",
+    "evidence": "맛플 종합 평점 <b>4.4</b>, 리뷰 506건으로 통과 (네이버 단독 <b>4.38</b>·396건은 미달)",
+    "tags": [
+      "데이트",
+      "모임"
+    ],
+    "src": [
+      [
+        "출처 보기",
+        "https://matple.com/place-detail?id=fYTKhqM7"
+      ]
+    ]
+  },
+  {
+    "name": "라무즈",
+    "region": "대평리",
+    "kind": "카페·베이커리",
+    "cat": "카페·브런치·디저트",
+    "menu": "젤라또슈페너, 이탈리안크로플, 라무즈브런치",
+    "price": "음료 4,500–7,500원, 크로플·브런치 8,900–14,900원",
+    "hours": "매일 10:30–22:00",
+    "evidence": "구글 평점 <b>4.5</b>, 평가 82건 (다이닝코드 <b>4.1</b>·6건은 미달)",
+    "tags": [
+      "데이트",
+      "모임"
+    ],
+    "src": [
+      [
+        "출처 보기",
+        "https://www.diningcode.com/profile.php?rid=QlQtGN1dl3BD"
+      ]
+    ]
+  },
+  {
+    "name": "발산커피",
+    "region": "대평리",
+    "kind": "카페·베이커리",
+    "cat": "카페·디저트",
+    "menu": "발산라떼, 핸드드립, 발산 크로플",
+    "price": "음료 4,500–6,500원, 디저트 6,000–8,500원",
+    "hours": "월–금 08:00–18:00, 토·일 10:30–21:00",
+    "evidence": "구글 평점 <b>4.5</b>, 평가 44건 (네이버 방문자 리뷰 1,086건이나 평점 미표시, 다이닝코드 <b>4.4</b>·12건)",
+    "tags": [
+      "아침",
+      "데이트",
+      "작업"
+    ],
+    "src": [
+      [
+        "출처 보기",
+        "https://hamgae.com/place/41199/%EB%B0%9C%EC%82%B0%EC%BB%A4%ED%94%BC/"
+      ]
+    ]
+  },
+  {
+    "name": "오투커피",
+    "region": "대평리",
+    "kind": "카페·베이커리",
+    "cat": "카페·디저트",
+    "menu": "OTWO-오투커피, OTWO-얼그레이 밀크티, 아메리카노",
+    "price": "음료 5,500–6,500원",
+    "hours": "매일 10:00–22:00 (라스트오더 21:30)",
+    "evidence": "구글 평점 <b>4.5</b>, 평가 49건 (다이닝코드 <b>3.9</b>·10건은 미달)",
+    "tags": [
+      "작업",
       "모임",
-      "반려동물 동반"
+      "데이트"
     ],
     "src": [
       [
         "출처 보기",
-        "https://daejeon.ferrorium.com/p/cafe/1196687574"
+        "https://www.diningcode.com/profile.php?rid=38KyTYtDxA79"
+      ]
+    ]
+  },
+  {
+    "name": "카페 비일상",
+    "region": "대평리",
+    "kind": "카페·베이커리",
+    "cat": "카페·디저트",
+    "menu": "미드썸머라떼, 감잎차, 아메리카노",
+    "price": "음료 4,500–6,500원",
+    "hours": "월–금 10:30–18:00, 토·일 12:00–18:00 (라스트오더 17:00)",
+    "evidence": "구글 평점 <b>4.3</b>, 평가 347건 (다이닝코드 <b>4.2</b>·14건은 미달)",
+    "tags": [
+      "작업",
+      "모임",
+      "데이트"
+    ],
+    "src": [
+      [
+        "출처 보기",
+        "https://www.diningcode.com/profile.php?rid=g3N7onLuACEP"
+      ]
+    ]
+  },
+  {
+    "name": "소피아갤러리",
+    "region": "대평리",
+    "kind": "카페·베이커리",
+    "cat": "갤러리카페·레스토랑",
+    "menu": "파스타, 라이스 메뉴, 와플(계절메뉴)",
+    "price": "식사 14,500–16,500원",
+    "hours": "확인 불가 (출처마다 11:00–18:00 / 11:00–19:00, 일 휴무로 상이)",
+    "evidence": "구글 평점 <b>4.3</b>, 평가 107건",
+    "tags": [
+      "모임",
+      "데이트"
+    ],
+    "src": [
+      [
+        "출처 보기",
+        "https://www.diningcode.com/profile.php?rid=KPYnexjx1rO2"
       ]
     ]
   }
 ];
 
 var QUICK = [
-  ["해장", [["98도씨국밥","얼큰국밥"],["바글바글 김치찌개",""],["중국성","짬뽕"],["소보양본가","소보양탕"],["하미옥","신성동"],["신성동국밥","신성동"],["맛좋은선지해장국","대평리"],["복짬뽕","대평리"]]],
-  ["혼밥·가벼운 점심", [["김가네시민고기국수","반석"],["오도리코","마제소바"],["겸스키친","덮밥"],["오늘불백","반석"],["수수하지만 굉장해","신성동"],["븟스시","신성동"],["홀스타코 소제","대평리"],["끄앙반","대평리"]]],
-  ["든든한 점심", [["박혜경예담추어명가","추어탕+돌솥밥"],["샤브마니아","점심샤브"],["더테이블","석갈비 정식"],["종달새식당","신성동"],["낮밤","대평리 제육+찌개"]]],
-  ["모임·가족", [["한마음정육식당","반석"],["쌈촌오리","반석"],["청송한우타운","반석"],["대전 신성오리주물럭","신성동"],["달광","신성동"],["비범","대평리"],["브라더화로구이","대평리"]]],
-  ["데이트", [["피제리아 다알리","반석"],["피제리아하피","반석"],["로치아","반석"],["쿠아","신성동"],["초미당 세번째","대평리"],["치앙마이방콕","대평리"],["마드몽","대평리 카페"]]],
-  ["가성비", [["여우야떡볶이","반석"],["겸스키친","반석"],["그래비패티버거","반석"],["주헤히스","브런치 무한리필"],["고담꽃대패","대평리"],["홀스타코 소제","대평리"]]],
-  ["작업하기 좋은 카페", [["커피1011","신성동"],["블랙노트커피로스터스","신성동"],["흥커피로스터스","신성동"],["사잇길 디저트카페","대평리"],["톤블랙로스터스","대평리·24시"],["유어메이","대평리"]]],
-  ["포장·선물 베이커리", [["토우베이크하우스","신성동"],["포를리","신성동"],["은샘치아바타","신성동"],["디프카페","신성동"],["디카페","대평리"],["빵 한모금","대평리"]]],
-  ["아침 일찍 여는 곳", [["김가네시민고기국수","07:00"],["커피1011","신성동 07:50"],["포를리","신성동 08:00"],["검은새끼돼지","신성동 08:00"],["본투비클래식","반석 08:00"]]]
+  {region:"반석역", note:"대전 1호선 반석역 인근", rows:[
+    ["해장", [["98도씨국밥","얼큰국밥"],["바글바글 김치찌개","갈비 김치찌개"],["중국성","짬뽕"],["소보양본가","소보양탕"]]],
+    ["혼밥·가벼운 점심", [["김가네시민고기국수","고기국수"],["오도리코","마제소바"],["겸스키친","덮밥"],["오늘불백","불백"]]],
+    ["든든한 점심", [["박혜경예담추어명가","추어탕+돌솥밥"],["샤브마니아","점심샤브"],["더테이블","석갈비 정식"],["우림칼국수","바지락칼국수"]]],
+    ["모임·가족", [["한마음정육식당","소·돼지한마리"],["쌈촌오리","쌈정식"],["청송한우타운","한우"],["완도수산","모둠회 코스"]]],
+    ["데이트", [["피제리아 다알리","화덕피자"],["피제리아하피","화덕피자"],["로치아","생면 파스타"],["봉다리크랩","해산물 콤보"]]],
+    ["가성비", [["여우야떡볶이","쌀떡볶이"],["겸스키친","덮밥"],["그래비패티버거","버거"],["주헤히스","브런치 무한리필"]]],
+    ["술자리·저녁 모임", [["등불회관","연탄·조개구이"],["카쿠레바","초밥정식"],["고깃수라","숯불 모둠"]]],
+    ["카페·간식", [["라다크","소금빵"],["소로소로","소로슈페너"],["가치읻다","스콘"],["본투비클래식","에그타르트"]]],
+    ["아침 일찍 여는 곳", [["김가네시민고기국수","07:00부터"],["펄스맥","08:00부터"],["본투비클래식","08:00부터"]]]
+  ]},
+  {region:"신성동", note:"자운대 인근", rows:[
+    ["해장", [["하미옥","소국밥"],["신성동국밥","돼지국밥"]]],
+    ["혼밥·가벼운 점심", [["수수하지만 굉장해","모둠카츠정식"],["븟스시","1인 초밥 세트"],["종달새식당","돈가스"]]],
+    ["든든한 점심", [["토모카츠","히레카츠"],["수수하지만 굉장해","치즈카츠정식"],["하미옥","수육국밥"]]],
+    ["모임·가족", [["대전 신성오리주물럭","오리주물럭"],["달광","참치 스페셜"],["동양고메식당","양수육"],["수 조개전골","조개전골"]]],
+    ["술자리·저녁 모임", [["한잔","대방어"],["신야","후토마끼"],["수 조개전골","조개전골"]]],
+    ["데이트", [["쿠아","오로라에이드"],["무자비커피바","궁극의 푸딩"],["리피피","파운드케이크"],["밍글스","그릭토스트"]]],
+    ["작업하기 좋은 카페", [["블랙노트커피로스터스","필터커피"],["커피1011","흑임자슈페너"],["흥커피로스터스","아이스크림 라떼"]]],
+    ["포장·선물 베이커리", [["토우베이크하우스","버터바"],["포를리","소금빵"],["은샘치아바타","치아바타"],["디프카페","에그타르트"]]],
+    ["아침 일찍 여는 곳", [["커피1011","07:50부터"],["포를리","08:00부터"],["검은새끼돼지","에스프레소 08:00부터"],["블랙노트커피로스터스","08:00부터"]]]
+  ]},
+  {region:"대평리", note:"세종 금남면 대평리 인근", rows:[
+    ["해장", [["밀밭길","고기국밥"],["충남순대","순대국밥"],["물맷돌한우곰탕","육개장"]]],
+    ["혼밥·가벼운 점심", [["밀밭길","고기국수"],["충남순대","순대국밥"],["용포호랑이칼국수","닭칼국수"]]],
+    ["든든한 점심", [["용포호랑이칼국수","조개부추칼국수"],["물맷돌한우곰탕","곰탕"],["세종옥","간장꽃게장 정식"]]],
+    ["모임·가족", [["덴스모크","바베큐 플래터"],["세종옥","한정식"],["황금옻닭","옻닭"],["초정약수식당","능이한방백숙"]]],
+    ["데이트", [["피제리아무로","화덕피자"],["브리오","브런치·파스타"],["히피","히피산도"],["카페용담","전통빙수"]]],
+    ["가성비", [["용포호랑이칼국수","9,000원"],["밀밭길","10,000원"],["충남순대","10,000원"]]],
+    ["작업하기 좋은 카페", [["발산커피","핸드드립"],["오투커피","얼그레이 밀크티"],["카페 비일상","미드썸머라떼"]]],
+    ["포장·선물", [["히피","디저트"],["가배서림","수제 도넛"],["카페리즌","깜빠뉴"]]],
+    ["아침 일찍 여는 곳", [["발산커피","평일 08:00부터"],["카페 시유재","평일 09:30부터"],["브리오","평일 09:30부터"]]]
+  ]}
 ];
 
 var REGIONS = ["전체 지역","반석역","신성동","대평리"];
@@ -2260,6 +2205,8 @@ var query = "";
 function esc(s){
   return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
 }
+var REGION_LABEL = {"반석역":"반석역","신성동":"신성동·자운대 인근","대평리":"대평리·세종 금남면"};
+function regionLabel(p){ return REGION_LABEL[p.region] || p.region; }
 function matchesRegion(p, r){
   if (r === "전체 지역") return true;
   return p.region.indexOf(r) === 0;
@@ -2281,15 +2228,18 @@ function markUnknown(s){
 
 /* quick picks */
 var quickGrid = document.getElementById("quick-grid");
-QUICK.forEach(function(row){
-  var div = document.createElement("div");
-  div.className = "quick-item";
-  var items = row[1].map(function(it){
-    var label = esc(it[0]) + (it[1] ? "(" + esc(it[1]) + ")" : "");
-    return '<button type="button" data-jump="' + esc(it[0]) + '">' + label + "</button>";
-  }).join(", ");
-  div.innerHTML = '<span class="k">' + esc(row[0]) + '</span><span class="v">' + items + "</span>";
-  quickGrid.appendChild(div);
+QUICK.forEach(function(group){
+  var section = document.createElement("div");
+  section.className = "quick-region";
+  var rows = group.rows.map(function(row){
+    var items = row[1].map(function(it){
+      var label = esc(it[0]) + (it[1] ? "(" + esc(it[1]) + ")" : "");
+      return '<button type="button" data-jump="' + esc(it[0]) + '">' + label + "</button>";
+    }).join(", ");
+    return '<div class="quick-item"><span class="k">' + esc(row[0]) + '</span><span class="v">' + items + "</span></div>";
+  }).join("");
+  section.innerHTML = '<div class="quick-region-head"><span class="r">' + esc(group.region) + '</span><span class="note">' + esc(group.note) + "</span></div>" + rows;
+  quickGrid.appendChild(section);
 });
 
 /* filter buttons */
@@ -2348,7 +2298,7 @@ function cardHTML(p, idx){
     return '<a href="' + esc(s[1]) + '" target="_blank" rel="noopener noreferrer">' + esc(s[0]) + ' <span aria-hidden="true">↗</span></a>';
   }).join('<span class="sep">·</span>');
   return '<article class="card" id="card-' + idx + '">'
-    + '<div class="card-top"><span class="chips"><span class="region">' + esc(p.region) + '</span><span class="region">' + esc(p.kind) + '</span><span class="cat">' + esc(p.cat) + '</span></span><span class="no">' + (idx + 1) + " / " + PLACES.length + "</span></div>"
+    + '<div class="card-top"><span class="chips"><span class="region">' + esc(regionLabel(p)) + '</span><span class="region">' + esc(p.kind) + '</span><span class="cat">' + esc(p.cat) + '</span></span><span class="no">' + (idx + 1) + " / " + PLACES.length + "</span></div>"
     + "<h3>" + esc(p.name) + "</h3>"
     + '<p class="evidence"><span class="label">후기 근거</span>' + p.evidence + "</p>"
     + "<dl>"
@@ -2377,7 +2327,7 @@ function render(){
     if (!matchesKind(x.p, activeKind)) return false;
     if (!matchesFilter(x.p, activeFilter)) return false;
     if (!q) return true;
-    var hay = (x.p.name + " " + x.p.region + " " + x.p.kind + " " + x.p.cat + " " + x.p.menu + " " + x.p.tags.join(" ")).toLowerCase();
+    var hay = (x.p.name + " " + x.p.region + " " + regionLabel(x.p) + " " + x.p.kind + " " + x.p.cat + " " + x.p.menu + " " + x.p.tags.join(" ")).toLowerCase();
     return hay.indexOf(q) !== -1;
   });
   var grid = document.getElementById("grid");
@@ -2517,7 +2467,7 @@ function renderFinder(){
     bits.push(esc(stripTags(x.p.evidence)));
     return '<div class="rec">'
       + '<div class="rec-head"><button type="button" class="rec-name" data-rec="' + x.i + '">' + esc(x.p.name) + '</button>'
-      + '<span class="rec-meta">' + esc(x.p.region) + " · " + esc(x.p.kind) + " · " + esc(x.p.cat) + "</span></div>"
+      + '<span class="rec-meta">' + esc(regionLabel(x.p)) + " · " + esc(x.p.kind) + " · " + esc(x.p.cat) + "</span></div>"
       + '<p class="rec-reason">' + bits.join(" · ") + "</p>"
       + "</div>";
   }).join("") + "</div>";
