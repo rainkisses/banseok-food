@@ -44,11 +44,49 @@
   h1 .accent{color:var(--green)}
   .criteria{margin:0;color:var(--ink-2);font-size:14.5px;max-width:780px}
   .criteria b{color:var(--green-deep);font-weight:800}
+  .criteria[hidden]{display:none}
   .criteria-date{color:var(--ink-3);font-size:12.5px;white-space:nowrap}
 
+  /* ---------- region gate ---------- */
+  .region-gate{margin:30px 0 6px}
+  .region-gate h2{font-size:22px;margin:0;letter-spacing:-.02em}
+  .gate-hint{margin:6px 0 0;color:var(--ink-2);font-size:14.5px}
+  .gate-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:16px}
+  .gate-btn{
+    background:var(--surface);border:1px solid var(--line);border-radius:16px;
+    padding:16px;min-height:76px;text-align:left;color:var(--ink);box-shadow:var(--shadow);
+    transition:border-color .15s,background .15s,color .15s;
+  }
+  .gate-btn .gate-name{display:block;font-size:17px;font-weight:800;letter-spacing:-.02em;line-height:1.3}
+  .gate-btn .gate-count{display:block;margin-top:4px;color:var(--ink-3);font-size:13.5px;font-weight:600}
+  .gate-btn:hover{border-color:var(--green);color:var(--green-deep)}
+  .gate-btn[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:#fff}
+  .gate-btn[aria-pressed="true"] .gate-count{color:rgba(255,255,255,.78)}
+  .gate-btn:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+  /* after choosing: gate shrinks to a compact switcher */
+  .region-gate.chosen h2{font-size:19px}
+  .region-gate.chosen .gate-hint{display:none}
+  .region-gate.chosen .gate-grid{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+  .region-gate.chosen .gate-btn{min-height:42px;padding:8px 15px;border-radius:999px;box-shadow:none}
+  .region-gate.chosen .gate-btn .gate-name{display:inline;font-size:15px}
+  .region-gate.chosen .gate-btn .gate-count{display:inline;margin:0 0 0 6px;font-size:12.5px}
+  #after-region[hidden]{display:none}
+
   /* ---------- quick picks ---------- */
-  .quick{margin:28px 0 6px;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px 22px 14px;box-shadow:var(--shadow)}
-  .quick h2{font-size:19px;margin:0;letter-spacing:-.02em}
+  .quick{margin:14px 0 6px;background:var(--surface);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);overflow:hidden}
+  .quick-toggle{
+    display:flex;align-items:center;gap:12px;width:100%;min-height:58px;
+    padding:14px 22px;background:none;border:0;color:var(--ink);text-align:left;
+  }
+  .quick-toggle:hover{background:var(--surface-2)}
+  .quick-toggle .quick-title{font-size:19px;font-weight:800;letter-spacing:-.02em}
+  .quick-toggle .quick-hint{color:var(--ink-3);font-size:13.5px;font-weight:600}
+  .quick-toggle .quick-action{margin-left:auto;flex:none;color:var(--green-deep);font-size:14px;font-weight:800}
+  .quick-toggle .chev{flex:none;color:var(--green-deep);font-size:15px;line-height:1;transition:transform .18s}
+  .quick-toggle[aria-expanded="true"] .chev{transform:rotate(180deg)}
+  .quick-body{padding:0 22px 14px;border-top:1px solid var(--line)}
+  .quick-body[hidden]{display:none}
+  .quick.single .quick-regions{grid-template-columns:1fr}
   .quick-regions{display:grid;grid-template-columns:repeat(3,1fr);gap:10px 32px}
   .quick-region{padding:14px 0 4px}
   .quick-region-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px;padding-bottom:8px;border-bottom:2px solid var(--green)}
@@ -104,7 +142,7 @@
   .filter-btn .n{font-size:12.5px;font-weight:600;opacity:.65;margin-left:5px}
   .filter-btn:hover{border-color:var(--green);color:var(--green-deep)}
   .filter-btn[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:#fff}
-  .filter-btn:focus-visible,.quick-item .v button:focus-visible,.card a:focus-visible,input:focus-visible{
+  .filter-btn:focus-visible,.quick-toggle:focus-visible,.quick-item .v button:focus-visible,.card a:focus-visible,.card button:focus-visible,input:focus-visible{
     outline:2px solid var(--green);outline-offset:2px;
   }
   .search{flex:0 1 240px;min-width:170px}
@@ -147,7 +185,18 @@
   .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
   .tag{font-size:12.5px;font-weight:600;color:var(--ink-2);background:var(--chip);border-radius:999px;padding:4px 10px}
   .tag.hot{color:var(--red);background:var(--red-soft)}
-  .src{margin-top:auto;padding-top:16px}
+  .actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+  .actions a,.actions button{
+    display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:42px;
+    padding:9px 14px;border-radius:999px;border:1px solid var(--line);background:var(--surface);
+    color:var(--ink);font-size:14px;font-weight:700;text-decoration:none;line-height:1.2;
+  }
+  .actions svg{flex:none}
+  .actions .act-map{background:var(--green);border-color:var(--green);color:#fff}
+  .actions .act-map:hover{background:var(--green-deep);border-color:var(--green-deep)}
+  .actions .act-tel:hover,.actions .act-share:hover{border-color:var(--green);color:var(--green-deep)}
+  .actions .act-share.copied{border-color:var(--green);color:var(--green-deep);background:var(--green-soft)}
+  .src{margin-top:auto;padding-top:14px}
   .src a{
     display:inline-flex;align-items:center;gap:5px;min-height:36px;
     font-size:13.5px;font-weight:600;text-decoration:none;
@@ -171,7 +220,12 @@
     .wrap{padding:0 16px}
     header{padding-top:30px}
     .grid{grid-template-columns:1fr}
+    .gate-grid{grid-template-columns:repeat(2,1fr)}
     .search{flex:1 1 100%;order:2}
+    .quick-toggle{padding:14px 16px;gap:8px}
+    .quick-toggle .quick-hint{display:none}
+    .quick-body{padding:0 16px 14px}
+    .finder{padding:18px 16px}
     .toolbar-row{gap:8px}
     .filter-btn{padding:8px 13px;font-size:14.5px}
   }
@@ -181,14 +235,29 @@
 <div class="wrap">
   <header>
     <h1>반석역 인근 등 주변<br /><span class="accent">맛집·카페 리스트 122곳</span></h1>
-    <p class="criteria"><b>선정 기준</b> · 네이버 평점 4.5 이상·리뷰 100건 이상, 또는 타 플랫폼(구글·맛플 등) 평점 4.3 이상·평가 100건 이상인 곳만 예외 없이 실었습니다. 평점 미확인·표본 100건 미만은 제외했습니다. <span class="criteria-date">2026년 12월 18일 기준</span></p>
+    <p class="criteria" id="criteria"><b>선정 기준</b> · 네이버 평점 4.5 이상·리뷰 100건 이상, 또는 타 플랫폼(구글·맛플 등) 평점 4.3 이상·평가 100건 이상인 곳만 예외 없이 실었습니다. 평점 미확인·표본 100건 미만은 제외했습니다. <span class="criteria-date">2026년 12월 18일 기준</span></p>
   </header>
 
-  <section class="quick" aria-labelledby="quick-title">
-    <h2 id="quick-title">상황별 빠른 추천</h2>
-    <div class="quick-regions" id="quick-grid"></div>
+  <section class="region-gate" id="region-gate" aria-labelledby="gate-title">
+    <h2 id="gate-title">어디 근처에서 찾으세요?</h2>
+    <p class="gate-hint">지역을 고르면 그 지역 곳만 보여드립니다. 여러 지역을 함께 고를 수 있습니다.</p>
+    <div class="gate-grid" id="gate-grid" role="group" aria-label="지역 선택"></div>
   </section>
 
+
+  <section class="quick" aria-label="상황별 빠른 추천">
+    <button type="button" class="quick-toggle" id="quick-toggle" aria-expanded="true" aria-controls="quick-body">
+      <span class="quick-title">상황별 빠른 추천</span>
+      <span class="quick-hint">지역·상황별로 한눈에</span>
+      <span class="quick-action" id="quick-action">접기</span>
+      <span class="chev" aria-hidden="true">▾</span>
+    </button>
+    <div class="quick-body" id="quick-body">
+      <div class="quick-regions" id="quick-grid"></div>
+    </div>
+  </section>
+
+  <div id="after-region" hidden>
   <section class="finder" aria-labelledby="finder-title">
     <h2 id="finder-title">오늘 어디 갈까요?</h2>
     <div class="finder-row">
@@ -202,17 +271,14 @@
     <div id="finder-results" aria-live="polite"></div>
   </section>
 
+
   <div class="toolbar">
-    <div class="toolbar-row">
-      <span class="filter-label" id="region-label">지역</span>
-      <div class="filters" id="region-filters" role="group" aria-labelledby="region-label"></div>
-      <div class="search">
-        <input type="search" id="search" placeholder="식당·카페·메뉴 검색" aria-label="식당, 카페 또는 메뉴 검색" />
-      </div>
-    </div>
     <div class="toolbar-row">
       <span class="filter-label" id="kind-label">종목</span>
       <div class="filters" id="kind-filters" role="group" aria-labelledby="kind-label"></div>
+      <div class="search">
+        <input type="search" id="search" placeholder="식당·카페·메뉴 검색" aria-label="식당, 카페 또는 메뉴 검색" />
+      </div>
     </div>
     <div class="toolbar-row">
       <span class="filter-label" id="situation-label">상황</span>
@@ -222,6 +288,7 @@
   </div>
 
   <main class="grid" id="grid"></main>
+  </div>
 </div>
 
 <script>
@@ -2979,6 +3046,465 @@ var PLACES = [
   }
 ];
 
+/* 전화번호·네이버지도 장소 링크. 출처 페이지와 공개 자료에서 확인된 것만 실었다 (2026-12-18 확인) */
+var CONTACT = {
+  "피제리아 다알리": {
+    "phone": "042-825-8308"
+  },
+  "박혜경예담추어명가 대전반석점": {
+    "phone": "0507-1467-2336",
+    "map": "https://map.naver.com/p/entry/place/1020558999"
+  },
+  "98도씨국밥 지족점": {
+    "phone": "0507-1348-1304",
+    "map": "https://map.naver.com/p/entry/place/1510092694"
+  },
+  "오도리코": {
+    "phone": "0507-1402-1802",
+    "map": "https://map.naver.com/p/entry/place/1782257141"
+  },
+  "샤브마니아 반석점": {
+    "phone": "0507-1440-1162",
+    "map": "https://map.naver.com/p/entry/place/1319093366"
+  },
+  "김가네시민고기국수 반석점": {
+    "phone": "0507-1471-8688",
+    "map": "https://map.naver.com/p/entry/place/1409808972"
+  },
+  "겸스키친": {
+    "phone": "0507-1370-9070",
+    "map": "https://map.naver.com/p/entry/place/1565334536"
+  },
+  "한마음정육식당 대전반석점": {
+    "phone": "0507-1373-9055"
+  },
+  "봉다리크랩": {
+    "phone": "0507-1481-5554"
+  },
+  "펄스맥 반석점": {
+    "phone": "070-8633-3376",
+    "map": "https://map.naver.com/p/entry/place/1477286526"
+  },
+  "오늘불백": {
+    "phone": "0507-1414-6393",
+    "map": "https://map.naver.com/p/entry/place/1488515818"
+  },
+  "바글바글 김치찌개": {
+    "phone": "042-826-3781",
+    "map": "https://map.naver.com/p/entry/place/16095924"
+  },
+  "노은동 원조 진미오겹살": {
+    "phone": "0507-1493-1367",
+    "map": "https://map.naver.com/p/entry/place/1389454977"
+  },
+  "고터포석정 흑돼지 노은역점": {
+    "phone": "0507-1307-4087",
+    "map": "https://map.naver.com/p/entry/place/2067629140"
+  },
+  "중국성": {
+    "phone": "0507-1475-8296",
+    "map": "https://map.naver.com/p/entry/place/1220837780"
+  },
+  "메이웨이차이나": {
+    "phone": "042-823-1006",
+    "map": "https://map.naver.com/p/entry/place/947816139"
+  },
+  "리엔차이": {
+    "phone": "042-824-4499",
+    "map": "https://map.naver.com/p/entry/place/11856531"
+  },
+  "로치아 지족점": {
+    "phone": "0507-1432-5578",
+    "map": "https://map.naver.com/p/entry/place/2041846285"
+  },
+  "샘스테이블": {
+    "phone": "042-825-3490",
+    "map": "https://map.naver.com/p/entry/place/997155887"
+  },
+  "주헤히스": {
+    "phone": "070-4647-1919",
+    "map": "https://map.naver.com/p/entry/place/1541618045"
+  },
+  "라다크": {
+    "phone": "070-7799-6706",
+    "map": "https://map.naver.com/p/entry/place/1540289380"
+  },
+  "소로소로": {
+    "phone": "0507-1337-0999",
+    "map": "https://map.naver.com/p/entry/place/1906215382"
+  },
+  "가치읻다": {
+    "phone": "0507-1378-3574",
+    "map": "https://map.naver.com/p/entry/place/684928705"
+  },
+  "동신수산": {
+    "phone": "042-476-9968"
+  },
+  "등불회관 대전 반석점": {
+    "phone": "0507-1307-0863",
+    "map": "https://map.naver.com/p/entry/place/1607118786"
+  },
+  "완도수산": {
+    "phone": "0507-1308-6005",
+    "map": "https://map.naver.com/p/entry/place/1425530372"
+  },
+  "우림칼국수 반석점": {
+    "phone": "0507-1445-9803",
+    "map": "https://map.naver.com/p/entry/place/1527387061"
+  },
+  "피제리아하피": {
+    "phone": "0507-1449-9327",
+    "map": "https://map.naver.com/p/entry/place/2054324120"
+  },
+  "권가제면소 대전반석점": {
+    "phone": "0507-1337-6241",
+    "map": "https://map.naver.com/p/entry/place/1769717109"
+  },
+  "서가집 대전반석본점": {
+    "phone": "0507-1332-7811",
+    "map": "https://map.naver.com/p/entry/place/1457392324"
+  },
+  "로아지스 마카롱": {
+    "phone": "0507-1337-9473",
+    "map": "https://map.naver.com/p/entry/place/1009170829"
+  },
+  "그래비패티버거": {
+    "phone": "0507-1349-7539",
+    "map": "https://map.naver.com/p/entry/place/1236869141"
+  },
+  "기력민물장어 반석본점": {
+    "phone": "0507-1485-0835",
+    "map": "https://map.naver.com/p/entry/place/1593151081"
+  },
+  "더테이블": {
+    "phone": "0507-1431-5000",
+    "map": "https://map.naver.com/p/entry/place/2032578378"
+  },
+  "편백숲샤브길 노은점": {
+    "phone": "0507-1463-6694",
+    "map": "https://map.naver.com/p/entry/place/1496922201"
+  },
+  "평상집 대전지족점": {
+    "phone": "0507-1322-1238",
+    "map": "https://map.naver.com/p/entry/place/2081081622"
+  },
+  "금손칼국수 대전본점": {
+    "phone": "0507-1342-4833",
+    "map": "https://map.naver.com/p/entry/place/2084492114"
+  },
+  "청송한우타운": {
+    "phone": "0507-1426-8861",
+    "map": "https://map.naver.com/p/entry/place/15951421"
+  },
+  "소보양본가 노은점": {
+    "phone": "0507-1337-8237",
+    "map": "https://map.naver.com/p/entry/place/1897321928"
+  },
+  "돈락 노은점": {
+    "phone": "0507-1343-5467",
+    "map": "https://map.naver.com/p/entry/place/2025341081"
+  },
+  "뜨랑한우 노은본점": {
+    "phone": "0507-1395-8566"
+  },
+  "각시한우 대전노은본점": {
+    "phone": "0507-1497-1177",
+    "map": "https://map.naver.com/p/entry/place/1557980777"
+  },
+  "촌정선곤드레밥": {
+    "phone": "0507-1476-6302"
+  },
+  "호박꽃마차 반석점": {
+    "phone": "0507-1483-5458",
+    "map": "https://map.naver.com/p/entry/place/2093815437"
+  },
+  "꾸드뱅": {
+    "phone": "0507-1493-3033",
+    "map": "https://map.naver.com/p/entry/place/37865853"
+  },
+  "연선흠베이커리카페": {
+    "phone": "0507-1444-0094",
+    "map": "https://map.naver.com/p/entry/place/38275934"
+  },
+  "한스브로트 노은점": {
+    "phone": "042-934-0041"
+  },
+  "은구비커피로스터즈": {
+    "phone": "042-826-0501",
+    "map": "https://map.naver.com/p/entry/place/1188864795"
+  },
+  "628파스타": {
+    "phone": "0507-1389-6282",
+    "map": "https://map.naver.com/p/entry/place/36318462"
+  },
+  "르몽탁": {
+    "phone": "0507-1390-1926",
+    "map": "https://map.naver.com/p/entry/place/194147666"
+  },
+  "남해생아구": {
+    "phone": "0507-1425-8782",
+    "map": "https://map.naver.com/p/entry/place/1680832890"
+  },
+  "룩흐브로트": {
+    "phone": "0507-1438-0467",
+    "map": "https://map.naver.com/p/entry/place/207474611"
+  },
+  "두두카페": {
+    "phone": "042-822-6888",
+    "map": "https://map.naver.com/p/entry/place/1133721788"
+  },
+  "올리브가든 본점": {
+    "phone": "042-861-7001",
+    "map": "https://map.naver.com/p/entry/place/13556796"
+  },
+  "갓지동 노은점": {
+    "phone": "0507-1478-2439",
+    "map": "https://map.naver.com/p/entry/place/2010512347"
+  },
+  "급이다른부대찌개": {
+    "phone": "0507-1475-0462",
+    "map": "https://map.naver.com/p/entry/place/1277362646"
+  },
+  "인만면옥": {
+    "phone": "0507-1379-9300",
+    "map": "https://map.naver.com/p/entry/place/2044425254"
+  },
+  "노은칼국수": {
+    "phone": "042-477-2306",
+    "map": "https://map.naver.com/p/entry/place/15958479"
+  },
+  "다소니카츠": {
+    "phone": "0507-1372-4455",
+    "map": "https://map.naver.com/p/entry/place/1091989990"
+  },
+  "강촌보리밥": {
+    "phone": "042-477-3888",
+    "map": "https://map.naver.com/p/entry/place/34375800"
+  },
+  "원갈치조림": {
+    "phone": "0507-1421-6624",
+    "map": "https://map.naver.com/p/entry/place/34721848"
+  },
+  "스시로만": {
+    "phone": "042-710-0078",
+    "map": "https://map.naver.com/p/entry/place/2030091743"
+  },
+  "복수한우날고기 노은점": {
+    "phone": "042-822-2677",
+    "map": "https://map.naver.com/p/entry/place/1780056584"
+  },
+  "육일육 본점": {
+    "phone": "0507-1401-8583",
+    "map": "https://map.naver.com/p/entry/place/1235612806"
+  },
+  "유성갈비 노은점": {
+    "phone": "042-334-3511"
+  },
+  "한우가": {
+    "phone": "0507-1369-3865",
+    "map": "https://map.naver.com/p/entry/place/1142098521"
+  },
+  "만찬장어 노은 본점": {
+    "phone": "042-824-5333",
+    "map": "https://map.naver.com/p/entry/place/1096152343"
+  },
+  "리저트베이크샵": {
+    "phone": "0507-1449-1668",
+    "map": "https://map.naver.com/p/entry/place/1924518027"
+  },
+  "대전사라다 본점": {
+    "phone": "0507-1383-3014",
+    "map": "https://map.naver.com/p/entry/place/1869584991"
+  },
+  "써틴브레드": {
+    "phone": "042-826-0426",
+    "map": "https://map.naver.com/p/entry/place/1226876853"
+  },
+  "시나피 건강빵 연구소": {
+    "phone": "0507-1331-1969",
+    "map": "https://map.naver.com/p/entry/place/1839870211"
+  },
+  "공주밤빵CAFE157": {
+    "phone": "042-721-0818",
+    "map": "https://map.naver.com/p/entry/place/2043454266"
+  },
+  "스모어사이트 노은": {
+    "phone": "0507-2085-0978",
+    "map": "https://map.naver.com/p/entry/place/2089624635"
+  },
+  "스텁스 커피": {
+    "phone": "0507-1381-1057",
+    "map": "https://map.naver.com/p/entry/place/1017211193"
+  },
+  "그린우드커피": {
+    "phone": "0507-1485-1439",
+    "map": "https://map.naver.com/p/entry/place/1422460043"
+  },
+  "COFF33 코삼이커피": {
+    "phone": "0507-1348-2342",
+    "map": "https://map.naver.com/p/entry/place/32358962"
+  },
+  "오성회관": {
+    "phone": "0507-1364-3302",
+    "map": "https://map.naver.com/p/entry/place/2068758240"
+  },
+  "더노은로": {
+    "phone": "0507-1391-3450",
+    "map": "https://map.naver.com/p/entry/place/1241034670"
+  },
+  "수수하지만 굉장해 대전신성점": {
+    "phone": "0507-1398-7889",
+    "map": "https://map.naver.com/p/entry/place/1220194350"
+  },
+  "토모카츠": {
+    "phone": "0507-1339-3180",
+    "map": "https://map.naver.com/p/entry/place/1796024448"
+  },
+  "대전 신성오리주물럭 대전본점": {
+    "phone": "0507-1483-3526",
+    "map": "https://map.naver.com/p/entry/place/2004340490"
+  },
+  "동양고메식당": {
+    "phone": "0507-1370-9033",
+    "map": "https://map.naver.com/p/entry/place/1500546328"
+  },
+  "븟스시": {
+    "phone": "0507-1306-7735",
+    "map": "https://map.naver.com/p/entry/place/1276354247"
+  },
+  "한잔": {
+    "phone": "0504-3041-6317",
+    "map": "https://map.naver.com/p/entry/place/2001846965"
+  },
+  "신야": {
+    "phone": "0507-1320-9706",
+    "map": "https://map.naver.com/p/entry/place/1127808887"
+  },
+  "달광 대전 신성점": {
+    "phone": "042-864-1515",
+    "map": "https://map.naver.com/p/entry/place/236108564"
+  },
+  "수 조개전골": {
+    "phone": "0507-1482-0901",
+    "map": "https://map.naver.com/p/entry/place/1317404114"
+  },
+  "종달새식당": {
+    "phone": "070-8865-0655",
+    "map": "https://map.naver.com/p/entry/place/1181519567"
+  },
+  "하미옥": {
+    "phone": "0507-1373-7327"
+  },
+  "한우김삿갓": {
+    "phone": "0507-1306-6076"
+  },
+  "음식이있는풍경": {
+    "phone": "042-867-6147",
+    "map": "https://map.naver.com/p/entry/place/1381034910"
+  },
+  "섬마을": {
+    "phone": "0507-1360-9309"
+  },
+  "안도스시": {
+    "phone": "0507-1416-0972",
+    "map": "https://map.naver.com/p/entry/place/443989727"
+  },
+  "한마음정육식당 죽동점": {
+    "phone": "042-825-0864"
+  },
+  "쿠아": {
+    "phone": "0507-1313-5897",
+    "map": "https://map.naver.com/p/entry/place/1053875834"
+  },
+  "무자비커피바 신성점": {
+    "phone": "010-8317-8227"
+  },
+  "블랙노트커피로스터스": {
+    "phone": "042-867-3589",
+    "map": "https://map.naver.com/p/entry/place/1345811667"
+  },
+  "디프카페": {
+    "phone": "0507-1333-7504"
+  },
+  "커피1011": {
+    "phone": "042-542-1011",
+    "map": "https://map.naver.com/p/entry/place/1369848444"
+  },
+  "토우베이크하우스": {
+    "phone": "0507-1321-2193",
+    "map": "https://map.naver.com/p/entry/place/1052789569"
+  },
+  "포를리": {
+    "phone": "070-7709-4080",
+    "map": "https://map.naver.com/p/entry/place/2089869923"
+  },
+  "리피피": {
+    "phone": "0507-1313-2382",
+    "map": "https://map.naver.com/p/entry/place/1797169356"
+  },
+  "흥커피로스터스": {
+    "phone": "042-867-6090"
+  },
+  "밍글스": {
+    "phone": "0507-1314-1963",
+    "map": "https://map.naver.com/p/entry/place/1806105131"
+  },
+  "용포호랑이칼국수": {
+    "phone": "044-863-0511"
+  },
+  "밀밭길": {
+    "phone": "0507-1405-0921"
+  },
+  "충남순대": {
+    "phone": "044-862-0355"
+  },
+  "물맷돌한우곰탕": {
+    "phone": "0507-1368-4944"
+  },
+  "세종옥": {
+    "phone": "044-862-8283"
+  },
+  "피제리아무로": {
+    "phone": "0507-1347-3882"
+  },
+  "브리오": {
+    "phone": "0507-1371-6309"
+  },
+  "덴스모크": {
+    "phone": "0507-1416-3408"
+  },
+  "초정약수식당": {
+    "phone": "044-867-7967"
+  },
+  "히피": {
+    "phone": "0502-5553-7759"
+  },
+  "카페 시유재 세종금남본점": {
+    "phone": "0507-1319-7027"
+  },
+  "가배서림": {
+    "phone": "0507-1373-5881"
+  },
+  "카페용담 세종본점": {
+    "phone": "0507-1382-0104"
+  },
+  "이룰": {
+    "phone": "0507-1364-4421"
+  },
+  "나만,봄 카페": {
+    "phone": "0507-1366-2559"
+  },
+  "카페리즌": {
+    "phone": "0507-1346-4026"
+  },
+  "카페 비일상": {
+    "phone": "044-868-8456"
+  },
+  "소피아갤러리": {
+    "phone": "044-863-8631"
+  }
+};
+
 /* 개별룸·단체석 정보. tier 2=개별룸 있음, 1=단체석·넓은 홀, 0=확인 불가 */
 var ROOM = {
   "한마음정육식당 대전반석점": {tier:2, text:"개별룸 있음 · 단체룸 12–20명"},
@@ -3112,7 +3638,11 @@ var QUICK = [
 var REGIONS = ["전체 지역","반석역 인근","노은3지구 인근","지족역 인근","노은역 인근","월드컵경기장 인근","신성동 인근","대평리 인근"];
 var KINDS = ["전체 종목","맛집","카페·베이커리"];
 var FILTERS = ["전체","접대","프라이빗","해장","혼밥","모임","데이트","가족","가성비","카페에서 일하기","포장","카페·간식"];
-var activeRegion = "전체 지역";
+var ALL_REGIONS = REGIONS.slice(1);
+var activeRegions = []; /* empty = nothing chosen yet: gate first */
+function inRegions(p){
+  return regionsOf(p).some(function(r){ return activeRegions.indexOf(r) !== -1; });
+}
 var activeKind = "전체 종목";
 var activeFilter = "전체";
 var query = "";
@@ -3124,7 +3654,7 @@ var REGION_LABEL = {"반석역 인근":"반석역 인근","노은3지구 인근"
 function regionsOf(p){ return p.regions || [p.region]; }
 function regionLabel(p){ return regionsOf(p).map(function(r){ return REGION_LABEL[r] || r; }).join(" · "); }
 function matchesRegion(p, r){
-  if (r === "전체 지역") return true;
+  if (!r || r === "전체 지역") return true;
   return regionsOf(p).indexOf(r) !== -1;
 }
 function matchesKind(p, k){
@@ -3148,6 +3678,7 @@ var quickSeen = {};
 QUICK.forEach(function(group){
   var section = document.createElement("div");
   section.className = "quick-region";
+  section.dataset.region = group.region;
   var rows = group.rows.map(function(row){
     /* each place appears once in the whole quick list, first row wins */
     var picks = row[1].filter(function(it){
@@ -3193,14 +3724,57 @@ function refreshCounts(el){
     b.querySelector(".n").textContent = n;
   });
 }
-var regionEl = buildFilters("region-filters", REGIONS,
-  function(p, v){ return matchesRegion(p, v) && matchesKind(p, activeKind); },
-  function(){ return activeRegion; }, function(v){ activeRegion = v; });
+/* region gate: first thing the visitor chooses */
+var gateEl = document.getElementById("gate-grid");
+REGIONS.forEach(function(v){
+  var b = document.createElement("button");
+  b.type = "button";
+  b.className = "gate-btn";
+  b.dataset.value = v;
+  b.setAttribute("aria-pressed", "false");
+  var n = PLACES.filter(function(pl){ return matchesRegion(pl, v); }).length;
+  b.innerHTML = '<span class="gate-name">' + esc(v === "전체 지역" ? "전체 보기" : v) + '</span>'
+    + '<span class="gate-count">' + n + "곳</span>";
+  b.addEventListener("click", function(){ toggleRegion(v); });
+  gateEl.appendChild(b);
+});
+function syncGate(){
+  Array.prototype.forEach.call(gateEl.children, function(b){
+    var on = b.dataset.value === "전체 지역"
+      ? activeRegions.length === ALL_REGIONS.length
+      : activeRegions.indexOf(b.dataset.value) !== -1;
+    b.setAttribute("aria-pressed", on ? "true" : "false");
+  });
+  quickGrid.closest(".quick").classList.toggle("single", activeRegions.length === 1);
+  Array.prototype.forEach.call(quickGrid.children, function(sec){
+    sec.style.display = (!activeRegions.length || activeRegions.indexOf(sec.dataset.region) !== -1) ? "" : "none";
+  });
+}
+function toggleRegion(v){
+  if (v === "전체 지역"){
+    activeRegions = activeRegions.length === ALL_REGIONS.length ? [] : ALL_REGIONS.slice();
+  } else if (activeRegions.indexOf(v) !== -1){
+    activeRegions = activeRegions.filter(function(r){ return r !== v; });
+  } else {
+    activeRegions.push(v);
+    activeRegions.sort(function(a, b){ return ALL_REGIONS.indexOf(a) - ALL_REGIONS.indexOf(b); });
+  }
+  var wasChosen = !document.getElementById("after-region").hidden;
+  var chosen = activeRegions.length > 0;
+  document.getElementById("region-gate").classList.toggle("chosen", chosen);
+  document.getElementById("after-region").hidden = !chosen;
+  document.getElementById("criteria").hidden = chosen;
+  if (!wasChosen && chosen) setQuick(false);
+  if (wasChosen && !chosen) setQuick(true);
+  syncGate();
+  render();
+  if (typeof renderFinder === "function") renderFinder();
+}
 var kindEl = buildFilters("kind-filters", KINDS,
-  function(p, v){ return matchesKind(p, v) && matchesRegion(p, activeRegion); },
+  function(p, v){ return matchesKind(p, v) && inRegions(p); },
   function(){ return activeKind; }, function(v){ activeKind = v; });
 var filtersEl = buildFilters("filters", FILTERS,
-  function(p, v){ return matchesFilter(p, v) && matchesRegion(p, activeRegion) && matchesKind(p, activeKind); },
+  function(p, v){ return matchesFilter(p, v) && inRegions(p) && matchesKind(p, activeKind); },
   function(){ return activeFilter; }, function(v){ activeFilter = v; });
 
 function syncPressed(el, active){
@@ -3221,6 +3795,16 @@ function cardHTML(p, idx){
     var hot = (t === "해장" || t.indexOf("해장(") === 0) ? " hot" : ((t === "접대" || t === "프라이빗") ? " hosting" : "");
     return '<span class="tag' + hot + '">' + esc(t) + "</span>";
   }).join("");
+  var contact = CONTACT[p.name] || {};
+  var mapUrl = mapUrlOf(p);
+  var actions = '<div class="actions">'
+    + '<a class="act-map" href="' + esc(mapUrl) + '" target="_blank" rel="noopener noreferrer" aria-label="' + esc(p.name) + ' 네이버지도에서 보기">'
+    + '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-5.5-7-11a7 7 0 1 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>지도 보기</a>'
+    + (contact.phone ? '<a class="act-tel" href="tel:' + esc(contact.phone.replace(/-/g, "")) + '" aria-label="' + esc(p.name) + '에 전화 걸기 ' + esc(contact.phone) + '">'
+      + '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>전화 ' + esc(contact.phone) + "</a>" : "")
+    + '<button type="button" class="act-share" data-share="' + idx + '" aria-label="' + esc(p.name) + ' 지도 링크 공유">'
+    + '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="5" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="M8.3 10.8l7.4-4.4M8.3 13.2l7.4 4.4"/></svg><span>공유</span></button>'
+    + "</div>";
   var src = p.src.map(function(s){
     return '<a href="' + esc(s[1]) + '" target="_blank" rel="noopener noreferrer">' + esc(s[0]) + ' <span aria-hidden="true">↗</span></a>';
   }).join('<span class="sep">·</span>');
@@ -3236,23 +3820,28 @@ function cardHTML(p, idx){
     + (room ? '<div class="row"><dt>개별룸·단체</dt><dd class="' + (room.tier === 2 ? "room-yes" : "") + '">' + markUnknown(room.text) + "</dd></div>" : "")
     + "</dl>"
     + '<div class="tags">' + tags + "</div>"
+    + actions
     + '<div class="src">' + src + "</div>"
     + "</article>";
 }
 
 function resetAll(){
-  activeRegion = "전체 지역"; activeKind = "전체 종목"; activeFilter = "전체"; query = "";
+  activeRegions = ALL_REGIONS.slice(); activeKind = "전체 종목"; activeFilter = "전체"; query = "";
   document.getElementById("search").value = "";
+  document.getElementById("region-gate").classList.add("chosen");
+  document.getElementById("after-region").hidden = false;
+  document.getElementById("criteria").hidden = true;
+  setQuick(false);
+  syncGate();
 }
 
 function render(){
-  refreshCounts(regionEl); refreshCounts(kindEl); refreshCounts(filtersEl);
-  syncPressed(regionEl, activeRegion);
+  refreshCounts(kindEl); refreshCounts(filtersEl);
   syncPressed(kindEl, activeKind);
   syncPressed(filtersEl, activeFilter);
   var q = query.toLowerCase();
   var visible = PLACES.map(function(p, i){ return {p:p, i:i}; }).filter(function(x){
-    if (!matchesRegion(x.p, activeRegion)) return false;
+    if (!inRegions(x.p)) return false;
     if (!matchesKind(x.p, activeKind)) return false;
     if (!matchesFilter(x.p, activeFilter)) return false;
     if (!q) return true;
@@ -3270,11 +3859,11 @@ function render(){
     grid.innerHTML = visible.map(function(x){ return cardHTML(x.p, x.i); }).join("");
   }
   var parts = [];
-  if (activeRegion !== "전체 지역") parts.push(activeRegion);
+  if (activeRegions.length && activeRegions.length < ALL_REGIONS.length) parts.push(activeRegions.join(" · "));
   if (activeKind !== "전체 종목") parts.push(activeKind);
   if (activeFilter !== "전체") parts.push(activeFilter);
   if (query) parts.push('"' + query + '" 검색');
-  var label = parts.length ? parts.join(" · ") : "전체";
+  var label = parts.length ? parts.join(" · ") : "전체 보기";
   document.getElementById("count").innerHTML =
     "<b>" + esc(label) + "</b> — " + visible.length + "곳";
 }
@@ -3289,6 +3878,59 @@ function jumpTo(idx){
     setTimeout(function(){ card.classList.remove("flash"); }, 1800);
   }
 }
+
+
+/* 지도·전화·공유 */
+var MAP_AREA = {"반석역 인근":"대전 반석역","노은3지구 인근":"대전 노은3지구","지족역 인근":"대전 지족역","노은역 인근":"대전 노은역","월드컵경기장 인근":"대전 월드컵경기장","신성동 인근":"대전 신성동","대평리 인근":"세종 금남면 대평리"};
+function mapUrlOf(p){
+  var contact = CONTACT[p.name] || {};
+  if (contact.map) return contact.map;
+  return "https://map.naver.com/p/search/" + encodeURIComponent((MAP_AREA[p.region] || "대전") + " " + p.name);
+}
+function copyText(text){
+  if (navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(text);
+  return new Promise(function(resolve, reject){
+    var ta = document.createElement("textarea");
+    ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand("copy") ? resolve() : reject(new Error("copy failed")); }
+    catch (e) { reject(e); }
+    document.body.removeChild(ta);
+  });
+}
+document.getElementById("grid").addEventListener("click", function(e){
+  var btn = e.target.closest("[data-share]");
+  if (!btn) return;
+  var p = PLACES[parseInt(btn.dataset.share, 10)];
+  if (!p) return;
+  var url = mapUrlOf(p);
+  var label = btn.querySelector("span");
+  function copied(){
+    label.textContent = "링크 복사됨";
+    btn.classList.add("copied");
+    setTimeout(function(){ label.textContent = "공유"; btn.classList.remove("copied"); }, 1800);
+  }
+  if (navigator.share){
+    navigator.share({title: p.name, text: p.name + " · " + regionLabel(p), url: url}).catch(function(err){
+      if (err && err.name === "AbortError") return;
+      copyText(p.name + "\n" + url).then(copied).catch(function(){});
+    });
+  } else {
+    copyText(p.name + "\n" + url).then(copied).catch(function(){});
+  }
+});
+
+var quickToggle = document.getElementById("quick-toggle");
+var quickBody = document.getElementById("quick-body");
+var quickAction = document.getElementById("quick-action");
+function setQuick(open){
+  quickToggle.setAttribute("aria-expanded", String(open));
+  quickBody.hidden = !open;
+  quickAction.textContent = open ? "접기" : "펼치기";
+}
+quickToggle.addEventListener("click", function(){
+  setQuick(quickToggle.getAttribute("aria-expanded") !== "true");
+});
 
 quickGrid.addEventListener("click", function(e){
   var btn = e.target.closest("[data-jump]");
@@ -3376,7 +4018,7 @@ function renderFinder(){
   var purpose = null;
   PURPOSES.forEach(function(x){ if (x.label === activePurpose) purpose = x; });
   var scored = PLACES.map(function(p, i){
-    if (!matchesRegion(p, activeRegion) || !matchesKind(p, activeKind)) return null;
+    if (!inRegions(p) || !matchesKind(p, activeKind)) return null;
     if (purpose.kinds && purpose.kinds.indexOf(p.kind) === -1) return null;
     var matched = purpose.tags.filter(function(t){ return hasTag(p, t); });
     var room = roomOf(p);
