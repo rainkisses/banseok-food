@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
 <link rel="icon" href="data:," />
-<title>반석역 맛집리스트</title>
+<title>반석역·신성동·대평리 맛집·카페 리스트</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
 <style>
   :root{
@@ -66,6 +66,25 @@
   }
   .quick-item .v button:hover{text-decoration-color:var(--green)}
 
+  /* ---------- finder ---------- */
+  .finder{margin:22px 0 6px;background:var(--green-soft);border:1px solid var(--line);border-radius:18px;padding:22px}
+  .finder h2{font-size:19px;margin:0 0 4px;letter-spacing:-.02em}
+  .finder .sub{color:var(--ink-2);font-size:13.5px;margin:0 0 16px}
+  .finder-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+  .finder-row + .finder-row{margin-top:8px}
+  .finder .filter-btn[aria-pressed="true"]{background:var(--green-deep);border-color:var(--green-deep)}
+  #finder-results{margin-top:16px}
+  .finder-hint{color:var(--ink-2);font-size:14.5px;margin:0}
+  .rec-list{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+  .rec{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+  .rec-head{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+  .rec-name{background:none;border:0;padding:2px 0;color:var(--ink);font-weight:700;font-size:16.5px;text-align:left;min-height:28px}
+  .rec-name:hover{color:var(--green-deep);text-decoration:underline;text-underline-offset:3px}
+  .rec-meta{color:var(--ink-3);font-size:12.5px;font-weight:600;white-space:nowrap}
+  .rec-reason{margin:4px 0 0;color:var(--ink-2);font-size:13.5px}
+  .rec-reason b{color:var(--green-deep)}
+  @media (max-width:620px){ .rec-list{grid-template-columns:1fr} }
+
   /* ---------- filter bar ---------- */
   .toolbar{
     position:sticky;top:0;z-index:20;margin-top:30px;
@@ -74,6 +93,8 @@
     padding:14px 0 12px;border-bottom:1px solid var(--line);
   }
   .toolbar-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+  .toolbar-row + .toolbar-row{margin-top:8px}
+  .filter-label{flex:none;width:36px;font-size:13px;font-weight:700;color:var(--ink-3)}
   .filters{display:flex;gap:8px;flex-wrap:wrap;flex:1 1 auto}
   .filter-btn{
     min-height:40px;padding:8px 16px;border-radius:999px;border:1px solid var(--line);
@@ -103,7 +124,9 @@
   }
   .card.flash{border-color:var(--green);box-shadow:0 0 0 2px var(--green-soft),var(--shadow)}
   .card-top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+  .chips{display:flex;gap:6px;flex-wrap:wrap}
   .cat{font-size:12.5px;font-weight:700;color:var(--green-deep);background:var(--green-soft);border-radius:6px;padding:3px 8px;white-space:nowrap}
+  .region{font-size:12.5px;font-weight:700;color:var(--ink-2);background:var(--chip);border:1px solid var(--line);border-radius:6px;padding:2px 8px;white-space:nowrap}
   .no{color:var(--ink-3);font-size:12.5px;font-weight:600;padding-top:3px}
   .card h3{font-size:20px;letter-spacing:-.02em;margin:10px 0 0;line-height:1.3}
   .evidence{
@@ -163,11 +186,12 @@
 <body>
 <div class="wrap">
   <header>
-    <div class="station"><span class="badge" aria-hidden="true">1</span> 대전 1호선 · 반석역</div>
-    <h1>반석역 주변<br /><span class="accent">맛집 50곳</span></h1>
-    <p class="lede">후기·평점에 기반해 추린 반석역 주변 식당과 카페 목록입니다. 추천메뉴와 가격, 영업시간, 그리고 그곳을 고른 후기 근거를 함께 적었습니다.</p>
+    <div class="station"><span class="badge" aria-hidden="true">1</span> 대전 1호선 반석역 · 신성동 · 대평리 인근</div>
+    <h1>반석역 맛집 50곳,<br /><span class="accent">카페·베이커리 25곳</span></h1>
+    <p class="lede">후기·평점에 기반해 추린 반석역 주변 맛집과, 연구소 인근 신성동·대평리 쪽 카페·베이커리 목록입니다. 추천메뉴와 가격, 영업시간, 그리고 그곳을 고른 후기 근거를 함께 적었습니다.</p>
     <div class="meta">
       <span>작성일 <b>2026-12-18</b></span>
+      <span>반석역 맛집 <b>50곳</b> · 신성동 카페·베이커리 <b>12곳</b> · 대평리 인근 <b>13곳</b></span>
       <span>평점·리뷰 수는 <b>출처마다 달라</b> 출처를 함께 표기</span>
       <span>확인 안 된 가격·시간은 <b>확인 불가</b>로 표시</span>
     </div>
@@ -179,12 +203,35 @@
     <div class="quick-grid" id="quick-grid"></div>
   </section>
 
+  <section class="finder" aria-labelledby="finder-title">
+    <h2 id="finder-title">오늘 어디 갈까요?</h2>
+    <p class="sub">목적과 인원을 고르면, 상황 태그를 근거로 맞는 곳을 골라드립니다.</p>
+    <div class="finder-row">
+      <span class="filter-label" id="purpose-label">목적</span>
+      <div class="filters" id="purpose-filters" role="group" aria-labelledby="purpose-label"></div>
+    </div>
+    <div class="finder-row">
+      <span class="filter-label" id="party-label">인원</span>
+      <div class="filters" id="party-filters" role="group" aria-labelledby="party-label"></div>
+    </div>
+    <div id="finder-results" aria-live="polite"></div>
+  </section>
+
   <div class="toolbar">
     <div class="toolbar-row">
-      <div class="filters" id="filters" role="group" aria-label="상황별 필터"></div>
+      <span class="filter-label" id="region-label">지역</span>
+      <div class="filters" id="region-filters" role="group" aria-labelledby="region-label"></div>
       <div class="search">
-        <input type="search" id="search" placeholder="식당·메뉴 검색" aria-label="식당 또는 메뉴 검색" />
+        <input type="search" id="search" placeholder="식당·카페·메뉴 검색" aria-label="식당, 카페 또는 메뉴 검색" />
       </div>
+    </div>
+    <div class="toolbar-row">
+      <span class="filter-label" id="kind-label">종목</span>
+      <div class="filters" id="kind-filters" role="group" aria-labelledby="kind-label"></div>
+    </div>
+    <div class="toolbar-row">
+      <span class="filter-label" id="situation-label">상황</span>
+      <div class="filters" id="filters" role="group" aria-labelledby="situation-label"></div>
     </div>
     <p class="count" id="count" aria-live="polite"></p>
   </div>
@@ -197,6 +244,8 @@
       <li>네이버 평점은 방문자 리뷰 수가 많아 표본이 크지만, 대체로 높게 나오는 경향이 있어 절대 비교보다는 리뷰 수와 함께 봐야 합니다.</li>
       <li>다이닝코드 평점은 표본이 작은 곳이 많습니다. 1~5명 평가는 참고만 하세요.</li>
       <li>봉다리크랩·고깃수라·굴이야기의 집계 평점은 여러 플랫폼을 합친 2차 집계라 원출처와 다를 수 있습니다.</li>
+      <li>대평리 인근으로 표기한 13곳은 대전 동구 대동 일대(인접 자양동·신흥동·소제동 포함)입니다. 세종 금남면 대평리 소재로 확인되는 카페는 찾지 못해 넣지 않았습니다.</li>
+      <li>무자비커피바·흥커피로스터스·은샘치아바타는 출처마다 영업시간이 달라, 카드에 그 사실을 함께 적었습니다.</li>
     </ul>
     <p class="warn"><b>방문 전 확인</b> · 가격과 영업시간은 바뀔 수 있으니, 가기 전에 한 번 확인하세요.</p>
   </section>
@@ -253,8 +302,37 @@ var PLACES = [
   {name:"동신수산",cat:"해산물·횟집",menu:"모듬회A, 정식, 전복해신탕",price:"24,000~180,000원",hours:"매일 11:30–21:50",evidence:"네이버 방문자 리뷰 <b>3,366</b>, 블로그 리뷰 <b>1,536</b>",tags:["가족","모임"],src:[["출처 보기","https://daejeon.ferrorium.com/p/food/36341121"]]},
   {name:"돔수산",cat:"해산물·횟집",menu:"활어회, 대방어, 물회, 조개찜",price:"확인 불가",hours:"월–토 10:00–22:00, 일 휴무",evidence:"네이버 평점 <b>4.38</b>, 방문자 리뷰 <b>126</b>",tags:["가족","모임"],src:[["출처 보기","https://daejeon.ferrorium.com/p/food/37672648"]]},
   {name:"백억조 조개찜 수산",cat:"해산물·조개찜",menu:"조개전골(1~2인), 모둠해산물, 조개구이",price:"39,900~53,000원",hours:"17:00–03:00, 라스트오더 02:00",evidence:"다이닝코드 <b>4.5</b>(2명, 표본 작음)",tags:["모임","회식"],src:[["다이닝코드","https://www.diningcode.com/profile.php?rid=7qbFWzYvJ4D2"]]},
-  {name:"등불회관 대전 반석점",cat:"연탄구이·조개구이",menu:"등불한판, 조개한판, 가리비 치즈구이",price:"10,900~65,800원",hours:"월 휴무, 화–일 17:00–24:00",evidence:"네이버 평점 <b>4.84</b>, 방문자 리뷰 <b>753</b>",tags:["모임","데이트"],src:[["출처 보기","https://daejeon.ferrorium.com/p/food/1607118786"]]}
+  {name:"등불회관 대전 반석점",cat:"연탄구이·조개구이",menu:"등불한판, 조개한판, 가리비 치즈구이",price:"10,900~65,800원",hours:"월 휴무, 화–일 17:00–24:00",evidence:"네이버 평점 <b>4.84</b>, 방문자 리뷰 <b>753</b>",tags:["모임","데이트"],src:[["출처 보기","https://daejeon.ferrorium.com/p/food/1607118786"]]},
+  {name:"쿠아",region:"신성동",kind:"카페·베이커리",cat:"카페",menu:"오로라에이드, 라바케이크",price:"오로라에이드 5,500~6,000원, 아메리카노 3,500원",hours:"월 휴무, 화–금 11:00–20:00, 토·일 10:00–21:00",evidence:"네이버 평점 <b>4.88</b>, 방문자 리뷰 <b>1,118</b>",tags:["데이트","모임","아이동반","체험"],src:[["출처 보기","https://daejeon.ferrorium.com/p/cafe/1053875834"]]},
+  {name:"무자비커피바 신성점",region:"신성동",kind:"카페·베이커리",cat:"카페",menu:"궁극의 푸딩, 에스프레소",price:"아메리카노 4,500원, 푸딩 7,500원",hours:"월 휴무, 화–금 08:00–17:00, 토·일 11:00–20:00 (출처 상이, 확인 필요)",evidence:"맛플 집계 <b>4.7</b>, 리뷰 <b>314</b>",tags:["데이트","혼커피","포장"],src:[["집계 출처","https://matple.com/area/%EB%8C%80%EC%A0%84/%EC%9C%A0%EC%84%B1%EA%B5%AC/%EC%8B%A0%EC%84%B1%EB%8F%99"]]},
+  {name:"블랙노트커피로스터스",region:"신성동",kind:"카페·베이커리",cat:"카페",menu:"필터커피, 로투스 크림 카페라떼, 휘낭시에",price:"아메리카노 4,000원, 로투스 크림라떼 5,500원~",hours:"월–금 08:00–22:00, 토·일 09:00–21:00",evidence:"네이버 평점 <b>4.84</b>, 방문자 리뷰 <b>1,168</b>",tags:["작업","혼커피","포장"],src:[["출처 보기","https://daejeon.ferrorium.com/p/cafe/1345811667"]]},
+  {name:"디프카페",region:"신성동",kind:"카페·베이커리",cat:"카페",menu:"에그타르트, 쿠키·스콘",price:"에그타르트 3,500원, 아메리카노 3,000원",hours:"월–토 08:00–18:00, 일 휴무",evidence:"맛플 집계 <b>4.6</b>, 리뷰 <b>527</b>",tags:["포장","선물","모임"],src:[["출처 보기","https://daejeon.ferrorium.com/p/food/1111840809"]]},
+  {name:"커피1011",region:"신성동",kind:"카페·베이커리",cat:"카페",menu:"흑임자슈페너, 아인슈페너",price:"아메리카노 4,300원, 흑임자슈페너 6,000원",hours:"월–금 07:50–21:30, 토·일 11:30–21:30",evidence:"네이버 평점 <b>4.73</b>, 방문자 리뷰 <b>2,167</b>",tags:["작업","모임","포장"],src:[["출처 보기","https://daejeon.ferrorium.com/p/food/1369848444"]]},
+  {name:"토우베이크하우스",region:"신성동",kind:"카페·베이커리",cat:"베이커리",menu:"버터바, 맘모스빵",price:"버터바 3,500~3,800원, 맘모스 4,800~5,000원",hours:"월 휴무, 화–금 11:00–21:00, 토·일 11:00–20:00",evidence:"네이버 평점 <b>4.93</b>, 방문자 리뷰 <b>1,138</b>",tags:["포장","선물","데이트"],src:[["출처 보기","https://daejeon.ferrorium.com/p/food/1052789569"]]},
+  {name:"은샘치아바타",region:"신성동",kind:"카페·베이커리",cat:"베이커리",menu:"치아바타, 유기농 통밀 사워도우",price:"플레인 3,500원, 대파크림치즈 4,500원, 사워도우 6,000원",hours:"월–금 11:00–18:00, 토·일 휴무 (출처 상이)",evidence:"당근 <b>4.7</b>·후기 <b>58</b>, 네이버 방문자 리뷰 <b>519</b>",tags:["포장","식사빵"],src:[["출처 보기","https://daejeon.ferrorium.com/p/food/1941794709"]]},
+  {name:"포를리",region:"신성동",kind:"카페·베이커리",cat:"베이커리",menu:"잠봉뵈르, 소금빵, 치아바타·깜파뉴",price:"소금빵 3,500원, 치아바타 3,800원",hours:"월–토 08:00–19:00, 일 휴무",evidence:"네이버 평점 <b>4.96</b>, 방문자 리뷰 <b>763</b>",tags:["포장","브런치","식사빵"],src:[["출처 보기","https://daejeon.ferrorium.com/p/cafe/2089869923"]]},
+  {name:"리피피",region:"신성동",kind:"카페·베이커리",cat:"카페",menu:"글루텐프리 파운드케이크, 아메리칸 파이",price:"파운드 4,200~4,300원",hours:"월·일 휴무, 화–금 12:00–19:00, 토 12:00–17:30",evidence:"네이버 평점 <b>5.00</b>, 방문자 리뷰 <b>213</b>",tags:["데이트","포장","선물"],src:[["출처 보기","https://daejeon.ferrorium.com/p/cafe/1797169356"]]},
+  {name:"흥커피로스터스",region:"신성동",kind:"카페·베이커리",cat:"카페",menu:"호지차 아이스크림 라떼, 쿠키",price:"아메리카노 3,500원~, 쿠키 3,500원",hours:"매일 09:00–22:00 (주말 시간 출처 상이)",evidence:"맛플 <b>4.5</b>·<b>906건</b>, 구글 <b>4.5</b>·<b>191건</b>",tags:["작업","모임","포장"],src:[["다이닝코드","https://www.diningcode.com/profile.php?rid=s2DhKecz3KUu"]]},
+  {name:"마릇",region:"신성동",kind:"카페·베이커리",cat:"카페",menu:"딸기크레페, 드립커피",price:"아메리카노 3,800원, 크레페 13,500원",hours:"월–금 10:00–21:00, 토·일 12:00–19:00",evidence:"네이버 방문자 리뷰 <b>928</b>, 다이닝코드 <b>4.3</b>·<b>8건</b>",tags:["데이트","혼카페"],src:[["출처 보기","https://daejeon.ferrorium.com/p/cafe/1464497587"]]},
+  {name:"도노카페",region:"신성동",kind:"카페·베이커리",cat:"카페",menu:"화덕피자·화덕베이글 샌드위치",price:"리얼딸기라떼 7,000원, 그 외 확인 불가",hours:"월–금 08:00–17:00, 토 08:00–16:00, 일 휴무",evidence:"네이버 평점 <b>4.86</b> (리뷰 수 확인 불가)",tags:["브런치","데이트","아이동반"],src:[["출처 보기","https://daejeon.ferrorium.com/p/food/1444550323"]]},
+  {name:"사잇길 디저트카페",region:"대평리(대동)",kind:"카페·베이커리",cat:"카페",menu:"시그니처 푸딩파르페, 티라미수 타르트",price:"3,500~9,500원",hours:"월–금 11:00–20:30, 토·일 12:00–20:30",evidence:"네이버 평점 <b>4.90</b>, 리뷰 <b>291</b>",tags:["작업","모임","포장"],src:[["출처 보기","https://hamgae.com/place/40574/%EC%82%AC%EC%9E%87%EA%B8%B8-%EB%94%94%EC%A0%80%ED%8A%B4%EC%B9%B4%ED%8E%98/"]]},
+  {name:"케이크상점",region:"대평리(대동)",kind:"카페·베이커리",cat:"베이커리",menu:"조각케이크, 조각모둠",price:"7,000~43,000원",hours:"화–토 10:00–19:00, 일·월 휴무",evidence:"네이버 방문자 리뷰 <b>367</b>, 다이닝코드 <b>4.7</b>·<b>2건</b>",tags:["포장","기념일"],src:[["출처 보기","https://daejeon.ferrorium.com/p/food/1306307067"]]},
+  {name:"톤블랙로스터스",region:"대평리(대동)",kind:"카페·베이커리",cat:"카페",menu:"아메리카노, 핸드드립",price:"4,000~6,000원",hours:"매일 11:00–24:00",evidence:"네이버 평점 <b>4.61</b>, 방문자 리뷰 <b>304</b>",tags:["작업","데이트","혼카페"],src:[["출처 보기","https://daejeon.ferrorium.com/p/food/1077955028"]]},
+  {name:"마드몽",region:"대평리(대동)",kind:"카페·베이커리",cat:"카페",menu:"몽이 라떼 슈페너, 바스크 치즈 케이크, 크로플",price:"4,000~6,500원",hours:"목 휴무, 그 외 10:00–22:00",evidence:"네이버 평점 <b>4.96</b>, 방문자 리뷰 <b>762</b>",tags:["데이트","모임"],src:[["출처 보기","https://daejeon.ferrorium.com/p/cafe/1126582751"]]},
+  {name:"아임일리터 대동오거리점",region:"대평리(대동)",kind:"카페·베이커리",cat:"카페",menu:"아메리카노, 초코청크 휘낭시에",price:"2,000~6,800원",hours:"월–금 07:00–22:30, 토·일 08:00–22:30",evidence:"네이버 방문자 리뷰 <b>110</b> (평점 미표기)",tags:["포장"],src:[["출처 보기","https://daejeon.ferrorium.com/p/food/2071883476"]]},
+  {name:"디카페",region:"대평리(대동)",kind:"카페·베이커리",cat:"카페",menu:"쌀소금빵, 고구마쌀빵",price:"1,500~4,500원",hours:"09:00–19:30, 일 휴무",evidence:"당근 평점 <b>4.9</b>, 후기 <b>59</b>",tags:["포장","예약"],src:[["당근","https://www.daangn.com/kr/local-profile/%EB%94%94%EC%B9%B4%ED%8E%98-v5n4ng98xfs6/"]]},
+  {name:"카페디귿",region:"대평리(대동)",kind:"카페·베이커리",cat:"카페",menu:"아메리카노, 카푸치노",price:"2,800~5,500원",hours:"월–금 08:30–20:30, 토 10:00–20:30, 일 휴무",evidence:"네이버 방문자 리뷰 <b>61</b>, 다이닝코드 <b>5.0</b>·<b>2건</b>",tags:["혼카페","모임","포장"],src:[["출처 보기","https://daejeon.ferrorium.com/p/food/2064736320"]]},
+  {name:"파리바게뜨 대전대동점",region:"대평리(대동)",kind:"카페·베이커리",cat:"베이커리",menu:"우유식빵, 단팥빵",price:"인기 메뉴 2,100~4,100원",hours:"매일 07:00–22:30",evidence:"네이버 평점 <b>4.28</b>, 방문자 리뷰 <b>2,163</b>",tags:["포장"],src:[["출처 보기","https://daejeon.ferrorium.com/p/food/19965918"]]},
+  {name:"빵 한모금",region:"대평리(자양동)",kind:"카페·베이커리",cat:"베이커리",menu:"크로와상, 미트파이, 소금빵",price:"2,700~5,500원",hours:"10:00–20:00",evidence:"당근 평점 <b>4.9</b>, 후기 <b>59</b>",tags:["포장","예약"],src:[["당근","https://www.daangn.com/kr/local-profile/%EB%B9%B5-%ED%95%9C%EB%AA%A8%EA%B8%88-6336nsyvcigx/"]]},
+  {name:"베이커리킥",region:"대평리(자양동)",kind:"카페·베이커리",cat:"베이커리",menu:"명란 매쉬드포테이토 소금빵, 과일산도",price:"2,800~6,000원",hours:"매일 11:00–20:30",evidence:"네이버 평점 <b>4.61</b>, 방문자 리뷰 <b>167</b>",tags:["데이트","포장"],src:[["출처 보기","https://daejeon.ferrorium.com/p/cafe/2032242378"]]},
+  {name:"미토베이크",region:"대평리(신흥동)",kind:"카페·베이커리",cat:"베이커리",menu:"소금빵, 바닐라라떼",price:"확인 불가",hours:"매일 09:30–19:00",evidence:"네이버 공개 후기 <b>23건</b> 교차검증 (평점 확인 불가)",tags:["혼카페","휴식"],src:[["출처 보기","https://dongnecoffeenote.com/c/92542"]]},
+  {name:"여기소제",region:"대평리(소제동)",kind:"카페·베이커리",cat:"카페",menu:"말차크림라떼, 아인슈페너",price:"6,500~7,000원",hours:"매일 11:30–22:00",evidence:"네이버 평점 <b>4.62</b>, 방문자 리뷰 <b>651</b>",tags:["데이트"],src:[["출처 보기","https://daejeon.ferrorium.com/p/cafe/1661978498"]]},
+  {name:"유어메이",region:"대평리(소제동)",kind:"카페·베이커리",cat:"카페",menu:"옥수수크림 라떼, 레몬 파운드 케이크",price:"4,500~6,300원",hours:"월 휴무, 화–토 12:00–19:00, 일 10:00–17:00",evidence:"네이버 평점 <b>4.95</b>, 방문자 리뷰 <b>67</b>",tags:["작업","데이트","모임"],src:[["출처 보기","https://daejeon.ferrorium.com/p/cafe/2051177335"]]}
 ];
+PLACES.forEach(function(p){
+  if (!p.region) p.region = "반석역";
+  if (!p.kind) p.kind = "맛집";
+});
 
 var QUICK = [
   ["해장", [["바다양푼이동태탕","동태탕"],["98도씨국밥","얼큰국밥"],["굴이야기","굴국밥·굴해장국"],["청린","짬뽕"],["이순신소국밥","24시간"],["중국성","짬뽕"],["바글바글 김치찌개",""]]],
@@ -263,20 +341,35 @@ var QUICK = [
   ["모임·가족", [["청린","룸"],["한마음정육식당",""],["쌈촌오리",""],["샤브마니아",""],["운탄",""],["고반식당",""],["동신수산",""],["리엔차이",""]]],
   ["데이트", [["피제리아 다알리",""],["펄스맥",""],["봉다리크랩",""],["로치아",""],["카쿠레바",""],["소로소로",""]]],
   ["가성비", [["여우야떡볶이",""],["겸스키친",""],["김가네시민고기국수",""],["98도씨국밥",""],["주헤히스","브런치 무한리필"],["중국성",""]]],
-  ["카페·간식", [["라다크","소금빵"],["연선흠베이커리카페",""],["가치읻다","스콘"]]]
+  ["카페·간식", [["라다크","소금빵"],["연선흠베이커리카페",""],["가치읻다","스콘"]]],
+  ["작업하기 좋은 카페", [["커피1011","신성동"],["블랙노트커피로스터스","신성동"],["흥커피로스터스","신성동"],["톤블랙로스터스","대동·24시"],["사잇길 디저트카페","대동"]]],
+  ["포장·선물 베이커리", [["토우베이크하우스","신성동"],["포를리","신성동"],["은샘치아바타","신성동"],["디프카페","신성동"],["케이크상점","대동"],["디카페","대동"]]],
+  ["아침 일찍 여는 카페", [["커피1011","07:50"],["포를리","08:00"],["도노카페","08:00"],["아임일리터","07:00"],["파리바게뜨 대전대동점","07:00"]]]
 ];
 
-var FILTERS = ["전체","해장","혼밥","모임","데이트","가족","가성비","카페·간식"];
+var REGIONS = ["전체 지역","반석역","신성동","대평리"];
+var KINDS = ["전체 종목","맛집","카페·베이커리"];
+var FILTERS = ["전체","해장","혼밥","모임","데이트","가족","가성비","작업","포장","카페·간식"];
+var activeRegion = "전체 지역";
+var activeKind = "전체 종목";
 var activeFilter = "전체";
 var query = "";
 
 function esc(s){
   return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
 }
+function matchesRegion(p, r){
+  if (r === "전체 지역") return true;
+  return p.region.indexOf(r) === 0;
+}
+function matchesKind(p, k){
+  if (k === "전체 종목") return true;
+  return p.kind === k;
+}
 function matchesFilter(p, f){
   if (f === "전체") return true;
   if (f === "카페·간식"){
-    return p.tags.indexOf("간식") !== -1 || p.cat.indexOf("카페") !== -1 || p.cat.indexOf("베이커리") !== -1;
+    return p.kind === "카페·베이커리" || p.tags.indexOf("간식") !== -1 || p.cat.indexOf("카페") !== -1 || p.cat.indexOf("베이커리") !== -1;
   }
   return p.tags.some(function(t){ return t.indexOf(f) === 0; });
 }
@@ -298,21 +391,36 @@ QUICK.forEach(function(row){
 });
 
 /* filter buttons */
-var filtersEl = document.getElementById("filters");
-FILTERS.forEach(function(f){
-  var n = PLACES.filter(function(p){ return matchesFilter(p, f); }).length;
-  var b = document.createElement("button");
-  b.type = "button";
-  b.className = "filter-btn";
-  b.dataset.filter = f;
-  b.setAttribute("aria-pressed", f === activeFilter ? "true" : "false");
-  b.innerHTML = esc(f) + '<span class="n">' + n + "</span>";
-  b.addEventListener("click", function(){
-    activeFilter = f;
-    render();
+function buildFilters(elId, values, countFn, getActive, setActive){
+  var el = document.getElementById(elId);
+  values.forEach(function(v){
+    var n = PLACES.filter(function(p){ return countFn(p, v); }).length;
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "filter-btn";
+    b.dataset.value = v;
+    b.setAttribute("aria-pressed", v === getActive() ? "true" : "false");
+    b.innerHTML = esc(v) + '<span class="n">' + n + "</span>";
+    b.addEventListener("click", function(){
+      setActive(v);
+      render();
+    });
+    el.appendChild(b);
   });
-  filtersEl.appendChild(b);
-});
+  return el;
+}
+var regionEl = buildFilters("region-filters", REGIONS, matchesRegion,
+  function(){ return activeRegion; }, function(v){ activeRegion = v; });
+var kindEl = buildFilters("kind-filters", KINDS, matchesKind,
+  function(){ return activeKind; }, function(v){ activeKind = v; });
+var filtersEl = buildFilters("filters", FILTERS, matchesFilter,
+  function(){ return activeFilter; }, function(v){ activeFilter = v; });
+
+function syncPressed(el, active){
+  Array.prototype.forEach.call(el.children, function(b){
+    b.setAttribute("aria-pressed", b.dataset.value === active ? "true" : "false");
+  });
+}
 
 document.getElementById("search").addEventListener("input", function(e){
   query = e.target.value.trim();
@@ -328,7 +436,7 @@ function cardHTML(p, idx){
     return '<a href="' + esc(s[1]) + '" target="_blank" rel="noopener noreferrer">' + esc(s[0]) + ' <span aria-hidden="true">↗</span></a>';
   }).join('<span class="sep">·</span>');
   return '<article class="card" id="card-' + idx + '">'
-    + '<div class="card-top"><span class="cat">' + esc(p.cat) + '</span><span class="no">' + (idx + 1) + " / " + PLACES.length + "</span></div>"
+    + '<div class="card-top"><span class="chips"><span class="region">' + esc(p.region) + '</span><span class="cat">' + esc(p.cat) + '</span></span><span class="no">' + (idx + 1) + " / " + PLACES.length + "</span></div>"
     + "<h3>" + esc(p.name) + "</h3>"
     + '<p class="evidence"><span class="label">후기 근거</span>' + p.evidence + "</p>"
     + "<dl>"
@@ -341,31 +449,53 @@ function cardHTML(p, idx){
     + "</article>";
 }
 
+function resetAll(){
+  activeRegion = "전체 지역"; activeKind = "전체 종목"; activeFilter = "전체"; query = "";
+  document.getElementById("search").value = "";
+}
+
 function render(){
-  Array.prototype.forEach.call(filtersEl.children, function(b){
-    b.setAttribute("aria-pressed", b.dataset.filter === activeFilter ? "true" : "false");
-  });
+  syncPressed(regionEl, activeRegion);
+  syncPressed(kindEl, activeKind);
+  syncPressed(filtersEl, activeFilter);
   var q = query.toLowerCase();
   var visible = PLACES.map(function(p, i){ return {p:p, i:i}; }).filter(function(x){
+    if (!matchesRegion(x.p, activeRegion)) return false;
+    if (!matchesKind(x.p, activeKind)) return false;
     if (!matchesFilter(x.p, activeFilter)) return false;
     if (!q) return true;
-    var hay = (x.p.name + " " + x.p.cat + " " + x.p.menu + " " + x.p.tags.join(" ")).toLowerCase();
+    var hay = (x.p.name + " " + x.p.region + " " + x.p.kind + " " + x.p.cat + " " + x.p.menu + " " + x.p.tags.join(" ")).toLowerCase();
     return hay.indexOf(q) !== -1;
   });
   var grid = document.getElementById("grid");
   if (!visible.length){
-    grid.innerHTML = '<div class="empty">조건에 맞는 식당이 없습니다.<br /><button type="button" id="reset">전체 보기</button></div>';
+    grid.innerHTML = '<div class="empty">조건에 맞는 곳이 없습니다.<br /><button type="button" id="reset">전체 보기</button></div>';
     document.getElementById("reset").addEventListener("click", function(){
-      activeFilter = "전체"; query = "";
-      document.getElementById("search").value = "";
+      resetAll();
       render();
     });
   } else {
     grid.innerHTML = visible.map(function(x){ return cardHTML(x.p, x.i); }).join("");
   }
-  var label = activeFilter === "전체" ? "전체" : activeFilter;
+  var parts = [];
+  if (activeRegion !== "전체 지역") parts.push(activeRegion);
+  if (activeKind !== "전체 종목") parts.push(activeKind);
+  if (activeFilter !== "전체") parts.push(activeFilter);
+  if (query) parts.push('"' + query + '" 검색');
+  var label = parts.length ? parts.join(" · ") : "전체";
   document.getElementById("count").innerHTML =
-    "<b>" + esc(label) + "</b>" + (query ? ' · "' + esc(query) + '" 검색' : "") + " — " + visible.length + "곳";
+    "<b>" + esc(label) + "</b> — " + visible.length + "곳";
+}
+
+function jumpTo(idx){
+  resetAll();
+  render();
+  var card = document.getElementById("card-" + idx);
+  if (card){
+    card.scrollIntoView({behavior:"smooth", block:"center"});
+    card.classList.add("flash");
+    setTimeout(function(){ card.classList.remove("flash"); }, 1800);
+  }
 }
 
 quickGrid.addEventListener("click", function(e){
@@ -374,17 +504,140 @@ quickGrid.addEventListener("click", function(e){
   var key = btn.dataset.jump;
   var idx = -1;
   PLACES.forEach(function(p, i){ if (idx < 0 && p.name.indexOf(key) === 0) idx = i; });
-  if (idx < 0) return;
-  activeFilter = "전체"; query = "";
-  document.getElementById("search").value = "";
-  render();
-  var card = document.getElementById("card-" + idx);
-  if (card){
-    card.scrollIntoView({behavior:"smooth", block:"center"});
-    card.classList.add("flash");
-    setTimeout(function(){ card.classList.remove("flash"); }, 1800);
-  }
+  if (idx >= 0) jumpTo(idx);
 });
+
+/* ---------- finder: purpose + party size ---------- */
+var PURPOSES = [
+  {label:"회식", tags:["회식","단체","모임"], kinds:["맛집"], phrase:"회식·단체 모임에 맞는 곳"},
+  {label:"데이트", tags:["데이트"], phrase:"데이트 태그가 붙은 곳"},
+  {label:"혼밥·혼커피", tags:["혼밥","혼커피","혼카페"], phrase:"혼자 가기 좋은 곳"},
+  {label:"가족모임", tags:["가족","부모님","아이와 함께","아이동반"], phrase:"가족과 가기 좋은 곳"},
+  {label:"해장", tags:["해장"], kinds:["맛집"], phrase:"해장 메뉴가 있는 곳"},
+  {label:"작업·공부", tags:["작업"], phrase:"작업하기 좋은 카페"},
+  {label:"포장·선물", tags:["포장","선물"], phrase:"포장·선물하기 좋은 곳"},
+  {label:"가성비 점심", tags:["가성비","든든한 점심"], kinds:["맛집"], phrase:"부담 없이 든든한 점심"}
+];
+var PARTIES = ["무관","1명","2명","3–4명","5명 이상"];
+var activePurpose = null;
+var activeParty = "무관";
+
+function hasTag(p, t){
+  return p.tags.some(function(x){ return x.indexOf(t) === 0; });
+}
+function partyScore(p, party){
+  if (party === "1명"){
+    var s = 0;
+    if (hasTag(p,"혼밥") || hasTag(p,"혼커피") || hasTag(p,"혼카페")) s += 3;
+    if (hasTag(p,"단체") || hasTag(p,"회식")) s -= 2;
+    return s;
+  }
+  if (party === "2명"){
+    var s2 = 0;
+    if (hasTag(p,"데이트")) s2 += 2;
+    if (hasTag(p,"단체")) s2 -= 1;
+    return s2;
+  }
+  if (party === "3–4명"){
+    var s3 = 0;
+    if (hasTag(p,"모임") || hasTag(p,"가족")) s3 += 2;
+    return s3;
+  }
+  if (party === "5명 이상"){
+    var s4 = 0;
+    if (hasTag(p,"단체")) s4 += 3;
+    if (hasTag(p,"회식")) s4 += 2;
+    if (hasTag(p,"모임")) s4 += 2;
+    if (hasTag(p,"룸")) s4 += 2;
+    if (hasTag(p,"가족")) s4 += 1;
+    if (p.kind === "카페·베이커리" && !hasTag(p,"모임")) s4 -= 3;
+    if (hasTag(p,"혼밥") && !hasTag(p,"모임")) s4 -= 2;
+    return s4;
+  }
+  return 0;
+}
+function partyPhrase(p, party){
+  if (party === "1명" && (hasTag(p,"혼밥") || hasTag(p,"혼커피") || hasTag(p,"혼카페"))) return "혼자 가기 편함";
+  if (party === "2명" && hasTag(p,"데이트")) return "둘이 가기 좋음";
+  if (party === "3–4명" && (hasTag(p,"모임") || hasTag(p,"가족"))) return "3–4명 모임에 무난함";
+  if (party === "5명 이상"){
+    if (hasTag(p,"단체")) return "단체 손님을 받는 곳";
+    if (hasTag(p,"룸")) return "룸이 있어 단체에 좋음";
+    if (hasTag(p,"회식") || hasTag(p,"모임")) return "여럿이 모이기 좋은 곳";
+  }
+  return "";
+}
+function stripTags(html){
+  var d = document.createElement("div");
+  d.innerHTML = html;
+  return d.textContent;
+}
+
+function renderFinder(){
+  var box = document.getElementById("finder-results");
+  if (!activePurpose){
+    box.innerHTML = '<p class="finder-hint">목적을 고르면 추천이 바로 나옵니다. 인원까지 고르면 더 정확해집니다.</p>';
+    return;
+  }
+  var purpose = null;
+  PURPOSES.forEach(function(x){ if (x.label === activePurpose) purpose = x; });
+  var scored = PLACES.map(function(p, i){
+    if (purpose.kinds && purpose.kinds.indexOf(p.kind) === -1) return null;
+    var matched = purpose.tags.filter(function(t){ return hasTag(p, t); });
+    if (!matched.length) return null;
+    var score = matched.length * 4 + partyScore(p, activeParty);
+    /* main tag first in the list counts extra */
+    if (hasTag(p, purpose.tags[0])) score += 2;
+    return {p:p, i:i, score:score, matched:matched};
+  }).filter(Boolean);
+  scored.sort(function(a, b){ return b.score - a.score || a.i - b.i; });
+  var top = scored.slice(0, 6);
+  if (!top.length){
+    box.innerHTML = '<p class="finder-hint">조건에 맞는 곳이 없습니다. 인원을 바꿔보세요.</p>';
+    return;
+  }
+  box.innerHTML = '<div class="rec-list">' + top.map(function(x){
+    var bits = ["<b>" + esc(purpose.phrase) + "</b>"];
+    var pp = partyPhrase(x.p, activeParty);
+    if (pp) bits.push(esc(pp));
+    bits.push(esc(stripTags(x.p.evidence)));
+    return '<div class="rec">'
+      + '<div class="rec-head"><button type="button" class="rec-name" data-rec="' + x.i + '">' + esc(x.p.name) + '</button>'
+      + '<span class="rec-meta">' + esc(x.p.region) + " · " + esc(x.p.cat) + "</span></div>"
+      + '<p class="rec-reason">' + bits.join(" · ") + "</p>"
+      + "</div>";
+  }).join("") + "</div>";
+}
+
+function buildChips(elId, values, getActive, setActive){
+  var el = document.getElementById(elId);
+  values.forEach(function(v){
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "filter-btn";
+    b.dataset.value = v;
+    b.setAttribute("aria-pressed", v === getActive() ? "true" : "false");
+    b.textContent = v;
+    b.addEventListener("click", function(){
+      setActive(v);
+      syncPressed(el, getActive());
+      renderFinder();
+    });
+    el.appendChild(b);
+  });
+  return el;
+}
+buildChips("purpose-filters", PURPOSES.map(function(x){ return x.label; }),
+  function(){ return activePurpose; },
+  function(v){ activePurpose = (activePurpose === v) ? null : v; });
+buildChips("party-filters", PARTIES,
+  function(){ return activeParty; },
+  function(v){ activeParty = v; });
+document.getElementById("finder-results").addEventListener("click", function(e){
+  var btn = e.target.closest("[data-rec]");
+  if (btn) jumpTo(parseInt(btn.dataset.rec, 10));
+});
+renderFinder();
 
 render();
 </script>
