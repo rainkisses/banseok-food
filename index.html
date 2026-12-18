@@ -51,6 +51,9 @@
   .lede{color:var(--ink-2);font-size:16.5px;max-width:680px;margin:0}
   .meta{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:18px;color:var(--ink-3);font-size:13.5px}
   .meta b{color:var(--ink-2);font-weight:600}
+  .meta .date{font-size:12px}
+  .criteria{margin:12px 0 0;color:var(--ink-3);font-size:13px;max-width:780px}
+  .criteria b{color:var(--ink-2);font-weight:700}
 
   /* ---------- quick picks ---------- */
   .quick{margin:34px 0 6px;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px 22px 14px;box-shadow:var(--shadow)}
@@ -147,7 +150,7 @@
   dd{margin:0;color:var(--ink)}
   dd.price{font-weight:700}
   dd.room-yes{color:var(--green-deep);font-weight:700}
-  .tag.room{color:var(--green-deep);background:var(--green-soft);font-weight:700}
+  .tag.room,.tag.hosting{color:var(--green-deep);background:var(--green-soft);font-weight:700}
   .unknown{color:var(--amber);font-weight:700}
   .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
   .tag{font-size:12.5px;font-weight:600;color:var(--ink-2);background:var(--chip);border-radius:999px;padding:4px 10px}
@@ -195,14 +198,14 @@
 <div class="wrap">
   <header>
     <div class="station"><span class="badge" aria-hidden="true">1</span> 대전 1호선 반석역 · 신성동(자운대 인근) · 대평리(세종 금남면)</div>
-    <h1>반석역·신성동·대평리<br /><span class="accent">맛집·카페 91곳</span></h1>
+    <h1>반석역·신성동·대평리<br /><span class="accent">맛집·카페 103곳</span></h1>
     <div class="meta">
-      <span>데이터 기준일 <b>2026년 12월 18일</b></span>
-      <span>업데이트 <b>분기 1회</b></span>
-      <span>반석역 맛집 <b>45곳</b></span>
-      <span>신성동(자운대 인근) 맛집 <b>12곳</b> · 카페·베이커리 <b>12곳</b></span>
-      <span>대평리(세종 금남면) 맛집 <b>10곳</b> · 카페·베이커리 <b>12곳</b></span>
+      <span class="date">데이터 기준일 <b>2026년 12월 18일</b></span>
+      <span>반석역 맛집 <b>43곳</b> · 카페 <b>2곳</b> · 베이커리 <b>3곳</b></span>
+      <span>신성동(자운대 인근) 맛집 <b>18곳</b> · 카페·베이커리 <b>12곳</b></span>
+      <span>대평리(세종 금남면) 맛집 <b>13곳</b> · 카페·베이커리 <b>12곳</b></span>
     </div>
+    <p class="criteria"><b>선정 기준</b> · 후기·평점 기반 선정 — 네이버 평점 4.5 이상·리뷰 100건 이상, 또는 4.7 이상·50건 이상, 또는 타 플랫폼 4.3 이상·평가 30건 이상. 일부 접대·프라이빗 장소는 룸·용도를 고려해 함께 실었고, 후기 근거는 카드에 표시했습니다.</p>
   </header>
 
   <section class="quick" aria-labelledby="quick-title">
@@ -213,7 +216,7 @@
 
   <section class="finder" aria-labelledby="finder-title">
     <h2 id="finder-title">오늘 어디 갈까요?</h2>
-    <p class="sub">목적과 인원을 고르면 맞는 곳을 추천합니다. 회식은 룸이 있는 곳을 먼저 보여줍니다.</p>
+    <p class="sub">목적과 인원을 고르면 맞는 곳을 추천합니다. 접대·회식은 룸이 있는 곳을 먼저 보여줍니다.</p>
     <div class="finder-row">
       <span class="filter-label" id="purpose-label">목적</span>
       <div class="filters" id="purpose-filters" role="group" aria-labelledby="purpose-label"></div>
@@ -249,7 +252,8 @@
   <section class="notes" aria-labelledby="notes-title">
     <h2 id="notes-title">안내</h2>
     <ul>
-      <li><b>데이터 기준일</b> · 2026년 12월 18일 기준이며, 분기 1회 업데이트합니다.</li>
+      <li><b>데이터 기준일</b> · 2026년 12월 18일 기준입니다.</li>
+      <li><b>접대·프라이빗</b> · 접대 태그가 붙은 곳은 룸·프라이빗 공간이 있는 곳 위주이며, 확인이 필요한 곳은 카드에 표시했습니다. 룸 예약은 매장에 먼저 확인하세요.</li>
       <li><b>룸·단체석</b> · 수용인원은 카드에 표시했습니다. 확인되지 않은 항목은 ‘확인 불가’로 표시됩니다. 단체 예약 전에는 매장에 확인하세요.</li>
       <li>평점·리뷰 수는 출처마다 다를 수 있습니다.</li>
     </ul>
@@ -436,6 +440,8 @@ var PLACES = [
     "hours": "매일 11:30–22:30, 브레이크 14:30–16:40",
     "evidence": "네이버 <b>4.91</b>/1,070건",
     "tags": [
+      "접대",
+      "프라이빗",
       "모임",
       "회식",
       "가족",
@@ -446,7 +452,8 @@ var PLACES = [
         "출처 보기",
         "https://xn--299ayyj02d.com/%EB%A7%A4%EC%9E%A5/%ED%95%9C%EB%A7%88%EC%9D%8C%EC%A0%95%EC%9C%A1%EC%8B%9D%EB%8B%B9-%EB%8C%80%EC%A0%84%EB%B0%98%EC%84%9D%EC%A0%90"
       ]
-    ]
+    ],
+    "note": "단체모임 후기 다수, 캐주얼한 접대·회식용"
   },
   {
     "name": "봉다리크랩",
@@ -648,6 +655,8 @@ var PLACES = [
     "hours": "매일 11:30–21:30, 평일 브레이크 15:00–17:00",
     "evidence": "구글 <b>4.3</b>/483건",
     "tags": [
+      "접대",
+      "프라이빗",
       "가족",
       "모임",
       "든든한 점심"
@@ -657,7 +666,8 @@ var PLACES = [
         "출처 보기",
         "https://daejeon.ferrorium.com/p/food/947816139"
       ]
-    ]
+    ],
+    "note": "상견례·가족모임·회식, 건물 뒤 무료주차, 콜키지 프리"
   },
   {
     "name": "리엔차이",
@@ -669,16 +679,19 @@ var PLACES = [
     "hours": "11:30–22:00, 브레이크 15:00–17:00, 수 휴무",
     "evidence": "구글 <b>4.3</b>/975건",
     "tags": [
+      "접대",
+      "프라이빗",
       "모임",
-      "가족",
-      "접대"
+      "가족"
     ],
     "src": [
       [
         "출처 보기",
         "https://daejeon.ferrorium.com/p/food/11856531"
       ]
-    ]
+    ],
+    "area": "죽동",
+    "note": "상견례·접대 후기 다수, 프라이빗 룸 코스. 주차 협소"
   },
   {
     "name": "카쿠레바",
@@ -767,8 +780,8 @@ var PLACES = [
   {
     "name": "라다크",
     "region": "반석역",
-    "kind": "맛집",
-    "cat": "카페·디저트",
+    "kind": "카페·베이커리",
+    "cat": "베이커리·카페",
     "menu": "소금빵, 아메리카노, 바질토마토소금빵",
     "price": "2,700~5,000원",
     "hours": "월 11:00–19:00, 화–일 08:00–22:00",
@@ -787,7 +800,7 @@ var PLACES = [
   {
     "name": "소로소로",
     "region": "반석역",
-    "kind": "맛집",
+    "kind": "카페·베이커리",
     "cat": "카페·디저트",
     "menu": "두쫀쿠, 소로슈페너, 토마토바질에이드",
     "price": "4,000~6,500원",
@@ -807,8 +820,8 @@ var PLACES = [
   {
     "name": "가치읻다",
     "region": "반석역",
-    "kind": "맛집",
-    "cat": "카페·디저트",
+    "kind": "카페·베이커리",
+    "cat": "베이커리·카페",
     "menu": "플레인스콘&딸기잼, 당근케이크, 무화과스콘",
     "price": "3,500~6,500원",
     "hours": "월·화·수·토·일 10:00–22:00, 목 10:00–18:00, 금 휴무",
@@ -835,6 +848,8 @@ var PLACES = [
     "hours": "매일 11:30–21:50",
     "evidence": "네이버 <b>4.65</b>/3,237건 · 구글 약 <b>3.8</b>",
     "tags": [
+      "접대",
+      "프라이빗",
       "가족",
       "모임"
     ],
@@ -843,7 +858,8 @@ var PLACES = [
         "출처 보기",
         "https://reviewade.com/restaurant/234571"
       ]
-    ]
+    ],
+    "note": "단체·행사형 접대에 적합, 엘리베이터"
   },
   {
     "name": "등불회관 대전 반석점",
@@ -875,6 +891,8 @@ var PLACES = [
     "hours": "매일 11:00–24:00",
     "evidence": "네이버 <b>4.79</b>/1,043건",
     "tags": [
+      "접대",
+      "프라이빗",
       "모임",
       "회식",
       "가족"
@@ -884,7 +902,8 @@ var PLACES = [
         "출처 보기",
         "https://daejeon.ferrorium.com/p/food/1425530372"
       ]
-    ]
+    ],
+    "note": "반석역 3번 출구 앞, 지하주차장 무료, 상견례 적합"
   },
   {
     "name": "우림칼국수 반석점",
@@ -910,8 +929,8 @@ var PLACES = [
   {
     "name": "본투비클래식 반석점",
     "region": "반석역",
-    "kind": "맛집",
-    "cat": "카페·디저트",
+    "kind": "카페·베이커리",
+    "cat": "베이커리·디저트",
     "menu": "오리지널 에그타르트, 플레인 휘낭시에",
     "price": "에그타르트 4,000원, 휘낭시에 3,500원",
     "hours": "매일 08:00–23:00",
@@ -992,7 +1011,7 @@ var PLACES = [
   {
     "name": "로아지스 마카롱",
     "region": "반석역",
-    "kind": "맛집",
+    "kind": "카페·베이커리",
     "cat": "카페·디저트",
     "menu": "마카롱, 아메리카노",
     "price": "마카롱 2,000원, 아메리카노 3,500원",
@@ -1144,6 +1163,8 @@ var PLACES = [
     "hours": "월–금 11:30–22:00, 토·일 11:00–22:00",
     "evidence": "네이버 <b>4.81</b>/3,589건",
     "tags": [
+      "접대",
+      "프라이빗",
       "모임",
       "회식",
       "가족",
@@ -1154,7 +1175,8 @@ var PLACES = [
         "출처 보기",
         "https://daejeon.ferrorium.com/p/food/15951421"
       ]
-    ]
+    ],
+    "note": "전석 프라이빗 개별룸, 상견례·회식 후기, 대형 전용주차장 무료"
   },
   {
     "name": "소보양본가 노은점",
@@ -1197,6 +1219,78 @@ var PLACES = [
         "https://daejeon.ferrorium.com/p/food/2025341081"
       ]
     ]
+  },
+  {
+    "name": "뜨랑한우 노은본점",
+    "region": "반석역",
+    "kind": "맛집",
+    "cat": "한식·한우구이",
+    "menu": "스페셜 모듬, 꽃등심, 점심특선",
+    "price": "모듬 100g 30,000원~, 점심특선 19,000~25,000원",
+    "hours": "매일 11:00–22:00, 브레이크 15:00–16:30",
+    "evidence": "네이버 <b>4.53</b>/1,499건",
+    "tags": [
+      "접대",
+      "프라이빗",
+      "모임",
+      "회식",
+      "가족"
+    ],
+    "src": [
+      [
+        "출처 보기",
+        "https://matple.com/place-detail?id=nhrcp2D9"
+      ]
+    ],
+    "note": "상견례·회식, 대부분 룸, 직원 구워줌, 발렛파킹"
+  },
+  {
+    "name": "각시한우 대전노은본점",
+    "region": "반석역",
+    "kind": "맛집",
+    "cat": "한식·한우구이",
+    "menu": "각시플러스, 각시명품, 등심",
+    "price": "각시플러스 117,000~126,000원, 각시명품 96,000원",
+    "hours": "매일 11:00–22:00",
+    "evidence": "네이버 <b>4.59</b>/337건, 구글 <b>4.4</b>/82건",
+    "tags": [
+      "접대",
+      "프라이빗",
+      "모임",
+      "회식",
+      "가족"
+    ],
+    "src": [
+      [
+        "출처 보기",
+        "https://daejeon.ferrorium.com/p/food/1557980777"
+      ]
+    ],
+    "note": "상견례·회식, 개별 룸 조용함 후기, 발렛파킹"
+  },
+  {
+    "name": "촌정선곤드레밥",
+    "region": "반석역",
+    "kind": "맛집",
+    "cat": "한식·곤드레밥 정식",
+    "menu": "곤드레정식, 곤뚝불정식",
+    "price": "12,000원 / 14,000원",
+    "hours": "매일 11:00–21:00, 브레이크 15:00–17:00",
+    "evidence": "맛플 집계 <b>4.5</b>/902건, 구글 약 <b>4.4</b>/102건",
+    "tags": [
+      "접대",
+      "프라이빗",
+      "가족",
+      "모임",
+      "부모님"
+    ],
+    "src": [
+      [
+        "출처 보기",
+        "https://matple.com/place-detail?id=6eYTmFYn"
+      ]
+    ],
+    "note": "정갈한 한식, 어른 점심·가족모임에 무난"
   },
   {
     "name": "수수하지만 굉장해 대전신성점",
@@ -1270,8 +1364,7 @@ var PLACES = [
     "hours": "월~금 11:30–22:00, 토 17:00–22:00, 일 휴무",
     "evidence": "네이버 평점 <b>4.90</b>, 방문자 리뷰 651",
     "tags": [
-      "모임",
-      "접대"
+      "모임"
     ],
     "src": [
       [
@@ -1349,15 +1442,17 @@ var PLACES = [
     "hours": "매일 17:00–23:30",
     "evidence": "네이버 평점 <b>4.82</b>, 방문자 리뷰 314",
     "tags": [
-      "모임",
-      "접대"
+      "접대",
+      "프라이빗",
+      "모임"
     ],
     "src": [
       [
         "출처 보기",
         "https://daejeon.ferrorium.com/p/food/236108564"
       ]
-    ]
+    ],
+    "note": "접대 태그, 단체회식 후기, 저녁 전용"
   },
   {
     "name": "수 조개전골",
@@ -1409,6 +1504,8 @@ var PLACES = [
     "hours": "09:00–23:00(출처 표기 기준)",
     "evidence": "네이버 평점 <b>4.92</b>, 방문자 리뷰 1,189",
     "tags": [
+      "접대",
+      "프라이빗",
       "점심",
       "저녁",
       "해장"
@@ -1418,7 +1515,8 @@ var PLACES = [
         "출처 보기",
         "https://hamgae.com/place/69930/%ED%95%98%EB%AF%B8%EC%98%A5/"
       ]
-    ]
+    ],
+    "note": "가벼운 손님 식사용"
   },
   {
     "name": "신성동국밥",
@@ -1440,6 +1538,153 @@ var PLACES = [
         "https://daejeon.ferrorium.com/p/food/1427781324"
       ]
     ]
+  },
+  {
+    "name": "한우김삿갓",
+    "region": "신성동",
+    "kind": "맛집",
+    "cat": "한식·한우구이",
+    "menu": "1++한우점심특선, 명품꽃등심 150g",
+    "price": "점심특선 29,000원, 꽃등심 45,000원",
+    "hours": "월–금 11:00–21:30, 토·일 11:00–21:00",
+    "evidence": "네이버 <b>4.56</b>/1,054건",
+    "tags": [
+      "접대",
+      "프라이빗",
+      "모임",
+      "회식",
+      "가족"
+    ],
+    "src": [
+      [
+        "출처 보기",
+        "https://www.diningcode.com/profile.php?rid=iNpkXtu6HZg4"
+      ]
+    ],
+    "note": "고급스러운·개별룸 태그, 식사대접 후기, 지하주차장 2시간 무료"
+  },
+  {
+    "name": "음식이있는풍경",
+    "region": "신성동",
+    "kind": "맛집",
+    "cat": "양식·이탈리안 코스",
+    "menu": "런치/디너 코스, 파스타",
+    "price": "런치 30,000~65,000원, 디너 55,000~75,000원",
+    "hours": "월–금 11:30–21:30, 토 12:00–21:30, 일 휴무",
+    "evidence": "구글 <b>4.3</b>/370건, 네이버 리뷰 643건",
+    "tags": [
+      "접대",
+      "프라이빗",
+      "데이트",
+      "모임"
+    ],
+    "src": [
+      [
+        "출처 보기",
+        "https://daejeon.ferrorium.com/p/food/1381034910"
+      ]
+    ],
+    "note": "격식있는·조용한 태그, 접대 방문목적. 전용 주차 없음"
+  },
+  {
+    "name": "섬마을",
+    "region": "신성동",
+    "kind": "맛집",
+    "cat": "한식·아구찜·해물찜",
+    "menu": "아구찜, 해물찜, 전복갈비탕",
+    "price": "아구찜 32,000~56,000원",
+    "hours": "월–토 11:00–21:30, 브레이크 15:00–17:00, 일 휴무",
+    "evidence": "네이버 <b>4.64</b>/600건",
+    "tags": [
+      "접대",
+      "프라이빗",
+      "모임",
+      "회식",
+      "가족"
+    ],
+    "src": [
+      [
+        "출처 보기",
+        "https://hamgae.com/place/41120/%EC%84%AC%EB%A7%88%EC%9D%84-%EC%95%84%EA%B5%AC%EC%B0%9C%EB%82%99%EC%A7%80%EB%B3%B6%EC%9D%88/"
+      ]
+    ],
+    "note": "자운대 인근 17년, 전용 주차장, 콜키지 프리",
+    "area": "자운동"
+  },
+  {
+    "name": "안도스시",
+    "region": "신성동",
+    "kind": "맛집",
+    "cat": "일식·초밥·사시미",
+    "menu": "점심특선, 프리미엄 초밥, 사시미세트",
+    "price": "점심 29,000원, 프리미엄 37,000원, 사시미 60,000원",
+    "hours": "매일 11:30–21:30, 브레이크 14:30–17:00",
+    "evidence": "네이버 <b>4.69</b>/2,266건",
+    "tags": [
+      "접대",
+      "프라이빗",
+      "모임",
+      "회식",
+      "데이트"
+    ],
+    "src": [
+      [
+        "출처 보기",
+        "https://daejeon.ferrorium.com/p/food/443989727"
+      ]
+    ],
+    "note": "프라이빗 룸, 접대·회식 방문목적, 고급스러운·조용한",
+    "area": "죽동"
+  },
+  {
+    "name": "스시타케",
+    "region": "신성동",
+    "kind": "맛집",
+    "cat": "일식·스시 오마카세",
+    "menu": "사시미 코스(Room), 디너 오마카세",
+    "price": "점심 35,000~50,000원, 룸코스 100,000원, 오마카세 130,000원",
+    "hours": "월–토 12:00–22:00, 브레이크 14:00–17:30, 일 휴무(확인 필요)",
+    "evidence": "네이버 <b>5.00</b>/76건",
+    "tags": [
+      "접대",
+      "프라이빗",
+      "데이트",
+      "모임"
+    ],
+    "src": [
+      [
+        "출처 보기",
+        "https://daejeon.ferrorium.com/p/food/1145276174"
+      ]
+    ],
+    "note": "소규모 조용한 오마카세 접대, 예약 필수",
+    "area": "죽동"
+  },
+  {
+    "name": "한마음정육식당 죽동점",
+    "region": "신성동",
+    "kind": "맛집",
+    "cat": "한식·정육식당",
+    "menu": "소 한마리, 돼지 한마리",
+    "price": "소 68,900원, 돼지 65,900원",
+    "hours": "월–목 16:00–23:00, 금–일 11:30–23:00",
+    "evidence": "네이버 <b>4.89</b>/452건",
+    "tags": [
+      "접대",
+      "프라이빗",
+      "회식",
+      "모임",
+      "단체",
+      "가족"
+    ],
+    "src": [
+      [
+        "출처 보기",
+        "https://xn--299ayyj02d.com/%EB%A7%A4%EC%9E%A5/%ED%95%9C%EB%A7%88%EC%9D%8C%EC%A0%95%EC%9C%A1%EC%8B%9D%EB%8B%B9-%EC%A3%BD%EB%8F%99%EC%A0%90"
+      ]
+    ],
+    "note": "단체 회식용, 평일 점심 없음",
+    "area": "죽동"
   },
   {
     "name": "용포호랑이칼국수",
@@ -1559,11 +1804,13 @@ var PLACES = [
     "region": "대평리",
     "kind": "맛집",
     "cat": "한식·한정식",
-    "menu": "간장꽃게장 정식, 보리굴비정식",
-    "price": "간장꽃게장 정식 38,000원",
+    "menu": "간장꽃게장 정식, 보리굴비정식, 옥정식 코스",
+    "price": "간장꽃게장 정식 38,000원, 보리굴비 30,000~35,000원, B코스 80,000원",
     "hours": "매일 11:30–21:30, 브레이크 14:30–17:30, 비정기 휴무 안내",
     "evidence": "맛플 통합 평점 <b>4.4</b>, 리뷰 184건 · 네이버 <b>4.4</b>, 157건",
     "tags": [
+      "접대",
+      "프라이빗",
       "가족",
       "모임",
       "회식"
@@ -1573,7 +1820,9 @@ var PLACES = [
         "출처 보기",
         "https://matple.com/place-detail?id=ccJgwmm1"
       ]
-    ]
+    ],
+    "area": "영곡리",
+    "note": "상견례·회식 적합, 예약제 운영"
   },
   {
     "name": "피제리아무로",
@@ -1585,6 +1834,8 @@ var PLACES = [
     "hours": "매일 11:00–21:30, 브레이크 15:00–17:00",
     "evidence": "네이버 평점 <b>4.89</b>, 방문자 리뷰 3,216건",
     "tags": [
+      "접대",
+      "프라이빗",
       "가족",
       "모임",
       "데이트"
@@ -1594,7 +1845,8 @@ var PLACES = [
         "출처 보기",
         "https://eatrank.co.kr/%EB%A7%A4%EC%9E%A5/%ED%94%BC%EC%A0%9C%EB%A6%AC%EC%95%84%EB%AC%B4%EB%A1%9C"
       ]
-    ]
+    ],
+    "note": "화덕피자·스테이크 양식 접대"
   },
   {
     "name": "브리오",
@@ -1606,6 +1858,8 @@ var PLACES = [
     "hours": "월–금 09:30–20:30, 토·일 10:00–20:30, 브레이크 15:00–17:00",
     "evidence": "네이버 평점 <b>4.85</b>, 방문자 리뷰 8,365건",
     "tags": [
+      "접대",
+      "프라이빗",
       "가족",
       "모임",
       "데이트"
@@ -1615,7 +1869,9 @@ var PLACES = [
         "출처 보기",
         "https://eatrank.co.kr/%EB%A7%A4%EC%9E%A5/%EB%B8%8C%EB%A6%AC%EC%98%A4"
       ]
-    ]
+    ],
+    "area": "호탄리",
+    "note": "넓은 좌석 간격, 단체손님 후기. 룸은 전화 확인 필수"
   },
   {
     "name": "덴스모크",
@@ -1627,6 +1883,8 @@ var PLACES = [
     "hours": "월·수–일 11:30–21:00, 브레이크 15:00–17:00, 화 휴무",
     "evidence": "네이버 평점 <b>4.87</b>, 방문자 리뷰 2,963건",
     "tags": [
+      "접대",
+      "프라이빗",
       "가족",
       "모임",
       "회식"
@@ -1636,7 +1894,9 @@ var PLACES = [
         "출처 보기",
         "https://eatrank.co.kr/%EB%A7%A4%EC%9E%A5/%EB%8D%B4%EC%8A%A4%EB%AA%A8%ED%81%AC"
       ]
-    ]
+    ],
+    "area": "부용리",
+    "note": "단체룸 예약 후기, 가벼운 손님·회식용"
   },
   {
     "name": "초정약수식당",
@@ -1658,6 +1918,82 @@ var PLACES = [
         "https://matple.com/area/%EC%84%B8%EC%A2%85/%EA%B8%88%EB%82%A8%EB%A9%B4/c/%ED%95%9C%EC%8B%9D"
       ]
     ]
+  },
+  {
+    "name": "한정담 세종본점",
+    "region": "대평리",
+    "kind": "맛집",
+    "cat": "한정식·보리굴비",
+    "menu": "명인의 귀한상, 손님상, 보리굴비 한상",
+    "price": "귀한상 59,000원, 손님상 42,000원, 보리굴비 30,000원",
+    "hours": "매일 11:00–20:30, 브레이크 15:00–17:00",
+    "evidence": "구글 <b>4.4</b>/44건, 리뷰 2,196개 표기",
+    "tags": [
+      "접대",
+      "프라이빗",
+      "가족",
+      "모임",
+      "회식"
+    ],
+    "src": [
+      [
+        "출처 보기",
+        "https://www.siksinhot.com/P/1566112"
+      ]
+    ],
+    "note": "상견례 후기 다수, 단독건물·넓은 주차·엘리베이터",
+    "area": "발산리"
+  },
+  {
+    "name": "우미상관",
+    "region": "대평리",
+    "kind": "맛집",
+    "cat": "한우 코스요리",
+    "menu": "런치코스, 채끝·안심·꽃등심",
+    "price": "런치 52,000원, 등심류 49,000~59,000원",
+    "hours": "월–금 11:30–22:00, 토·일 11:00–22:00, 브레이크 15:00–17:00",
+    "evidence": "네이버 리뷰 662건 (평점 확인 불가)",
+    "tags": [
+      "접대",
+      "프라이빗",
+      "모임",
+      "가족",
+      "데이트"
+    ],
+    "src": [
+      [
+        "출처 보기",
+        "https://eatrank.co.kr/%EB%A7%A4%EC%9E%A5/%EC%9A%B0%EB%AF%B8%EC%83%81%EA%B4%80"
+      ]
+    ],
+    "note": "상견례·기념일 후기, 직원 구워줌, 콜키지 가능",
+    "area": "호탄리"
+  },
+  {
+    "name": "농부의한우 본점",
+    "region": "대평리",
+    "kind": "맛집",
+    "cat": "한우 정육식당",
+    "menu": "한우구이, 갈비탕, 육회비빔밥",
+    "price": "갈비탕 14,000원, 구이 가격 확인 불가",
+    "hours": "월–토 11:00–21:30, 일 11:00–21:00, 브레이크 15:00–17:00",
+    "evidence": "네이버 <b>4.37</b>/609건, 구글 <b>3.9</b>/298건",
+    "tags": [
+      "접대",
+      "프라이빗",
+      "회식",
+      "모임",
+      "단체",
+      "가족"
+    ],
+    "src": [
+      [
+        "출처 보기",
+        "https://eatrank.co.kr/%EB%A7%A4%EC%9E%A5/%EB%86%8D%EB%B6%80%EC%9D%98%ED%95%9C%EC%9A%B0-%EB%B3%B8%EC%A0%90"
+      ]
+    ],
+    "note": "룸 수용 폭이 넓음, 상견례·회식 분류",
+    "area": "발산리"
   },
   {
     "name": "쿠아",
@@ -2157,7 +2493,7 @@ var PLACES = [
   }
 ];
 
-/* 회식 후보 39곳 룸·단체석 조사 (2026-12-18 기준). tier 2=룸 있음, 1=단체석·넓은 홀, 0=확인 불가 */
+/* 룸·단체석 정보 (2026-12-18 기준). tier 2=룸 있음, 1=단체석·넓은 홀, 0=확인 불가 */
 var ROOM = {
   "한마음정육식당 대전반석점": {tier:2, text:"룸 있음 · 프라이빗 단체룸 12~20명"},
   "고깃수라": {tier:1, text:"단체석 있음 · 별도 룸 확인 불가 (60명 회식 후기)"},
@@ -2168,7 +2504,7 @@ var ROOM = {
   "동신수산": {tier:2, text:"룸 있음 · 단체룸 200석 소개 (1층 80석+2층 120석)"},
   "완도수산": {tier:2, text:"룸 있음 · 입식 룸·단체 룸, 수용인원 확인 불가"},
   "서가집 대전반석본점": {tier:0, text:"룸·단체석 확인 불가"},
-  "청송한우타운": {tier:2, text:"룸 있음 · 단독룸 40여 개, 2인실~100인실"},
+  "청송한우타운": {tier:2, text:"룸 있음 · 단독룸 40여 개, 2인실~100인실 (4층 개별룸 2~14인)"},
   "돈락 노은점": {tier:1, text:"룸 확인 불가 · 단체 모임·회식 환영 소개, 넓은 매장"},
   "샤브마니아 반석점": {tier:1, text:"별도 룸 확인 불가 · 단체모임·회식 태그, 홀 중심"},
   "쌈촌오리": {tier:0, text:"룸·단체석 확인 불가"},
@@ -2184,7 +2520,7 @@ var ROOM = {
   "동양고메식당": {tier:1, text:"룸 없음 후기 · 파티션으로 단체 수용 가능한 홀"},
   "한잔": {tier:1, text:"단체석 있음 · 프라이빗룸 확인 불가, 수용인원 확인 불가"},
   "신야": {tier:0, text:"룸·단체석 확인 불가"},
-  "달광 대전 신성점": {tier:2, text:"룸 있음 · 좌식룸, 수용인원 확인 불가"},
+  "달광 대전 신성점": {tier:2, text:"룸 있음 · 좌식 룸형태 공간, 수용인원 확인 불가"},
   "수 조개전골": {tier:0, text:"룸·단체석 확인 불가"},
   "하미옥": {tier:2, text:"룸 있음 · 수용인원 확인 불가"},
   "수수하지만 굉장해 대전신성점": {tier:0, text:"룸·단체석 확인 불가 (2인석·4인석+바)"},
@@ -2193,16 +2529,29 @@ var ROOM = {
   "세종옥": {tier:2, text:"룸 있음 · 프라이빗룸·단체석, 수용인원 확인 불가"},
   "덴스모크": {tier:2, text:"룸 있음 · 룸 6~10명"},
   "피제리아무로": {tier:2, text:"룸 있음 · 룸 4~10명, 단체석 4~12명"},
-  "브리오": {tier:2, text:"프라이빗룸 표기 있음 (출처별 표기 엇갈림) · 수용인원 확인 불가"},
+  "브리오": {tier:1, text:"프라이빗룸 표기 엇갈림 · 룸 확인 불가, 수용인원 확인 불가"},
   "황금옻닭": {tier:2, text:"룸 있음 · 홀과 룸 좌석, 수용인원 확인 불가"},
   "초정약수식당": {tier:1, text:"프라이빗룸 확인 불가 · 단체 식사 가능 언급"},
   "용포호랑이칼국수": {tier:1, text:"단체석 있음 · 룸 확인 불가"},
-  "물맷돌한우곰탕": {tier:1, text:"단체 이용 가능 · 룸 확인 불가"}
+  "물맷돌한우곰탕": {tier:1, text:"단체 이용 가능 · 룸 확인 불가"},
+  "뜨랑한우 노은본점": {tier:2, text:"룸 있음 · 룸 4~42명, 프라이빗룸·단체석"},
+  "각시한우 대전노은본점": {tier:2, text:"룸 있음 · 프라이빗룸 확인, 수용인원 확인 불가"},
+  "촌정선곤드레밥": {tier:2, text:"룸 있음 · 프라이빗룸·단체석·대관 표기, 수용인원 확인 불가"},
+  "한우김삿갓": {tier:2, text:"룸 있음 · 룸 2~16명, 개별 룸 다수"},
+  "음식이있는풍경": {tier:2, text:"룸 있음 · 2층 룸 2곳, 단체 5인 이상 예약 후기, 최대 확인 불가"},
+  "섬마을": {tier:2, text:"룸 있음 · 단체룸 20인까지 후기·소개"},
+  "안도스시": {tier:2, text:"룸 있음 · 개별 룸 4인·6인·최대 12인"},
+  "스시타케": {tier:2, text:"룸 있음 · 테이블 룸 별도, 수용인원 확인 불가 (전체 최대 12명 소개)"},
+  "한마음정육식당 죽동점": {tier:2, text:"룸 있음 · 룸 8~28명"},
+  "한정담 세종본점": {tier:2, text:"룸 있음 · 3층 전체 룸, 2인·4인·6인실 후기, 단체룸 30명 소개"},
+  "우미상관": {tier:2, text:"룸 있음 · 전 테이블 개별 단독룸, 수용인원 확인 불가"},
+  "농부의한우 본점": {tier:2, text:"룸 있음 · 룸 2~40명, 단체석 2~110명"}
 };
 function roomOf(p){ return ROOM[p.name] || null; }
 
 var QUICK = [
   {region:"반석역", note:"대전 1호선 반석역 인근", rows:[
+    ["접대·프라이빗", [["청송한우타운","단독룸 한우"],["뜨랑한우","룸 한우"],["리엔차이","중식 코스 룸"],["완도수산","회 코스 룸"]]],
     ["해장", [["98도씨국밥","얼큰국밥"],["바글바글 김치찌개","갈비 김치찌개"],["중국성","짬뽕"],["소보양본가","소보양탕"]]],
     ["혼밥·가벼운 점심", [["김가네시민고기국수","고기국수"],["오도리코","마제소바"],["겸스키친","덮밥"],["오늘불백","불백"]]],
     ["든든한 점심", [["박혜경예담추어명가","추어탕+돌솥밥"],["샤브마니아","점심샤브"],["더테이블","석갈비 정식"],["우림칼국수","바지락칼국수"]]],
@@ -2214,6 +2563,7 @@ var QUICK = [
     ["아침 일찍 여는 곳", [["김가네시민고기국수","07:00부터"],["펄스맥","08:00부터"],["본투비클래식","08:00부터"]]]
   ]},
   {region:"신성동", note:"자운대 인근", rows:[
+    ["접대·프라이빗", [["한우김삿갓","개별룸 한우"],["음식이있는풍경","이탈리안 코스"],["안도스시","프라이빗 룸 초밥"],["달광","참치 스페셜"]]],
     ["해장", [["하미옥","소국밥"],["신성동국밥","돼지국밥"]]],
     ["혼밥·가벼운 점심", [["수수하지만 굉장해","모둠카츠정식"],["븟스시","1인 초밥 세트"],["종달새식당","돈가스"]]],
     ["든든한 점심", [["토모카츠","히레카츠"],["수수하지만 굉장해","치즈카츠정식"],["하미옥","수육국밥"]]],
@@ -2225,6 +2575,7 @@ var QUICK = [
     ["아침 일찍 여는 곳", [["커피1011","07:50부터"],["포를리","08:00부터"],["검은새끼돼지","에스프레소 08:00부터"],["블랙노트커피로스터스","08:00부터"]]]
   ]},
   {region:"대평리", note:"세종 금남면 대평리 인근", rows:[
+    ["접대·프라이빗", [["한정담","한정식 룸"],["우미상관","전석 단독룸 한우"],["세종옥","한정식 프라이빗룸"],["피제리아무로","룸 4~10명"]]],
     ["해장", [["밀밭길","고기국밥"],["충남순대","순대국밥"],["물맷돌한우곰탕","육개장"]]],
     ["혼밥·가벼운 점심", [["밀밭길","고기국수"],["충남순대","순대국밥"],["용포호랑이칼국수","닭칼국수"]]],
     ["든든한 점심", [["용포호랑이칼국수","조개부추칼국수"],["물맷돌한우곰탕","곰탕"],["세종옥","간장꽃게장 정식"]]],
@@ -2239,7 +2590,7 @@ var QUICK = [
 
 var REGIONS = ["전체 지역","반석역","신성동","대평리"];
 var KINDS = ["전체 종목","맛집","카페·베이커리"];
-var FILTERS = ["전체","해장","혼밥","모임","데이트","가족","가성비","작업","포장","카페·간식"];
+var FILTERS = ["전체","접대","프라이빗","해장","혼밥","모임","데이트","가족","가성비","작업","포장","카페·간식"];
 var activeRegion = "전체 지역";
 var activeKind = "전체 종목";
 var activeFilter = "전체";
@@ -2336,20 +2687,21 @@ function cardHTML(p, idx){
   var room = roomOf(p);
   var roomTag = (room && room.tier === 2) ? '<span class="tag room">룸 있음</span>' : "";
   var tags = roomTag + p.tags.map(function(t){
-    var hot = (t === "해장" || t.indexOf("해장(") === 0) ? " hot" : "";
+    var hot = (t === "해장" || t.indexOf("해장(") === 0) ? " hot" : ((t === "접대" || t === "프라이빗") ? " hosting" : "");
     return '<span class="tag' + hot + '">' + esc(t) + "</span>";
   }).join("");
   var src = p.src.map(function(s){
     return '<a href="' + esc(s[1]) + '" target="_blank" rel="noopener noreferrer">' + esc(s[0]) + ' <span aria-hidden="true">↗</span></a>';
   }).join('<span class="sep">·</span>');
   return '<article class="card" id="card-' + idx + '">'
-    + '<div class="card-top"><span class="chips"><span class="region">' + esc(regionLabel(p)) + '</span><span class="region">' + esc(p.kind) + '</span><span class="cat">' + esc(p.cat) + '</span></span><span class="no">' + (idx + 1) + " / " + PLACES.length + "</span></div>"
+    + '<div class="card-top"><span class="chips"><span class="region">' + esc(regionLabel(p)) + '</span>' + (p.area ? '<span class="region">' + esc(p.area) + '</span>' : "") + '<span class="region">' + esc(p.kind) + '</span><span class="cat">' + esc(p.cat) + '</span></span><span class="no">' + (idx + 1) + " / " + PLACES.length + "</span></div>"
     + "<h3>" + esc(p.name) + "</h3>"
     + '<p class="evidence"><span class="label">후기 근거</span>' + p.evidence + "</p>"
     + "<dl>"
     + '<div class="row"><dt>추천메뉴</dt><dd>' + esc(p.menu) + "</dd></div>"
     + '<div class="row"><dt>가격</dt><dd class="price">' + markUnknown(p.price) + "</dd></div>"
     + '<div class="row"><dt>영업시간</dt><dd>' + markUnknown(p.hours) + "</dd></div>"
+    + (p.note ? '<div class="row"><dt>접대</dt><dd>' + esc(p.note) + "</dd></div>" : "")
     + (room ? '<div class="row"><dt>룸·단체</dt><dd class="' + (room.tier === 2 ? "room-yes" : "") + '">' + markUnknown(room.text) + "</dd></div>" : "")
     + "</dl>"
     + '<div class="tags">' + tags + "</div>"
@@ -2373,7 +2725,7 @@ function render(){
     if (!matchesKind(x.p, activeKind)) return false;
     if (!matchesFilter(x.p, activeFilter)) return false;
     if (!q) return true;
-    var hay = (x.p.name + " " + ((roomOf(x.p) || {}).text || "") + " " + x.p.region + " " + regionLabel(x.p) + " " + x.p.kind + " " + x.p.cat + " " + x.p.menu + " " + x.p.tags.join(" ")).toLowerCase();
+    var hay = (x.p.name + " " + (x.p.area || "") + " " + (x.p.note || "") + " " + ((roomOf(x.p) || {}).text || "") + " " + x.p.region + " " + regionLabel(x.p) + " " + x.p.kind + " " + x.p.cat + " " + x.p.menu + " " + x.p.tags.join(" ")).toLowerCase();
     return hay.indexOf(q) !== -1;
   });
   var grid = document.getElementById("grid");
@@ -2418,6 +2770,7 @@ quickGrid.addEventListener("click", function(e){
 
 /* ---------- finder: purpose + party size ---------- */
 var PURPOSES = [
+  {label:"접대", tags:["접대","프라이빗"], kinds:["맛집"], phrase:"손님 접대에 맞는 곳"},
   {label:"회식", tags:["회식","단체","모임"], kinds:["맛집"], phrase:"회식·단체 모임에 맞는 곳"},
   {label:"데이트", tags:["데이트"], phrase:"데이트 태그가 붙은 곳"},
   {label:"혼밥·혼커피", tags:["혼밥","혼커피","혼카페"], phrase:"혼자 가기 좋은 곳"},
@@ -2457,7 +2810,7 @@ function partyScore(p, party){
     if (hasTag(p,"단체")) s4 += 3;
     if (hasTag(p,"회식")) s4 += 2;
     if (hasTag(p,"모임")) s4 += 2;
-    if (hasTag(p,"룸")) s4 += 2;
+    var rm4 = roomOf(p); if (rm4 && rm4.tier === 2) s4 += 2;
     if (hasTag(p,"가족")) s4 += 1;
     if (p.kind === "카페·베이커리" && !hasTag(p,"모임")) s4 -= 3;
     if (hasTag(p,"혼밥") && !hasTag(p,"모임")) s4 -= 2;
@@ -2471,7 +2824,7 @@ function partyPhrase(p, party){
   if (party === "3–4명" && (hasTag(p,"모임") || hasTag(p,"가족"))) return "3–4명 모임에 무난함";
   if (party === "5명 이상"){
     if (hasTag(p,"단체")) return "단체 손님을 받는 곳";
-    if (hasTag(p,"룸")) return "룸이 있어 단체에 좋음";
+    var rm5 = roomOf(p); if (rm5 && rm5.tier === 2) return "룸이 있어 단체에 좋음";
     if (hasTag(p,"회식") || hasTag(p,"모임")) return "여럿이 모이기 좋은 곳";
   }
   return "";
@@ -2495,7 +2848,7 @@ function renderFinder(){
     if (purpose.kinds && purpose.kinds.indexOf(p.kind) === -1) return null;
     var matched = purpose.tags.filter(function(t){ return hasTag(p, t); });
     var room = roomOf(p);
-    var isParty = purpose.label === "회식";
+    var isParty = purpose.label === "회식" || purpose.label === "접대";
     if (!matched.length && !(isParty && room && room.tier === 2)) return null;
     var score = matched.length * 4 + partyScore(p, activeParty);
     if (isParty && room) score += room.tier === 2 ? 12 : (room.tier === 1 ? 5 : 0);
@@ -2514,7 +2867,7 @@ function renderFinder(){
     var pp = partyPhrase(x.p, activeParty);
     if (pp) bits.push(esc(pp));
     var rm = roomOf(x.p);
-    if (purpose.label === "회식" && rm) bits.push("<b>" + esc(rm.text) + "</b>");
+    if ((purpose.label === "회식" || purpose.label === "접대") && rm) bits.push("<b>" + esc(rm.text) + "</b>");
     bits.push(esc(stripTags(x.p.evidence)));
     return '<div class="rec">'
       + '<div class="rec-head"><button type="button" class="rec-name" data-rec="' + x.i + '">' + esc(x.p.name) + '</button>'
