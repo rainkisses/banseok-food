@@ -56,6 +56,21 @@
   .criteria{margin:12px 0 0;color:var(--ink-3);font-size:13px;max-width:780px}
   .criteria b{color:var(--ink-2);font-weight:700}
 
+  /* ---------- region guide ---------- */
+  .region-guide{margin:28px 0 6px;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:var(--shadow)}
+  .region-guide h2{font-size:19px;margin:0 0 6px;letter-spacing:-.02em}
+  .region-guide .rule{color:var(--ink-2);font-size:14.5px;margin:0;max-width:860px}
+  .region-guide .rule b{color:var(--ink)}
+  .station-order{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin:16px 0 4px;font-size:13.5px;font-weight:700;color:var(--ink-2)}
+  .station-order .stop{background:var(--green-soft);color:var(--green-deep);border-radius:999px;padding:4px 11px;white-space:nowrap}
+  .station-order .arrow{color:var(--ink-3);font-weight:600}
+  .station-order .dir{color:var(--ink-3);font-weight:600}
+  .region-defs{display:grid;grid-template-columns:repeat(2,1fr);gap:0 36px;margin:10px 0 0}
+  .region-def{display:grid;grid-template-columns:128px 1fr;gap:12px;padding:10px 0;border-top:1px solid var(--line);font-size:14.5px}
+  .region-def dt{color:var(--ink);font-weight:800}
+  .region-def dd{color:var(--ink-2)}
+  @media (max-width:760px){ .region-defs{grid-template-columns:1fr} .region-def{grid-template-columns:112px 1fr} }
+
   /* ---------- quick picks ---------- */
   .quick{margin:34px 0 6px;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px 22px 14px;box-shadow:var(--shadow)}
   .quick h2{font-size:19px;margin:0 0 4px;letter-spacing:-.02em}
@@ -136,6 +151,7 @@
   .chips{display:flex;gap:6px;flex-wrap:wrap}
   .cat{font-size:12.5px;font-weight:700;color:var(--green-deep);background:var(--green-soft);border-radius:6px;padding:3px 8px;white-space:nowrap}
   .region{font-size:12.5px;font-weight:700;color:var(--ink-2);background:var(--chip);border:1px solid var(--line);border-radius:6px;padding:2px 8px;white-space:nowrap}
+  .region-chip{color:#fff;background:var(--green);border-color:var(--green);font-weight:800;white-space:normal}
   .no{color:var(--ink-3);font-size:12.5px;font-weight:600;padding-top:3px}
   .card h3{font-size:20px;letter-spacing:-.02em;margin:10px 0 0;line-height:1.3}
   .evidence{
@@ -210,9 +226,24 @@
     <p class="criteria"><b>선정 기준</b> · 후기·평점 기반 선정 — 네이버 평점 4.5 이상·리뷰 100건 이상, 또는 4.7 이상·50건 이상, 또는 타 플랫폼 4.3 이상·평가 30건 이상. 일부 접대·프라이빗 장소는 개별룸·용도를 고려해 함께 실었고, 후기 근거는 카드에 표시했습니다.</p>
   </header>
 
+  <section class="region-guide" aria-labelledby="region-guide-title">
+    <h2 id="region-guide-title">지역 구분</h2>
+    <p class="rule"><b>가게마다 카드는 하나만</b> 있습니다. 두 지역 이상에 걸치는 곳은 카드 하나에 해당 지역을 모두 적었고, 지역 필터에서도 각각 찾을 수 있습니다. 전체 <b>141곳</b> 중 <b>33곳</b>이 두 지역 이상에 걸쳐 있어, 지역별 개수를 모두 더하면 141곳보다 많습니다. 이름이 중복된 카드는 없습니다. 예컨대 <b>98도씨국밥 지족점</b>은 반석역·노은3지구로 표시한 카드 하나입니다.</p>
+    <p class="station-order"><span class="dir">남쪽</span><span class="stop">월드컵경기장</span><span class="arrow" aria-hidden="true">—</span><span class="stop">노은역</span><span class="arrow" aria-hidden="true">—</span><span class="stop">지족역</span><span class="arrow" aria-hidden="true">—</span><span class="stop">반석역</span><span class="dir">북쪽</span></p>
+    <dl class="region-defs">
+      <div class="region-def"><dt>반석역</dt><dd>반석역 주변 반석동 상권</dd></div>
+      <div class="region-def"><dt>노은3지구</dt><dd>지족동·반석동 서부 주거지 상권. 역 이름이 아니라서 반석역·지족역 인근과 겹칠 수 있습니다.</dd></div>
+      <div class="region-def"><dt>지족역 인근</dt><dd>지족역 주변 지족동·죽동 쪽. 노은역보다 한 정거장 북쪽입니다.</dd></div>
+      <div class="region-def"><dt>노은역 인근</dt><dd>노은역 주변 노은동 상권. 지족역보다 한 정거장 남쪽입니다.</dd></div>
+      <div class="region-def"><dt>월드컵경기장 인근</dt><dd>월드컵경기장 주변 노은동 남쪽. 노은역보다 한 정거장 남쪽입니다.</dd></div>
+      <div class="region-def"><dt>신성동</dt><dd>자운대 인근 신성동</dd></div>
+      <div class="region-def"><dt>대평리</dt><dd>세종 금남면 대평리 인근</dd></div>
+    </dl>
+  </section>
+
   <section class="quick" aria-labelledby="quick-title">
     <h2 id="quick-title">상황별 빠른 추천</h2>
-    <p class="sub">괄호 안은 추천메뉴입니다. 이름을 누르면 아래 카드로 이동합니다.</p>
+    <p class="sub">괄호 안은 추천메뉴입니다. 두 지역 이상에 걸치는 곳은 해당 지역마다 추천에 나올 수 있지만, 아래 카드는 하나만 있습니다. 이름을 누르면 그 카드로 이동합니다.</p>
     <div class="quick-regions" id="quick-grid"></div>
   </section>
 
@@ -257,6 +288,7 @@
       <li><b>데이터 기준일</b> · 2026년 12월 18일 기준입니다.</li>
       <li><b>접대·프라이빗</b> · 접대 태그가 붙은 곳은 개별룸·프라이빗 공간이 있는 곳 위주이며, 확인이 필요한 곳은 카드에 표시했습니다. 개별룸 예약은 매장에 먼저 확인하세요.</li>
       <li><b>개별룸·단체석</b> · 수용인원은 카드에 표시했습니다. 확인되지 않은 항목은 ‘확인 불가’로 표시됩니다. 단체 예약 전에는 매장에 확인하세요.</li>
+      <li><b>지역 표시</b> · 가게마다 카드는 하나만 있고, 두 지역 이상에 걸치는 곳은 카드에 해당 지역을 모두 적었습니다. 지역별 개수는 겹치는 곳을 지역마다 센 숫자입니다.</li>
       <li>평점·리뷰 수는 출처마다 다를 수 있습니다.</li>
     </ul>
     <p class="warn"><b>방문 전 확인</b> · 가격과 영업시간은 바뀔 수 있으니, 가기 전에 한 번 확인하세요.</p>
@@ -3508,7 +3540,7 @@ var ROOM = {
 function roomOf(p){ return ROOM[p.name] || null; }
 
 var QUICK = [
-  {region:"반석역", note:"대전 1호선 반석역 인근", rows:[
+  {region:"반석역", note:"반석역 주변 반석동", rows:[
     ["접대·프라이빗", [["청송한우타운","개별룸 한우"],["뜨랑한우","개별룸 한우"],["리엔차이","중식 코스 개별룸"],["완도수산","회 코스 개별룸"]]],
     ["해장", [["98도씨국밥","얼큰국밥"],["바글바글 김치찌개","갈비 김치찌개"],["중국성","짬뽕"],["소보양본가","소보양탕"]]],
     ["혼밥·가벼운 점심", [["김가네시민고기국수","고기국수"],["오도리코","마제소바"],["겸스키친","덮밥"],["오늘불백","불백"]]],
@@ -3531,7 +3563,7 @@ var QUICK = [
     ["카페에서 일하기 좋은 곳", [["은구비커피로스터즈","핸드드립"],["가치읻다","스콘"],["라프레즈","천연발효종 빵"]]],
     ["아침 일찍 여는 곳", [["라프레즈","08:00부터"],["한스브로트","08:00부터"],["은구비커피로스터즈","08:00부터"]]]
   ]},
-  {region:"지족역 인근", note:"지족동·죽동", rows:[
+  {region:"지족역 인근", note:"지족역 주변 지족동·죽동 · 노은역보다 북쪽", rows:[
     ["해장", [["금손칼국수","동죽칼국수"]]],
     ["혼밥·가벼운 점심", [["편백숲샤브길","1인 샤브"],["더테이블","석갈비 정식"]]],
     ["든든한 점심", [["금손칼국수","동죽칼국수"],["쌈촌오리","쌈정식"]]],
@@ -3541,7 +3573,7 @@ var QUICK = [
     ["카페에서 일하기 좋은 곳", [["은구비커피로스터즈","핸드드립"],["지족제빵소","오트크림라떼"]]],
     ["아침 일찍 여는 곳", [["은구비커피로스터즈","08:00부터"],["올리브가든","08:30부터"],["두두카페","09:00부터"]]]
   ]},
-  {region:"노은역 인근", note:"노은동", rows:[
+  {region:"노은역 인근", note:"노은역 주변 노은동 · 지족역보다 남쪽", rows:[
     ["접대·프라이빗", [["청송한우타운","개별룸 한우"],["만찬장어","장어구이"],["스시로만","모듬초밥"]]],
     ["해장", [["급이다른부대찌개","부대찌개"],["노은칼국수","얼큰이칼국수"],["복수한우날고기","해장국"]]],
     ["혼밥·가벼운 점심", [["갓지동","규동"],["다소니카츠","돈가스"],["인만면옥","냉면"]]],
@@ -3553,7 +3585,7 @@ var QUICK = [
     ["포장·선물", [["대전사라다","사라다빵"],["공주밤빵CAFE157","공주밤빵"],["리저트베이크샵","소금빵"]]],
     ["아침 일찍 여는 곳", [["대전사라다","08:00부터"],["써틴브레드","08:00부터"],["스모어사이트","08:00부터"]]]
   ]},
-  {region:"월드컵경기장 인근", note:"노은동", rows:[
+  {region:"월드컵경기장 인근", note:"경기장 주변 노은동 남쪽", rows:[
     ["접대·프라이빗", [["청송한우타운","개별룸 한우"],["뜨랑한우","개별룸 한우"],["각시한우","개별룸 한우"],["만찬장어","장어구이"]]],
     ["해장", [["소보양본가","소보양탕"]]],
     ["혼밥·가벼운 점심", [["소보양본가","소보양탕"]]],
@@ -3696,7 +3728,7 @@ function cardHTML(p, idx){
     return '<a href="' + esc(s[1]) + '" target="_blank" rel="noopener noreferrer">' + esc(s[0]) + ' <span aria-hidden="true">↗</span></a>';
   }).join('<span class="sep">·</span>');
   return '<article class="card" id="card-' + idx + '">'
-    + '<div class="card-top"><span class="chips">' + regionsOf(p).map(function(r){ return '<span class="region">' + esc(REGION_LABEL[r] || r) + '</span>'; }).join("") + '' + (p.area ? '<span class="region">' + esc(p.area) + '</span>' : "") + '<span class="region">' + esc(p.kind) + '</span><span class="cat">' + esc(p.cat) + '</span></span><span class="no">' + (idx + 1) + " / " + PLACES.length + "</span></div>"
+    + '<div class="card-top"><span class="chips">' + '<span class="region region-chip">' + esc(regionLabel(p)) + '</span>' + '' + (p.area ? '<span class="region">' + esc(p.area) + '</span>' : "") + '<span class="region">' + esc(p.kind) + '</span><span class="cat">' + esc(p.cat) + '</span></span><span class="no">' + (idx + 1) + " / " + PLACES.length + "</span></div>"
     + "<h3>" + esc(p.name) + "</h3>"
     + '<p class="evidence"><span class="label">후기 근거</span>' + p.evidence + "</p>"
     + "<dl>"
