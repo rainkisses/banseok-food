@@ -146,6 +146,8 @@
   dt{color:var(--ink-3);font-weight:600}
   dd{margin:0;color:var(--ink)}
   dd.price{font-weight:700}
+  dd.room-yes{color:var(--green-deep);font-weight:700}
+  .tag.room{color:var(--green-deep);background:var(--green-soft);font-weight:700}
   .unknown{color:var(--amber);font-weight:700}
   .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
   .tag{font-size:12.5px;font-weight:600;color:var(--ink-2);background:var(--chip);border-radius:999px;padding:4px 10px}
@@ -193,26 +195,25 @@
 <div class="wrap">
   <header>
     <div class="station"><span class="badge" aria-hidden="true">1</span> 대전 1호선 반석역 · 신성동(자운대 인근) · 대평리(세종 금남면)</div>
-    <h1>지역·종목별로 추린<br /><span class="accent">맛집·카페 91곳</span></h1>
-    <p class="lede">통합 50곳이 아닙니다. 반석역, 자운대 인근 신성동, 세종 금남면 대평리 각 지역과 맛집·카페·베이커리 각 종목마다 후기 기준을 통과한 곳만 남겼습니다. 연구소는 대전 유성구 수남동 236번지입니다. 개수를 맞추지 않아 지역·종목마다 수가 다릅니다.</p>
+    <h1>반석역·신성동·대평리<br /><span class="accent">맛집·카페 91곳</span></h1>
     <div class="meta">
-      <span>작성일 <b>2026-12-18</b></span>
+      <span>데이터 기준일 <b>2026년 12월 18일</b></span>
+      <span>업데이트 <b>분기 1회</b></span>
       <span>반석역 맛집 <b>45곳</b></span>
       <span>신성동(자운대 인근) 맛집 <b>12곳</b> · 카페·베이커리 <b>12곳</b></span>
       <span>대평리(세종 금남면) 맛집 <b>10곳</b> · 카페·베이커리 <b>12곳</b></span>
-      <span>기준 미달은 <b>제외</b>, 확인 안 된 항목은 <b>확인 불가</b></span>
     </div>
   </header>
 
   <section class="quick" aria-labelledby="quick-title">
     <h2 id="quick-title">상황별 빠른 추천</h2>
-    <p class="sub">지역으로 선을 그어 나눴습니다. 각 지역 안에서는 상황 기준으로만 골랐고, 괄호 안은 추천메뉴입니다. 이름을 누르면 아래 카드로 이동합니다.</p>
+    <p class="sub">괄호 안은 추천메뉴입니다. 이름을 누르면 아래 카드로 이동합니다.</p>
     <div class="quick-regions" id="quick-grid"></div>
   </section>
 
   <section class="finder" aria-labelledby="finder-title">
     <h2 id="finder-title">오늘 어디 갈까요?</h2>
-    <p class="sub">목적과 인원을 고르면, 상황 태그를 근거로 맞는 곳을 골라드립니다.</p>
+    <p class="sub">목적과 인원을 고르면 맞는 곳을 추천합니다. 회식은 룸이 있는 곳을 먼저 보여줍니다.</p>
     <div class="finder-row">
       <span class="filter-label" id="purpose-label">목적</span>
       <div class="filters" id="purpose-filters" role="group" aria-labelledby="purpose-label"></div>
@@ -246,13 +247,11 @@
   <main class="grid" id="grid"></main>
 
   <section class="notes" aria-labelledby="notes-title">
-    <h2 id="notes-title">선정 기준과 읽는 법</h2>
+    <h2 id="notes-title">안내</h2>
     <ul>
-      <li><b>기준</b> · 네이버 방문자 평점 4.5 이상+리뷰 100건 이상, 또는 4.7 이상+50건 이상, 또는 다이닝코드·구글·맛플·캐치테이블 등 타 플랫폼 평점 4.3 이상+평가 30건 이상의 준하는 근거가 있는 곳만 남겼습니다. 추천메뉴·가격 확인이 안 되는 곳과 흔한 전국 프랜차이즈는 제외했습니다.</li>
-      <li><b>개수</b> · 지역·종목마다 기준을 통과한 만큼만 있어 수가 다릅니다. 50곳 같은 숫자에 맞추지 않았습니다.</li>
-      <li><b>반석역</b> · 카페·디저트 성격의 곳(라다크·소로소로 등)은 반석역 맛집 목록 안에 함께 넣었습니다. 카페·베이커리를 별도 종목으로 나눈 것은 신성동·대평리입니다.</li>
-      <li><b>지역 기준</b> · 연구소는 대전 유성구 수남동 236번지입니다. 신성동은 자운대 인근, 대평리는 세종 금남면 대평리 인근(용포리·대평시장·발산리·성덕리·호탄리·용담리·부용리 등 금남면 일대)입니다. 대전 동구 대동 일대와 세종 신도시 대평동은 아닙니다. 대평리에서 순수 베이커리(빵집) 중 기준을 통과한 곳은 없었습니다.</li>
-      <li>평점·리뷰 수는 출처마다 다릅니다. 카드마다 후기 근거와 출처 링크를 함께 적었으니, 절대 비교보다는 리뷰 수와 함께 보세요.</li>
+      <li><b>데이터 기준일</b> · 2026년 12월 18일 기준이며, 분기 1회 업데이트합니다.</li>
+      <li><b>룸·단체석</b> · 수용인원은 카드에 표시했습니다. 확인되지 않은 항목은 ‘확인 불가’로 표시됩니다. 단체 예약 전에는 매장에 확인하세요.</li>
+      <li>평점·리뷰 수는 출처마다 다를 수 있습니다.</li>
     </ul>
     <p class="warn"><b>방문 전 확인</b> · 가격과 영업시간은 바뀔 수 있으니, 가기 전에 한 번 확인하세요.</p>
   </section>
@@ -268,7 +267,7 @@ var PLACES = [
     "menu": "마르게리따",
     "price": "23,000원",
     "hours": "11:30–21:30, 브레이크 15:00–17:00",
-    "evidence": "맛플 집계 <b>4.4</b>/1,289건 (네이버 <b>4.49</b>/730건은 단독 기준 미달, 집계 근거로 통과)",
+    "evidence": "맛플 집계 <b>4.4</b>/1,289건, 네이버 <b>4.49</b>/730건",
     "tags": [
       "데이트",
       "모임"
@@ -834,7 +833,7 @@ var PLACES = [
     "menu": "모듬회A, 정식, 전복해신탕",
     "price": "정식 24,000원, 모듬회A 1인 42,000원~",
     "hours": "매일 11:30–21:50",
-    "evidence": "네이버 <b>4.65</b>/3,237건 (구글 약 <b>3.8</b>로 상충)",
+    "evidence": "네이버 <b>4.65</b>/3,237건 · 구글 약 <b>3.8</b>",
     "tags": [
       "가족",
       "모임"
@@ -1429,7 +1428,7 @@ var PLACES = [
     "menu": "돼지국밥, 내장국밥, 순대국밥",
     "price": "9,000원~",
     "hours": "매일 10:00–22:00",
-    "evidence": "네이버 평점 <b>5.00</b>, 방문자 리뷰 51(<b>4.7</b> 이상+50건 이상 기준 통과)",
+    "evidence": "네이버 평점 <b>5.00</b>, 방문자 리뷰 51건",
     "tags": [
       "점심",
       "저녁",
@@ -1492,7 +1491,7 @@ var PLACES = [
     "menu": "순대국밥, 순대국밥(특), 뼈다귀 해장국",
     "price": "10,000원 / 11,000원 / 11,000원",
     "hours": "월–금 09:30–20:00(브레이크 14:00–16:30), 토 09:30–14:00, 일 휴무",
-    "evidence": "구글 평점 <b>4.4</b>, 평가 861건으로 타 플랫폼 기준 통과. 네이버 <b>4.45</b>·2,529건은 네이버 기준 미달",
+    "evidence": "구글 평점 <b>4.4</b>, 평가 861건 · 네이버 <b>4.45</b>, 2,529건",
     "tags": [
       "해장",
       "혼밥",
@@ -1517,7 +1516,7 @@ var PLACES = [
     "menu": "곰탕, 육개장, 갈비곰탕",
     "price": "13,000원 / 13,000원 / 20,000원",
     "hours": "월–토 09:00–21:00, 일 휴무(출처별 시작시간 09:00/09:30 상이)",
-    "evidence": "구글 평점 <b>4.4</b>, 평가 72건으로 타 플랫폼 기준 통과. 맛플 표기 네이버 <b>4.5</b>·373건도 확인",
+    "evidence": "구글 평점 <b>4.4</b>, 평가 72건 · 맛플 표기 네이버 <b>4.5</b>, 373건",
     "tags": [
       "해장",
       "가족",
@@ -1542,7 +1541,7 @@ var PLACES = [
     "menu": "황금옻닭, 한방백숙, 닭볶음탕",
     "price": "황금옻닭 60,000원(2025-08 후기 기준)",
     "hours": "확인 불가(출처 간 영업시간·휴무일 상이)",
-    "evidence": "구글 평점 <b>4.7</b>, 평가 52건으로 타 플랫폼 기준 통과",
+    "evidence": "구글 평점 <b>4.7</b>, 평가 52건",
     "tags": [
       "가족",
       "모임",
@@ -1563,7 +1562,7 @@ var PLACES = [
     "menu": "간장꽃게장 정식, 보리굴비정식",
     "price": "간장꽃게장 정식 38,000원",
     "hours": "매일 11:30–21:30, 브레이크 14:30–17:30, 비정기 휴무 안내",
-    "evidence": "맛플 통합 평점 <b>4.4</b>, 리뷰 184건으로 타 플랫폼 기준 통과. 네이버 단독 <b>4.4</b>·157건은 네이버 기준 미달",
+    "evidence": "맛플 통합 평점 <b>4.4</b>, 리뷰 184건 · 네이버 <b>4.4</b>, 157건",
     "tags": [
       "가족",
       "모임",
@@ -1647,7 +1646,7 @@ var PLACES = [
     "menu": "능이한방백숙, 토종닭 한방백숙, 토종닭볶음탕",
     "price": "75,000원 / 65,000원 / 60,000원",
     "hours": "매일 11:00–21:00",
-    "evidence": "맛플 통합 평점 <b>4.5</b>, 리뷰 111건으로 타 플랫폼 기준 통과. 구글 단독 <b>4.2</b>·47건은 미달",
+    "evidence": "맛플 통합 평점 <b>4.5</b>, 리뷰 111건. · 구글 <b>4.2</b>·47건",
     "tags": [
       "가족",
       "모임",
@@ -2041,7 +2040,7 @@ var PLACES = [
     "menu": "글루텐프리 바스크 치즈케이크, 리즌 깜빠뉴",
     "price": "디저트 7,000–9,000원, 브런치 16,000–30,000원",
     "hours": "화–토 11:00–18:00, 일·월 휴무",
-    "evidence": "맛플 종합 평점 <b>4.4</b>, 리뷰 506건으로 통과 (네이버 단독 <b>4.38</b>·396건은 미달)",
+    "evidence": "맛플 종합 평점 <b>4.4</b>, 리뷰 506건 · 네이버 <b>4.38</b>·396건",
     "tags": [
       "데이트",
       "모임"
@@ -2061,7 +2060,7 @@ var PLACES = [
     "menu": "젤라또슈페너, 이탈리안크로플, 라무즈브런치",
     "price": "음료 4,500–7,500원, 크로플·브런치 8,900–14,900원",
     "hours": "매일 10:30–22:00",
-    "evidence": "구글 평점 <b>4.5</b>, 평가 82건 (다이닝코드 <b>4.1</b>·6건은 미달)",
+    "evidence": "구글 평점 <b>4.5</b>, 평가 82건 · 다이닝코드 <b>4.1</b>·6건",
     "tags": [
       "데이트",
       "모임"
@@ -2102,7 +2101,7 @@ var PLACES = [
     "menu": "OTWO-오투커피, OTWO-얼그레이 밀크티, 아메리카노",
     "price": "음료 5,500–6,500원",
     "hours": "매일 10:00–22:00 (라스트오더 21:30)",
-    "evidence": "구글 평점 <b>4.5</b>, 평가 49건 (다이닝코드 <b>3.9</b>·10건은 미달)",
+    "evidence": "구글 평점 <b>4.5</b>, 평가 49건 · 다이닝코드 <b>3.9</b>·10건",
     "tags": [
       "작업",
       "모임",
@@ -2123,7 +2122,7 @@ var PLACES = [
     "menu": "미드썸머라떼, 감잎차, 아메리카노",
     "price": "음료 4,500–6,500원",
     "hours": "월–금 10:30–18:00, 토·일 12:00–18:00 (라스트오더 17:00)",
-    "evidence": "구글 평점 <b>4.3</b>, 평가 347건 (다이닝코드 <b>4.2</b>·14건은 미달)",
+    "evidence": "구글 평점 <b>4.3</b>, 평가 347건 · 다이닝코드 <b>4.2</b>·14건",
     "tags": [
       "작업",
       "모임",
@@ -2157,6 +2156,50 @@ var PLACES = [
     ]
   }
 ];
+
+/* 회식 후보 39곳 룸·단체석 조사 (2026-12-18 기준). tier 2=룸 있음, 1=단체석·넓은 홀, 0=확인 불가 */
+var ROOM = {
+  "한마음정육식당 대전반석점": {tier:2, text:"룸 있음 · 프라이빗 단체룸 12~20명"},
+  "고깃수라": {tier:1, text:"단체석 있음 · 별도 룸 확인 불가 (60명 회식 후기)"},
+  "노은동 원조 진미오겹살": {tier:1, text:"단체석 있음 · 룸은 없다는 후기 (홀 중심)"},
+  "고터포석정 흑돼지 노은역점": {tier:1, text:"단체 이용 가능 · 별도 룸 확인 불가 (넓은 홀·야장석)"},
+  "리엔차이": {tier:2, text:"룸 있음 · 개별룸·대형룸 방 6개 60석 (전체 130석)"},
+  "카쿠레바": {tier:0, text:"룸·단체석 확인 불가 (바테이블 중심)"},
+  "동신수산": {tier:2, text:"룸 있음 · 단체룸 200석 소개 (1층 80석+2층 120석)"},
+  "완도수산": {tier:2, text:"룸 있음 · 입식 룸·단체 룸, 수용인원 확인 불가"},
+  "서가집 대전반석본점": {tier:0, text:"룸·단체석 확인 불가"},
+  "청송한우타운": {tier:2, text:"룸 있음 · 단독룸 40여 개, 2인실~100인실"},
+  "돈락 노은점": {tier:1, text:"룸 확인 불가 · 단체 모임·회식 환영 소개, 넓은 매장"},
+  "샤브마니아 반석점": {tier:1, text:"별도 룸 확인 불가 · 단체모임·회식 태그, 홀 중심"},
+  "쌈촌오리": {tier:0, text:"룸·단체석 확인 불가"},
+  "메이웨이차이나": {tier:2, text:"룸 있음 · 프라이빗룸 5~6개 후기, 한 룸 8명 후기 (최대 확인 불가)"},
+  "등불회관 대전 반석점": {tier:1, text:"단체 이용 가능 · 룸 확인 불가"},
+  "기력민물장어 반석본점": {tier:0, text:"룸·단체석 확인 불가"},
+  "평상집 대전지족점": {tier:1, text:"룸 확인 불가 · 넓은 홀, 네이버 예약 16명까지 (초과는 전화)"},
+  "피제리아 다알리": {tier:0, text:"룸 확인 불가 · 2인석·4인석 중심 작은 매장"},
+  "봉다리크랩": {tier:0, text:"룸·단체석 확인 불가"},
+  "바글바글 김치찌개": {tier:0, text:"룸·단체석 확인 불가"},
+  "편백숲샤브길 노은점": {tier:0, text:"룸·단체석 확인 불가 (1인 샤브 중심)"},
+  "대전 신성오리주물럭 대전본점": {tier:1, text:"단체석 6~100명 · 프라이빗룸 확인 불가"},
+  "동양고메식당": {tier:1, text:"룸 없음 후기 · 파티션으로 단체 수용 가능한 홀"},
+  "한잔": {tier:1, text:"단체석 있음 · 프라이빗룸 확인 불가, 수용인원 확인 불가"},
+  "신야": {tier:0, text:"룸·단체석 확인 불가"},
+  "달광 대전 신성점": {tier:2, text:"룸 있음 · 좌식룸, 수용인원 확인 불가"},
+  "수 조개전골": {tier:0, text:"룸·단체석 확인 불가"},
+  "하미옥": {tier:2, text:"룸 있음 · 수용인원 확인 불가"},
+  "수수하지만 굉장해 대전신성점": {tier:0, text:"룸·단체석 확인 불가 (2인석·4인석+바)"},
+  "토모카츠": {tier:0, text:"룸·단체석 확인 불가"},
+  "븟스시": {tier:0, text:"룸·단체석 확인 불가"},
+  "세종옥": {tier:2, text:"룸 있음 · 프라이빗룸·단체석, 수용인원 확인 불가"},
+  "덴스모크": {tier:2, text:"룸 있음 · 룸 6~10명"},
+  "피제리아무로": {tier:2, text:"룸 있음 · 룸 4~10명, 단체석 4~12명"},
+  "브리오": {tier:2, text:"프라이빗룸 표기 있음 (출처별 표기 엇갈림) · 수용인원 확인 불가"},
+  "황금옻닭": {tier:2, text:"룸 있음 · 홀과 룸 좌석, 수용인원 확인 불가"},
+  "초정약수식당": {tier:1, text:"프라이빗룸 확인 불가 · 단체 식사 가능 언급"},
+  "용포호랑이칼국수": {tier:1, text:"단체석 있음 · 룸 확인 불가"},
+  "물맷돌한우곰탕": {tier:1, text:"단체 이용 가능 · 룸 확인 불가"}
+};
+function roomOf(p){ return ROOM[p.name] || null; }
 
 var QUICK = [
   {region:"반석역", note:"대전 1호선 반석역 인근", rows:[
@@ -2290,7 +2333,9 @@ document.getElementById("search").addEventListener("input", function(e){
 });
 
 function cardHTML(p, idx){
-  var tags = p.tags.map(function(t){
+  var room = roomOf(p);
+  var roomTag = (room && room.tier === 2) ? '<span class="tag room">룸 있음</span>' : "";
+  var tags = roomTag + p.tags.map(function(t){
     var hot = (t === "해장" || t.indexOf("해장(") === 0) ? " hot" : "";
     return '<span class="tag' + hot + '">' + esc(t) + "</span>";
   }).join("");
@@ -2305,6 +2350,7 @@ function cardHTML(p, idx){
     + '<div class="row"><dt>추천메뉴</dt><dd>' + esc(p.menu) + "</dd></div>"
     + '<div class="row"><dt>가격</dt><dd class="price">' + markUnknown(p.price) + "</dd></div>"
     + '<div class="row"><dt>영업시간</dt><dd>' + markUnknown(p.hours) + "</dd></div>"
+    + (room ? '<div class="row"><dt>룸·단체</dt><dd class="' + (room.tier === 2 ? "room-yes" : "") + '">' + markUnknown(room.text) + "</dd></div>" : "")
     + "</dl>"
     + '<div class="tags">' + tags + "</div>"
     + '<div class="src">' + src + "</div>"
@@ -2327,7 +2373,7 @@ function render(){
     if (!matchesKind(x.p, activeKind)) return false;
     if (!matchesFilter(x.p, activeFilter)) return false;
     if (!q) return true;
-    var hay = (x.p.name + " " + x.p.region + " " + regionLabel(x.p) + " " + x.p.kind + " " + x.p.cat + " " + x.p.menu + " " + x.p.tags.join(" ")).toLowerCase();
+    var hay = (x.p.name + " " + ((roomOf(x.p) || {}).text || "") + " " + x.p.region + " " + regionLabel(x.p) + " " + x.p.kind + " " + x.p.cat + " " + x.p.menu + " " + x.p.tags.join(" ")).toLowerCase();
     return hay.indexOf(q) !== -1;
   });
   var grid = document.getElementById("grid");
@@ -2448,8 +2494,11 @@ function renderFinder(){
     if (!matchesRegion(p, activeRegion) || !matchesKind(p, activeKind)) return null;
     if (purpose.kinds && purpose.kinds.indexOf(p.kind) === -1) return null;
     var matched = purpose.tags.filter(function(t){ return hasTag(p, t); });
-    if (!matched.length) return null;
+    var room = roomOf(p);
+    var isParty = purpose.label === "회식";
+    if (!matched.length && !(isParty && room && room.tier === 2)) return null;
     var score = matched.length * 4 + partyScore(p, activeParty);
+    if (isParty && room) score += room.tier === 2 ? 12 : (room.tier === 1 ? 5 : 0);
     /* main tag first in the list counts extra */
     if (hasTag(p, purpose.tags[0])) score += 2;
     return {p:p, i:i, score:score, matched:matched};
@@ -2464,6 +2513,8 @@ function renderFinder(){
     var bits = ["<b>" + esc(purpose.phrase) + "</b>"];
     var pp = partyPhrase(x.p, activeParty);
     if (pp) bits.push(esc(pp));
+    var rm = roomOf(x.p);
+    if (purpose.label === "회식" && rm) bits.push("<b>" + esc(rm.text) + "</b>");
     bits.push(esc(stripTags(x.p.evidence)));
     return '<div class="rec">'
       + '<div class="rec-head"><button type="button" class="rec-name" data-rec="' + x.i + '">' + esc(x.p.name) + '</button>'
