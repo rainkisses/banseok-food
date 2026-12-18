@@ -168,6 +168,8 @@
   .region-chip{color:#fff;background:var(--green);border-color:var(--green);font-weight:800;white-space:normal}
   .no{color:var(--ink-3);font-size:12.5px;font-weight:600;padding-top:3px}
   .card h3{font-size:20px;letter-spacing:-.02em;margin:10px 0 0;line-height:1.3}
+  .card h3 a{color:inherit;text-decoration:none}
+  .card h3 a:hover{text-decoration:underline;text-underline-offset:3px}
   .evidence{
     margin:12px 0 0;background:var(--surface-2);border-radius:10px;padding:10px 12px;
     font-size:13.5px;color:var(--ink-2);
@@ -4809,54 +4811,39 @@ var CONTACT = {
   }
 };
 
-/* 개별룸·단체석 정보. tier 2=개별룸 있음, 1=단체석·넓은 홀, 0=확인 불가 */
+/* 개별룸·단체석 정보. tier 2=개별룸 있음, 1=단체석·넓은 홀. 없는 곳은 줄 자체를 넣지 않는다 */
 var ROOM = {
   "한마음정육식당 대전반석점": {tier:2, text:"개별룸 있음 · 단체룸 12–20명"},
   "노은동 원조 진미오겹살": {tier:1, text:"단체석 있음 · 개별룸은 없다는 후기 (홀 중심)"},
-  "고터포석정 흑돼지 노은역점": {tier:1, text:"단체 이용 가능 · 개별룸 확인 불가 (넓은 홀·야장석)"},
+  "고터포석정 흑돼지 노은역점": {tier:1, text:"단체 이용 가능 (넓은 홀·야장석)"},
   "리엔차이": {tier:2, text:"개별룸 있음 · 개별룸·대형룸 방 6개 60석 (전체 130석)"},
   "동신수산": {tier:2, text:"개별룸 있음 · 단체룸 200석 소개 (1층 80석+2층 120석)"},
-  "완도수산": {tier:2, text:"개별룸 있음 · 입식 개별룸·단체룸, 수용인원 확인 불가"},
-  "서가집 대전반석본점": {tier:0, text:"개별룸·단체석 확인 불가"},
+  "완도수산": {tier:2, text:"개별룸 있음 · 입식 개별룸·단체룸"},
   "청송한우타운": {tier:2, text:"개별룸 있음 · 개별룸 40여 개, 2인실–100인실 (4층 개별룸 2–14인)"},
-  "돈락 노은점": {tier:1, text:"개별룸 확인 불가 · 단체 모임·회식 환영 소개, 넓은 매장"},
-  "샤브마니아 반석점": {tier:1, text:"개별룸 확인 불가 · 단체모임·회식 태그, 홀 중심"},
-  "메이웨이차이나": {tier:2, text:"개별룸 있음 · 개별룸 5–6개 후기, 개별룸당 8명 후기 (최대 확인 불가)"},
-  "등불회관 대전 반석점": {tier:1, text:"단체 이용 가능 · 개별룸 확인 불가"},
-  "기력민물장어 반석본점": {tier:0, text:"개별룸·단체석 확인 불가"},
-  "평상집 대전지족점": {tier:1, text:"개별룸 확인 불가 · 넓은 홀, 네이버 예약 16명까지 (초과는 전화)"},
-  "피제리아 다알리": {tier:0, text:"개별룸 확인 불가 · 2인석·4인석 중심 작은 매장"},
-  "봉다리크랩": {tier:0, text:"개별룸·단체석 확인 불가"},
-  "바글바글 김치찌개": {tier:0, text:"개별룸·단체석 확인 불가"},
-  "편백숲샤브길 노은점": {tier:0, text:"개별룸·단체석 확인 불가 (1인 샤브 중심)"},
-  "대전 신성오리주물럭 대전본점": {tier:1, text:"단체석 6–100명 · 개별룸 확인 불가"},
+  "돈락 노은점": {tier:1, text:"단체 모임·회식 환영 소개, 넓은 매장"},
+  "샤브마니아 반석점": {tier:1, text:"단체모임·회식 가능, 홀 중심"},
+  "메이웨이차이나": {tier:2, text:"개별룸 있음 · 개별룸 5–6개 후기, 개별룸당 8명 후기"},
+  "등불회관 대전 반석점": {tier:1, text:"단체 이용 가능"},
+  "평상집 대전지족점": {tier:1, text:"넓은 홀, 네이버 예약 16명까지 (초과는 전화)"},
+  "대전 신성오리주물럭 대전본점": {tier:1, text:"단체석 6–100명"},
   "동양고메식당": {tier:1, text:"개별룸 없음 후기 · 파티션으로 단체 수용 가능한 홀"},
-  "한잔": {tier:1, text:"단체석 있음 · 개별룸 확인 불가, 수용인원 확인 불가"},
-  "신야": {tier:0, text:"개별룸·단체석 확인 불가"},
-  "달광 대전 신성점": {tier:2, text:"개별룸 있음 · 좌식 개별룸 형태 공간, 수용인원 확인 불가"},
-  "수 조개전골": {tier:0, text:"개별룸·단체석 확인 불가"},
-  "하미옥": {tier:2, text:"개별룸 있음 · 수용인원 확인 불가"},
-  "수수하지만 굉장해 대전신성점": {tier:0, text:"개별룸·단체석 확인 불가 (2인석·4인석+바)"},
-  "토모카츠": {tier:0, text:"개별룸·단체석 확인 불가"},
-  "븟스시": {tier:0, text:"개별룸·단체석 확인 불가"},
-  "세종옥": {tier:2, text:"개별룸 있음 · 개별룸·단체석, 수용인원 확인 불가"},
+  "한잔": {tier:1, text:"단체석 있음"},
+  "달광 대전 신성점": {tier:2, text:"개별룸 있음 · 좌식 개별룸 형태 공간"},
+  "하미옥": {tier:2, text:"개별룸 있음"},
+  "세종옥": {tier:2, text:"개별룸 있음 · 개별룸·단체석"},
   "덴스모크": {tier:2, text:"개별룸 있음 · 개별룸 6–10명"},
   "피제리아무로": {tier:2, text:"개별룸 있음 · 개별룸 4–10명, 단체석 4–12명"},
-  "브리오": {tier:1, text:"개별룸 표기 엇갈림 · 확인 불가, 수용인원 확인 불가"},
-  "초정약수식당": {tier:1, text:"개별룸 확인 불가 · 단체 식사 가능 언급"},
-  "용포호랑이칼국수": {tier:1, text:"단체석 있음 · 개별룸 확인 불가"},
-  "물맷돌한우곰탕": {tier:1, text:"단체 이용 가능 · 개별룸 확인 불가"},
+  "초정약수식당": {tier:1, text:"단체 식사 가능 언급"},
+  "용포호랑이칼국수": {tier:1, text:"단체석 있음"},
+  "물맷돌한우곰탕": {tier:1, text:"단체 이용 가능"},
   "뜨랑한우 노은본점": {tier:2, text:"개별룸 있음 · 개별룸 4–42명, 개별룸·단체석"},
-  "각시한우 대전노은본점": {tier:2, text:"개별룸 있음 · 개별룸 확인, 수용인원 확인 불가"},
-  "촌정선곤드레밥": {tier:2, text:"개별룸 있음 · 개별룸·단체석·대관 표기, 수용인원 확인 불가"},
+  "각시한우 대전노은본점": {tier:2, text:"개별룸 있음"},
+  "촌정선곤드레밥": {tier:2, text:"개별룸 있음 · 개별룸·단체석·대관 표기"},
   "한우김삿갓": {tier:2, text:"개별룸 있음 · 개별룸 2–16명, 개별룸 다수"},
-  "음식이있는풍경": {tier:2, text:"개별룸 있음 · 2층 개별룸 2곳, 단체 5인 이상 예약 후기, 최대 확인 불가"},
+  "음식이있는풍경": {tier:2, text:"개별룸 있음 · 2층 개별룸 2곳, 단체 5인 이상 예약 후기"},
   "섬마을": {tier:2, text:"개별룸 있음 · 단체룸 20인까지 후기·소개"},
   "안도스시": {tier:2, text:"개별룸 있음 · 개별룸 4인·6인·최대 12인"},
-  "한마음정육식당 죽동점": {tier:2, text:"개별룸 있음 · 개별룸 8–28명"},
-  "호박꽃마차 반석점": {tier:0, text:"개별룸·단체석 확인 불가"},
-  "스시로만": {tier:0, text:"개별룸·단체석 확인 불가"},
-  "만찬장어 노은 본점": {tier:0, text:"개별룸·단체석 확인 불가"}
+  "한마음정육식당 죽동점": {tier:2, text:"개별룸 있음 · 개별룸 8–28명"}
 };
 function roomOf(p){ return ROOM[p.name] || null; }
 
@@ -5137,7 +5124,7 @@ function cardHTML(p, idx){
   }).join('<span class="sep">·</span>');
   return '<article class="card" id="card-' + idx + '">'
     + '<div class="card-top"><span class="chips">' + '<span class="region region-chip">' + esc(regionLabel(p)) + '</span>' + '<span class="region">' + esc(p.kind) + '</span><span class="cat">' + esc(p.cat) + '</span></span></div>'
-    + "<h3>" + esc(p.name) + "</h3>"
+    + '<h3><a href="' + esc(placeUrlOf(p)) + '" target="_blank" rel="noopener noreferrer" aria-label="' + esc(p.name) + ' 식당 페이지 열기">' + esc(p.name) + "</a></h3>"
     + '<p class="evidence"><span class="label">후기 근거</span>' + p.evidence + "</p>"
     + "<dl>"
     + '<div class="row"><dt>추천메뉴</dt><dd>' + esc(p.menu) + "</dd></div>"
@@ -5214,8 +5201,14 @@ function jumpTo(idx){
    장소 ID가 있으면 웹 플레이스 페이지, 없으면 웹 지도 검색으로 연다. */
 function mapUrlOf(p){
   var contact = CONTACT[p.name] || {};
-  if (contact.map) return contact.map;
+  var m = contact.map && contact.map.match(/\/restaurant\/(\d+)\//);
+  if (m) return "https://map.naver.com/p/entry/place/" + m[1];
   return "https://m.map.naver.com/search?query=" + encodeURIComponent(p.name + " " + (p.address || ""));
+}
+function placeUrlOf(p){
+  var contact = CONTACT[p.name] || {};
+  if (contact.map) return contact.map;
+  return (p.src && p.src[0]) ? p.src[0][1] : mapUrlOf(p);
 }
 function copyText(text){
   if (navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(text);
