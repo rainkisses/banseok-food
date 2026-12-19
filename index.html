@@ -2534,8 +2534,8 @@ var PLACES = [
     "address": "대전 유성구 노은동로 33 노은농수산물도매시장 1층 13번",
     "src": [
       [
-        "대전한콕에서 보기",
-        "https://daejeon.ferrorium.com/noeun/food/hoe"
+        "개별 페이지에서 보기",
+        "https://odgy.co.kr/places/CiHOCdJJ"
       ]
     ]
   },
@@ -3147,8 +3147,8 @@ var PLACES = [
     "address": "대전 유성구 신성로61번안길 19 1층",
     "src": [
       [
-        "맛플에서 보기",
-        "https://matple.com/area/%EB%8C%80%EC%A0%84/%EC%9C%A0%EC%84%B1%EA%B5%AC/%EC%8B%A0%EC%84%B1%EB%8F%99"
+        "개별 페이지에서 보기",
+        "https://foodpick.co.kr/place/cmst5f8tn9nn0smr6fsvcp6g9/%EB%AC%B4%EC%9E%90%EB%B9%84%EC%BB%A4%ED%94%BC%EB%B0%94"
       ]
     ]
   },
@@ -3301,8 +3301,8 @@ var PLACES = [
     "address": "대전 유성구 신성로71번길 63 1층",
     "src": [
       [
-        "맛플에서 보기",
-        "https://matple.com/area/%EB%8C%80%EC%A0%84/%EC%9C%A0%EC%84%B1%EA%B5%AC/%EC%8B%A0%EC%84%B1%EB%8F%99"
+        "개별 페이지에서 보기",
+        "https://cafemap.online/place/6a5766a455062e5c8a945d1a"
       ]
     ]
   },
@@ -3851,8 +3851,8 @@ var PLACES = [
     "address": "세종 금남면 초정길 37",
     "src": [
       [
-        "맛플에서 보기",
-        "https://matple.com/area/%EC%84%B8%EC%A2%85/%EA%B8%88%EB%82%A8%EB%A9%B4/c/%ED%95%9C%EC%8B%9D"
+        "식신에서 보기",
+        "https://www.siksinhot.com/P/362619"
       ]
     ]
   },
@@ -5073,7 +5073,7 @@ function toggleRegion(v){
   var chosen = activeRegions.length > 0;
   document.getElementById("region-gate").classList.toggle("chosen", chosen);
   document.getElementById("after-region").hidden = !chosen;
-  document.getElementById("criteria").hidden = chosen;
+  document.getElementById("criteria").hidden = false;
   if (!wasChosen && chosen) setQuick(false);
   if (wasChosen && !chosen) setQuick(true);
   syncGate();
@@ -5145,7 +5145,7 @@ function resetAll(){
   document.getElementById("search").value = "";
   document.getElementById("region-gate").classList.add("chosen");
   document.getElementById("after-region").hidden = false;
-  document.getElementById("criteria").hidden = true;
+  document.getElementById("criteria").hidden = false;
   setQuick(false);
   syncGate();
 }
