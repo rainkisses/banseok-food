@@ -1657,8 +1657,8 @@ var PLACES = [
     "address": "대전 유성구 반석로12번길 23 1층",
     "src": [
       [
-        "다이닝코드에서 보기",
-        "https://www.diningcode.com/profile.php?rid=QvmQXcEdVrei"
+        "개별 페이지에서 보기",
+        "https://foodpick.co.kr/place/cmst5f2t19kaismr6giwp2sju/%EA%B3%A0%EB%B0%98%EC%8B%9D%EB%8B%B9%EB%8C%80%EC%A0%84-%EB%B0%98%EC%84%9D%EC%A0%90"
       ]
     ]
   },
@@ -2256,7 +2256,7 @@ var PLACES = [
     "cat": "베이커리",
     "menu": "대전사라다(사라다빵), 한입사라다",
     "price": "4,000–4,800원",
-    "hours": "월–토 08:00–20:00, 일 확인 불가",
+    "hours": "월–토 08:00–20:00, 일요일 확인 불가",
     "evidence": "네이버 평점 <b>4.7</b> · 리뷰 350건",
     "tags": [
       "간식",
@@ -3800,7 +3800,7 @@ var PLACES = [
     ],
     "address": "세종 금남면 호탄길 48-7 2층 201호",
     "area": "호탄리",
-    "note": "넓은 좌석 간격, 단체손님 후기. 개별룸은 전화 확인 필수",
+    "note": "넓은 좌석 간격, 단체손님 후기",
     "src": [
       [
         "잇랭크에서 보기",
@@ -5059,6 +5059,7 @@ function syncGate(){
   });
 }
 function toggleRegion(v){
+  activeKind = "전체 종목";
   if (v === "전체 지역"){
     activeRegions = activeRegions.length === ALL_REGIONS.length ? [] : ALL_REGIONS.slice();
   } else if (activeRegions.length === ALL_REGIONS.length){
