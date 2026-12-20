@@ -13,6 +13,8 @@
     --ink:#17211a; --ink-2:#4c5a50; --ink-3:#7c8a7f;
     --line:#dde4db; --green:#0d7a4a; --green-deep:#0a5c38; --green-soft:#e2f1e8;
     --red:#d6452c; --red-soft:#fbe9e4; --amber:#9a6a12; --amber-soft:#f7ecd2;
+    --orange:#c2610a; --orange-dot:#e07b1f; --orange-soft:#fbeedd;
+    --grey-dot:#9aa39c; --grey-soft:#e8ece8;
     --chip:#eef2ec; --shadow:0 1px 2px rgba(23,33,26,.05),0 8px 24px -18px rgba(23,33,26,.35);
   }
   @media (prefers-color-scheme: dark){
@@ -21,6 +23,8 @@
       --ink:#ecf2ec; --ink-2:#b7c4b9; --ink-3:#8b9a8e;
       --line:#2c382f; --green:#3ec983; --green-deep:#7fe0ae; --green-soft:#1d3327;
       --red:#ff8a70; --red-soft:#3a241f; --amber:#e3b95c; --amber-soft:#38301c;
+      --orange:#f0a35e; --orange-dot:#f08c2e; --orange-soft:#3a2a18;
+      --grey-dot:#7d8a7f; --grey-soft:#262e28;
       --chip:#242e27; --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px -18px rgba(0,0,0,.7);
     }
   }
@@ -46,6 +50,35 @@
   .criteria b{color:var(--green-deep);font-weight:800}
   .criteria[hidden]{display:none}
   .criteria-date{color:var(--ink-3);font-size:12.5px;white-space:nowrap}
+
+  /* ---------- 영업 상태 ---------- */
+  .status-legend{
+    display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;
+    margin:16px 0 0;font-size:13.5px;font-weight:700;color:var(--ink-2);
+  }
+  .status-legend .lg{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+  .status-legend .legend-note{color:var(--ink-3);font-size:12.5px;font-weight:600}
+  .dot{flex:none;width:9px;height:9px;border-radius:999px;background:var(--grey-dot);display:inline-block}
+  .dot-open{background:var(--green)}
+  .dot-warn{background:var(--orange-dot)}
+  .dot-off{background:var(--grey-dot)}
+  .status{
+    display:inline-flex;align-items:center;gap:6px;white-space:nowrap;
+    font-size:13px;font-weight:800;border-radius:999px;padding:4px 11px;
+  }
+  .status .dot{width:8px;height:8px}
+  .st-open{color:var(--green-deep);background:var(--green-soft)}
+  .st-warn{color:var(--orange);background:var(--orange-soft)}
+  .st-off{color:var(--ink-2);background:var(--grey-soft)}
+  .st-unknown{color:var(--ink-2);background:transparent;border:1px dashed var(--line);padding:3px 10px}
+  .status-line{display:flex;flex-wrap:wrap;align-items:center;gap:6px 9px;margin-top:10px}
+  .status-detail{color:var(--ink-2);font-size:13.5px;font-weight:600}
+  .card.is-off{background:var(--surface-2)}
+  .card.is-off h3{color:var(--ink-2)}
+  .card.is-off .evidence,.card.is-off dl,.card.is-off .tags{opacity:.72}
+  .quick-item .v button .dot{margin-right:7px;vertical-align:1px}
+  .quick-item .v button.is-off{opacity:.5}
+  .rec .status{font-size:12px;padding:3px 9px;margin-left:8px;vertical-align:2px}
 
   /* ---------- region gate ---------- */
   .region-gate{margin:30px 0 6px}
@@ -337,6 +370,7 @@
   <header>
     <h1>반석역 인근 등 주변<br /><span class="accent">맛집·카페 리스트 165곳</span></h1>
     <p class="criteria" id="criteria"><b>선정 기준</b> · 네이버 평점 4.5 이상·리뷰 100건 이상, 타 플랫폼(구글·맛플 등) 평점 4.3 이상·평가 100건 이상, 또는 네이버 방문자 리뷰 1,000건 이상인 곳만 실었습니다. 어디에나 있는 전국 프랜차이즈는 제외했습니다. <span class="criteria-date">2026년 12월 18일 기준</span></p>
+    <p class="status-legend" id="status-legend"></p>
   </header>
 
   <section class="region-gate" id="region-gate" aria-labelledby="gate-title">
@@ -4944,6 +4978,224 @@ var query = "";
 function esc(s){
   return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
 }
+/* ---------- 영업 상태 ----------
+   등록된 영업시간 문자열을 지금 한국 시간 기준으로 해석한다.
+   네이버 실시간 정보가 아니므로 임시휴무·당일 시간 변경은 반영되지 않는다.
+   순서: 영업 중 → 곧 마감 → 주문 마감 → 브레이크타임 → 오픈 전
+         → 영업시간 확인 불가 → 오늘 영업 종료 → 오늘 휴무 */
+var DAY_ORDER = {"월":0,"화":1,"수":2,"목":3,"금":4,"토":5,"일":6};
+var DAY_NAMES = ["일","월","화","수","목","금","토"]; /* Date.getDay() 순서 */
+function toMin(t){
+  var a = t.split(":");
+  return parseInt(a[0], 10) * 60 + parseInt(a[1], 10);
+}
+function fmtMin(m){
+  m = ((m % 1440) + 1440) % 1440;
+  var h = Math.floor(m / 60), mm = m % 60;
+  return (h < 10 ? "0" : "") + h + ":" + (mm < 10 ? "0" : "") + mm;
+}
+function daySet(spec){
+  var set = {}, i;
+  if (!spec || spec === "매일"){
+    for (i = 0; i < 7; i++) set[i] = true;
+    return set;
+  }
+  if (spec === "평일"){
+    [1,2,3,4,5].forEach(function(d){ set[d] = true; });
+    return set;
+  }
+  spec.split("·").forEach(function(tok){
+    if (tok.indexOf("–") !== -1){
+      var a = DAY_ORDER[tok.charAt(0)], b = DAY_ORDER[tok.charAt(2)];
+      for (var o = a; o <= b; o++) set[(o + 1) % 7] = true;
+    } else if (DAY_ORDER.hasOwnProperty(tok)){
+      set[(DAY_ORDER[tok] + 1) % 7] = true;
+    }
+  });
+  return set;
+}
+function parseHours(hours){
+  var sched = [], i;
+  for (i = 0; i < 7; i++)
+    sched.push({open:null, close:null, breaks:[], lastOrder:null, holiday:false, unknown:false});
+  if (!hours || hours === "확인 불가"){
+    sched.forEach(function(s){ s.unknown = true; });
+    return sched;
+  }
+  var mains = [], breaks = [], lasts = [], overrides = [];
+  hours.split(", ").forEach(function(seg){
+    var paren = seg.match(/\(([^)]*)\)/);
+    var extra = paren ? paren[1] : "";
+    var main = seg.replace(/\([^)]*\)/, "").trim();
+    var range = main.match(/(\d{1,2}:\d{2})–(\d{1,2}:\d{2})/);
+    if (range && main.indexOf("브레이크") === -1){
+      var spec = main.replace(range[0], "").trim();
+      var days = spec === "그 외" ? null : daySet(spec);
+      var open = toMin(range[1]), close = toMin(range[2]);
+      if (close <= open) close += 1440; /* 17:00–01:00 같은 심야 영업 */
+      mains.push({days:days, open:open, close:close});
+      var eb = extra.match(/브레이크\s*(\d{1,2}:\d{2})–(\d{1,2}:\d{2})/);
+      if (eb) breaks.push({days:days, start:toMin(eb[1]), end:toMin(eb[2])});
+      var el = extra.match(/(?:라스트오더|마지막 주문)\s*(\d{1,2}:\d{2})/);
+      if (el) lasts.push({days:days, time:toMin(el[1])});
+      var eo = extra.match(/([월화수목금토일])\s*(\d{1,2}:\d{2})부터/);
+      if (eo) overrides.push({day:(DAY_ORDER[eo[1]] + 1) % 7, open:toMin(eo[2])});
+      return;
+    }
+    if (main.indexOf("브레이크") !== -1 && range){
+      var bspec = main.replace("브레이크", "").replace(range[0], "").trim();
+      breaks.push({days:bspec ? daySet(bspec) : null, start:toMin(range[1]), end:toMin(range[2])});
+      return;
+    }
+    var last = main.match(/(?:마지막 주문|라스트오더)\s*(\d{1,2}:\d{2})/);
+    if (last){ lasts.push({days:null, time:toMin(last[1])}); return; }
+    if (main.indexOf("휴무") !== -1){
+      if (main.indexOf("비정기") !== -1) return;
+      var hdays = daySet(main.replace("휴무", "").trim());
+      Object.keys(hdays).forEach(function(d){ sched[d].holiday = true; });
+      return;
+    }
+    if (main.indexOf("확인 불가") !== -1){
+      var udays = daySet(main.replace("확인 불가", "").trim());
+      Object.keys(udays).forEach(function(d){ sched[d].unknown = true; });
+    }
+  });
+  function applyMain(m, days){
+    Object.keys(days).forEach(function(d){
+      sched[d].open = m.open;
+      sched[d].close = m.close;
+    });
+  }
+  mains.forEach(function(m){ if (m.days) applyMain(m, m.days); });
+  mains.forEach(function(m){
+    if (m.days) return;
+    var rest = {};
+    for (var d = 0; d < 7; d++)
+      if (sched[d].open === null && !sched[d].holiday && !sched[d].unknown) rest[d] = true;
+    m.days = rest;
+    applyMain(m, rest);
+  });
+  overrides.forEach(function(o){ sched[o.day].open = o.open; });
+  breaks.forEach(function(b){
+    var days = b.days || daySet("매일");
+    Object.keys(days).forEach(function(d){ sched[d].breaks.push(b); });
+  });
+  lasts.forEach(function(l){
+    var days = l.days || daySet("매일");
+    Object.keys(days).forEach(function(d){
+      var t = l.time;
+      if (sched[d].open !== null && t < sched[d].open) t += 1440;
+      sched[d].lastOrder = t;
+    });
+  });
+  return sched;
+}
+function koreaNow(){
+  try {
+    var parts = {};
+    new Intl.DateTimeFormat("en-US", {
+      timeZone:"Asia/Seoul", weekday:"short", month:"numeric", day:"numeric",
+      hour:"2-digit", minute:"2-digit", hourCycle:"h23"
+    }).formatToParts(new Date()).forEach(function(p){ parts[p.type] = p.value; });
+    var day = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].indexOf(parts.weekday);
+    var hour = parseInt(parts.hour, 10) % 24, minute = parseInt(parts.minute, 10);
+    return {
+      day:day, minutes:hour * 60 + minute,
+      label:parts.month + "월 " + parts.day + "일 " + DAY_NAMES[day] + "요일 " + fmtMin(hour * 60 + minute)
+    };
+  } catch (e) {
+    var n = new Date();
+    return {
+      day:n.getDay(), minutes:n.getHours() * 60 + n.getMinutes(),
+      label:(n.getMonth() + 1) + "월 " + n.getDate() + "일 " + DAY_NAMES[n.getDay()] + "요일 " + fmtMin(n.getHours() * 60 + n.getMinutes())
+    };
+  }
+}
+var currentNow = koreaNow();
+function nextOpen(sched, day){
+  for (var d = 1; d <= 7; d++){
+    var s = sched[(day + d) % 7];
+    if (s.open !== null && !s.holiday)
+      return {
+        sortKey:d * 1440 + s.open,
+        label:(d === 1 ? "내일 " : DAY_NAMES[(day + d) % 7] + "요일 ") + fmtMin(s.open) + "부터"
+      };
+  }
+  return {sortKey:99999, label:""};
+}
+function statusOf(p){
+  if (!p._sched) p._sched = parseHours(p.hours);
+  var sched = p._sched, day = currentNow.day, mins = currentNow.minutes;
+  /* 어제 시작해 자정을 넘긴 영업 (예: 17:00–01:00) */
+  var y = sched[(day + 6) % 7];
+  if (y.open !== null && !y.holiday && y.close > 1440 && mins < y.close - 1440){
+    var leftY = y.close - 1440 - mins;
+    if (leftY <= 60)
+      return {key:"soon", rank:1, cls:"st-warn", dot:"dot-warn", label:"곧 마감",
+              detail:fmtMin(y.close) + "까지", sortKey:leftY};
+    return {key:"open", rank:0, cls:"st-open", dot:"dot-open", label:"영업 중",
+            detail:fmtMin(y.close) + "까지", sortKey:0};
+  }
+  var t = sched[day];
+  if (t.unknown && t.open === null)
+    return {key:"unknown", rank:5, cls:"st-unknown", dot:"dot-off",
+            label:"영업시간 확인 불가", detail:"", sortKey:0};
+  if (t.holiday || t.open === null){
+    var nx = nextOpen(sched, day);
+    return {key:"holiday", rank:7, cls:"st-off", dot:"dot-off", label:"오늘 휴무",
+            detail:nx.label, sortKey:nx.sortKey};
+  }
+  if (mins < t.open)
+    return {key:"before", rank:4, cls:"st-warn", dot:"dot-warn", label:"오픈 전",
+            detail:"오늘 " + fmtMin(t.open) + "부터", sortKey:t.open - mins};
+  if (mins >= t.close){
+    var nx2 = nextOpen(sched, day);
+    return {key:"closed", rank:6, cls:"st-off", dot:"dot-off", label:"오늘 영업 종료",
+            detail:nx2.label, sortKey:nx2.sortKey};
+  }
+  for (var i = 0; i < t.breaks.length; i++){
+    var b = t.breaks[i];
+    if (mins >= b.start && mins < b.end)
+      return {key:"break", rank:3, cls:"st-warn", dot:"dot-warn", label:"브레이크타임",
+              detail:fmtMin(b.end) + "부터 영업", sortKey:b.end - mins};
+  }
+  if (t.lastOrder !== null && mins >= t.lastOrder)
+    return {key:"lastorder", rank:2, cls:"st-warn", dot:"dot-warn", label:"주문 마감",
+            detail:fmtMin(t.close) + "까지 영업", sortKey:t.close - mins};
+  var left = t.close - mins;
+  if (t.lastOrder !== null && t.lastOrder - mins <= 30)
+    return {key:"soon", rank:1, cls:"st-warn", dot:"dot-warn", label:"주문 마감 임박",
+            detail:fmtMin(t.lastOrder) + "까지 주문", sortKey:t.lastOrder - mins};
+  if (left <= 60)
+    return {key:"soon", rank:1, cls:"st-warn", dot:"dot-warn", label:"곧 마감",
+            detail:fmtMin(t.close) + "까지", sortKey:left};
+  var detail = fmtMin(t.close) + "까지";
+  if (t.lastOrder !== null) detail += " · 주문 " + fmtMin(t.lastOrder) + "까지";
+  t.breaks.forEach(function(br){
+    if (br.start > mins && br.start - mins <= 60)
+      detail += " · " + fmtMin(br.start) + " 브레이크";
+  });
+  return {key:"open", rank:0, cls:"st-open", dot:"dot-open", label:"영업 중",
+          detail:detail, sortKey:0};
+}
+function statusBadge(st){
+  return '<span class="status ' + st.cls + '"><span class="dot ' + st.dot + '" aria-hidden="true"></span>'
+    + esc(st.label) + "</span>";
+}
+function renderLegend(){
+  document.getElementById("status-legend").innerHTML =
+    '<span class="lg"><span class="dot dot-open" aria-hidden="true"></span>영업 중</span>'
+    + '<span class="lg"><span class="dot dot-warn" aria-hidden="true"></span>곧 마감·주문 마감·브레이크·오픈 전</span>'
+    + '<span class="lg"><span class="dot dot-off" aria-hidden="true"></span>종료·휴무</span>'
+    + '<span class="legend-note">' + esc(currentNow.label) + " 기준 · 영업 중인 곳부터 보여드립니다 · 등록 영업시간 기준이라 임시휴무는 다를 수 있어요</span>";
+}
+function findPlace(key){
+  var found = null;
+  PLACES.forEach(function(p){ if (!found && p.name === key) found = p; });
+  if (!found) PLACES.forEach(function(p){ if (!found && p.name.indexOf(key) === 0) found = p; });
+  return found;
+}
+
 function regionLabel(p){ return p.region; }
 function matchesRegion(p, r){
   if (!r || r === "전체 지역") return true;
@@ -4985,29 +5237,45 @@ function scrollToListTop(){
 
 /* quick picks */
 var quickGrid = document.getElementById("quick-grid");
-var quickSeen = {};
-QUICK.forEach(function(group){
-  var section = document.createElement("div");
-  section.className = "quick-region";
-  section.dataset.region = group.region;
-  var rows = group.rows.map(function(row){
-    /* each place appears once in the whole quick list, first row wins */
-    var picks = row[1].filter(function(it){
-      var key = it[2] || it[0];
-      if (quickSeen[key]) return false;
-      quickSeen[key] = true;
-      return true;
-    });
-    if (!picks.length) return "";
-    var items = picks.map(function(it){
-      var label = esc(it[0]) + (it[1] ? '<span class="qm">' + esc(it[1]) + "</span>" : "");
-      return '<button type="button" data-jump="' + esc(it[2] || it[0]) + '">' + label + "</button>";
+function renderQuick(){
+  var quickSeen = {};
+  quickGrid.innerHTML = "";
+  QUICK.forEach(function(group){
+    var section = document.createElement("div");
+    section.className = "quick-region";
+    section.dataset.region = group.region;
+    var rows = group.rows.map(function(row){
+      /* each place appears once in the whole quick list, first row wins */
+      var picks = row[1].filter(function(it){
+        var key = it[2] || it[0];
+        if (quickSeen[key]) return false;
+        quickSeen[key] = true;
+        return true;
+      });
+      if (!picks.length) return "";
+      /* 영업 중인 곳을 앞에, 종료·휴무인 곳을 뒤에 둔다 */
+      picks = picks.map(function(it, i){
+        var place = findPlace(it[2] || it[0]);
+        return {it:it, i:i, st:place ? statusOf(place) : null};
+      }).sort(function(a, b){
+        var ra = a.st ? a.st.rank : 5, rb = b.st ? b.st.rank : 5;
+        return ra - rb || a.i - b.i;
+      });
+      var items = picks.map(function(x){
+        var it = x.it, st = x.st;
+        var dot = st ? '<span class="dot ' + st.dot + '" aria-hidden="true"></span>' : "";
+        var label = dot + esc(it[0]) + (it[1] ? '<span class="qm">' + esc(it[1]) + "</span>" : "");
+        var off = st && st.rank >= 6 ? ' class="is-off"' : "";
+        var aria = st ? ' aria-label="' + esc(it[0] + " · " + st.label + (st.detail ? " · " + st.detail : "")) + '"' : "";
+        return '<button type="button"' + off + aria + ' data-jump="' + esc(it[2] || it[0]) + '">' + label + "</button>";
+      }).join("");
+      return '<div class="quick-item"><span class="k">' + esc(row[0]) + '</span><span class="v">' + items + "</span></div>";
     }).join("");
-    return '<div class="quick-item"><span class="k">' + esc(row[0]) + '</span><span class="v">' + items + "</span></div>";
-  }).join("");
-  section.innerHTML = '<div class="quick-region-head"><span class="r">' + esc(group.region) + '</span><span class="note">' + esc(group.note) + "</span></div>" + rows;
-  quickGrid.appendChild(section);
-});
+    section.innerHTML = '<div class="quick-region-head"><span class="r">' + esc(group.region) + '</span><span class="note">' + esc(group.note) + "</span></div>" + rows;
+    quickGrid.appendChild(section);
+  });
+}
+renderQuick();
 
 /* filter buttons */
 function buildFilters(elId, values, countFn, getActive, setActive){
@@ -5106,6 +5374,7 @@ document.getElementById("search").addEventListener("input", function(e){
 });
 
 function cardHTML(p, idx){
+  var st = statusOf(p);
   var room = roomOf(p);
   var roomTag = (room && room.tier === 2 && p.tags.indexOf("프라이빗") === -1) ? '<span class="tag room">개별룸 있음</span>' : "";
   var tags = roomTag + p.tags.map(function(t){
@@ -5127,9 +5396,11 @@ function cardHTML(p, idx){
   var src = p.src.map(function(s){
     return '<a href="' + esc(s[1]) + '" target="_blank" rel="noopener noreferrer">' + esc(s[0]) + ' <span aria-hidden="true">↗</span></a>';
   }).join('<span class="sep">·</span>');
-  return '<article class="card" id="card-' + idx + '">'
+  return '<article class="card' + (st.rank >= 6 ? " is-off" : "") + '" id="card-' + idx + '">'
     + '<div class="card-top"><span class="chips">' + '<span class="region region-chip">' + esc(regionLabel(p)) + '</span>' + '<span class="region">' + esc(p.kind) + '</span><span class="cat">' + esc(p.cat) + '</span></span></div>'
     + '<h3><a href="' + esc(placeUrlOf(p)) + '" target="_blank" rel="noopener noreferrer" aria-label="' + esc(p.name) + ' 식당 페이지 열기">' + esc(p.name) + "</a></h3>"
+    + '<p class="status-line">' + statusBadge(st)
+    + (st.detail ? '<span class="status-detail">' + esc(st.detail) + "</span>" : "") + "</p>"
     + '<p class="evidence"><span class="label">후기 근거</span>' + p.evidence + "</p>"
     + "<dl>"
     + '<div class="row"><dt>추천메뉴</dt><dd>' + esc(p.menu) + "</dd></div>"
@@ -5168,6 +5439,11 @@ function render(){
     var hay = (x.p.name + " " + (x.p.address || "") + " " + (x.p.area || "") + " " + (x.p.note || "") + " " + ((roomOf(x.p) || {}).text || "") + " " + x.p.region + " " + x.p.kind + " " + x.p.cat + " " + x.p.menu + " " + x.p.tags.join(" ")).toLowerCase();
     return hay.indexOf(q) !== -1;
   });
+  /* 영업 중인 곳부터, 종료·휴무인 곳은 뒤로. 같은 상태끼리는 원래 순서 유지 */
+  visible.forEach(function(x){ x.st = statusOf(x.p); });
+  visible.sort(function(a, b){
+    return a.st.rank - b.st.rank || a.st.sortKey - b.st.sortKey || a.i - b.i;
+  });
   var grid = document.getElementById("grid");
   if (!visible.length){
     grid.innerHTML = '<div class="empty">조건에 맞는 곳이 없습니다.<br /><button type="button" id="reset">전체 보기</button></div>';
@@ -5186,7 +5462,8 @@ function render(){
   if (query) parts.push('"' + query + '" 검색');
   var label = parts.length ? parts.join(" · ") : "전체 보기";
   document.getElementById("count").innerHTML =
-    "<b>" + esc(label) + "</b> — " + visible.length + "곳";
+    "<b>" + esc(label) + "</b> — " + visible.length + "곳"
+    + (visible.length ? " · 지금 영업 중 <b>" + visible.filter(function(x){ return x.st.rank <= 1; }).length + "곳</b>" : "");
 }
 
 function jumpTo(idx){
@@ -5378,9 +5655,13 @@ function renderFinder(){
     if (isParty && room) score += room.tier === 2 ? 12 : (room.tier === 1 ? 5 : 0);
     /* main tag first in the list counts extra */
     if (hasTag(p, purpose.tags[0])) score += 2;
-    return {p:p, i:i, score:score, matched:matched};
+    return {p:p, i:i, score:score, matched:matched, st:statusOf(p)};
   }).filter(Boolean);
-  scored.sort(function(a, b){ return b.score - a.score || a.i - b.i; });
+  function statusBucket(st){ return st.rank <= 1 ? 0 : (st.rank >= 6 ? 2 : 1); }
+  scored.sort(function(a, b){
+    return statusBucket(a.st) - statusBucket(b.st)
+      || b.score - a.score || a.st.rank - b.st.rank || a.i - b.i;
+  });
   var top = scored.slice(0, 6);
   if (!top.length){
     box.innerHTML = '<p class="finder-hint">조건에 맞는 곳이 없습니다. 지역·종목이나 인원을 바꿔보세요.</p>';
@@ -5394,7 +5675,8 @@ function renderFinder(){
     if ((purpose.label === "회식" || purpose.label === "접대") && rm) bits.push("<b>" + esc(rm.text) + "</b>");
     bits.push(esc(stripTags(x.p.evidence)));
     return '<div class="rec">'
-      + '<div class="rec-head"><button type="button" class="rec-name" data-rec="' + x.i + '">' + esc(x.p.name) + '</button>'
+      + '<div class="rec-head"><span><button type="button" class="rec-name" data-rec="' + x.i + '">' + esc(x.p.name) + "</button>"
+      + statusBadge(x.st) + "</span>"
       + '<span class="rec-meta">' + esc(regionLabel(x.p)) + " · " + esc(x.p.kind) + " · " + esc(x.p.cat) + "</span></div>"
       + '<p class="rec-reason">' + bits.join(" · ") + "</p>"
       + "</div>";
@@ -5634,7 +5916,43 @@ document.getElementById("report-form").addEventListener("submit", function(e){
 });
 renderFinder();
 
+renderLegend();
 render();
+
+/* 분이 바뀔 때마다 영업 상태를 다시 계산한다.
+   상태가 실제로 바뀐 경우에만 목록을 다시 그려 읽던 위치를 흔들지 않는다. */
+var statusSignature = PLACES.map(function(p){ return statusOf(p).key; }).join(",");
+setInterval(function(){
+  var now = koreaNow();
+  if (now.label === currentNow.label) return;
+  currentNow = now;
+  renderLegend();
+  var sig = PLACES.map(function(p){ return statusOf(p).key; }).join(",");
+  if (sig === statusSignature) return;
+  statusSignature = sig;
+  var y = window.pageYOffset;
+  renderQuick();
+  syncGate();
+  renderFinder();
+  render();
+  var root = document.documentElement;
+  var prev = root.style.scrollBehavior;
+  root.style.scrollBehavior = "auto";
+  window.scrollTo(0, y);
+  root.style.scrollBehavior = prev;
+}, 20000);
+document.addEventListener("visibilitychange", function(){
+  if (document.hidden) return;
+  var now = koreaNow();
+  if (now.label === currentNow.label) return;
+  currentNow = now;
+  renderLegend();
+  statusSignature = PLACES.map(function(p){ return statusOf(p).key; }).join(",");
+  renderQuick();
+  syncGate();
+  renderFinder();
+  render();
+});
 </script>
 </body>
 </html>
