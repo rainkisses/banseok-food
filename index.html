@@ -74,6 +74,8 @@
   .criteria b{color:var(--green-deep);font-weight:800}
   .criteria[hidden]{display:none}
   .criteria-date{color:var(--ink-3);font-size:12.5px;white-space:nowrap}
+  .status-legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin:12px 0 0;padding:0;list-style:none;color:var(--ink-2);font-size:13px;font-weight:700}
+  .status-legend li{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
 
   /* ---------- 영업 상태 ---------- */
   .dot{flex:none;width:9px;height:9px;border-radius:999px;background:var(--grey-dot);display:inline-block}
@@ -396,6 +398,15 @@
   <header>
     <h1>반석역 인근 등 주변<br /><span class="accent">맛집·카페 리스트 165곳</span></h1>
     <p class="criteria" id="criteria"><b>선정 기준</b> · 네이버 평점 4.5 이상·리뷰 100건 이상, 타 플랫폼(구글·맛플 등) 평점 4.3 이상·평가 100건 이상, 또는 네이버 방문자 리뷰 1,000건 이상인 곳만 실었습니다. 어디에나 있는 전국 프랜차이즈는 제외했습니다. <span class="criteria-date">2026년 12월 18일 기준</span></p>
+    <ul class="status-legend" aria-label="영업 상태 범례">
+      <li><span class="dot dot-open"></span>영업중</li>
+      <li><span class="dot dot-lastorder"></span>라스트오더 끝</li>
+      <li><span class="dot dot-break"></span>브레이크타임</li>
+      <li><span class="dot dot-before"></span>영업전</li>
+      <li><span class="dot dot-closed"></span>영업종료</li>
+      <li><span class="dot dot-holiday"></span>휴무</li>
+      <li><span class="dot dot-unknown"></span>확인불가</li>
+    </ul>
     <div class="install-row" id="install-row" hidden>
       <button type="button" class="install-btn" id="install-btn">앱으로 설치</button>
       <p class="install-hint" id="install-hint" hidden>브라우저 메뉴(⋮)에서 ‘앱 설치’ 또는 ‘홈 화면에 추가’를 눌러 주세요.</p>
