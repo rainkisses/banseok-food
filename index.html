@@ -73,6 +73,7 @@
   .dot-lastorder{background:var(--red)}
   .dot-break{background:var(--purple-dot)}
   .dot-closed{background:var(--closed-dot)}
+  .dot-unknown{background:transparent;border:1.5px dashed var(--amber);width:7px;height:7px}
   .status{
     display:inline-flex;align-items:center;gap:6px;white-space:nowrap;
     font-size:13px;font-weight:800;border-radius:999px;padding:4px 11px;
@@ -82,6 +83,7 @@
   .st-lastorder{color:var(--red);background:var(--red-soft)}
   .st-break{color:var(--purple);background:var(--purple-soft)}
   .st-closed{color:var(--closed);background:var(--closed-soft)}
+  .st-unknown{color:var(--amber);background:var(--amber-soft)}
   .status-line{display:flex;flex-wrap:wrap;align-items:center;gap:6px 9px;margin-top:10px}
   .status-detail{color:var(--ink-2);font-size:13.5px;font-weight:600}
   .card.is-off{background:var(--surface-2)}
@@ -4992,8 +4994,8 @@ function esc(s){
 /* ---------- 영업 상태 ----------
    등록된 영업시간 문자열을 지금 한국 시간 기준으로 해석한다.
    네이버 실시간 정보가 아니므로 임시휴무·당일 시간 변경은 반영되지 않는다.
-   상태는 4종만: 영업 중 → 라스트오더 끝 → 브레이크타임 → 영업 종료.
-   영업시간을 모르는 곳은 상태 배지를 표시하지 않는다. */
+   상태는 5종만: 영업 중 → 라스트오더 끝 → 브레이크타임 → 영업 종료 → 확인불가.
+   영업시간을 모르는 곳은 확인불가로 표시한다. */
 var DAY_ORDER = {"월":0,"화":1,"수":2,"목":3,"금":4,"토":5,"일":6};
 var DAY_NAMES = ["일","월","화","수","목","금","토"]; /* Date.getDay() 순서 */
 function toMin(t){
@@ -5164,7 +5166,7 @@ function statusOf(p){
   }
   var t = sched[day];
   if (t.unknown && t.open === null)
-    return {key:"unknown", rank:4, cls:"", dot:"", label:"", detail:"", sortKey:0};
+    return {key:"unknown", rank:4, cls:"st-unknown", dot:"dot-unknown", label:"확인불가", detail:"", sortKey:0};
   if (t.holiday || t.open === null){
     var nx = nextOpen(sched, day);
     return closed(nx.label, nx.sortKey);
@@ -5194,7 +5196,7 @@ function statusOf(p){
           detail:detail, sortKey:0};
 }
 function statusBadge(st){
-  if (!st || st.key === "unknown") return "";
+  if (!st) return "";
   return '<span class="status ' + st.cls + '"><span class="dot ' + st.dot + '" aria-hidden="true"></span>'
     + esc(st.label) + "</span>";
 }
@@ -5204,6 +5206,7 @@ function renderLegend(){
     + '<span class="lg"><span class="dot dot-lastorder" aria-hidden="true"></span>라스트오더 끝</span>'
     + '<span class="lg"><span class="dot dot-break" aria-hidden="true"></span>브레이크타임</span>'
     + '<span class="lg"><span class="dot dot-closed" aria-hidden="true"></span>영업 종료</span>'
+    + '<span class="lg"><span class="dot dot-unknown" aria-hidden="true"></span>확인불가</span>'
     + '<span class="legend-note">' + esc(currentNow.label) + " 기준 · 영업 중인 곳부터 보여드립니다 · 등록 영업시간 기준이라 임시휴무는 다를 수 있어요</span>";
 }
 function findPlace(key){
@@ -5280,10 +5283,10 @@ function renderQuick(){
       });
       var items = picks.map(function(x){
         var it = x.it, st = x.st;
-        var dot = st && st.key !== "unknown" ? '<span class="dot ' + st.dot + '" aria-hidden="true"></span>' : "";
+        var dot = st ? '<span class="dot ' + st.dot + '" aria-hidden="true"></span>' : "";
         var label = dot + esc(it[0]) + (it[1] ? '<span class="qm">' + esc(it[1]) + "</span>" : "");
         var off = st && st.key === "closed" ? ' class="is-off"' : "";
-        var aria = st && st.key !== "unknown" ? ' aria-label="' + esc(it[0] + " · " + st.label + (st.detail ? " · " + st.detail : "")) + '"' : "";
+        var aria = st ? ' aria-label="' + esc(it[0] + " · " + st.label + (st.detail ? " · " + st.detail : "")) + '"' : "";
         return '<button type="button"' + off + aria + ' data-jump="' + esc(it[2] || it[0]) + '">' + label + "</button>";
       }).join("");
       return '<div class="quick-item"><span class="k">' + esc(row[0]) + '</span><span class="v">' + items + "</span></div>";
@@ -5416,7 +5419,7 @@ function cardHTML(p, idx){
   return '<article class="card' + (st.key === "closed" ? " is-off" : "") + '" id="card-' + idx + '">'
     + '<div class="card-top"><span class="chips">' + '<span class="region region-chip">' + esc(regionLabel(p)) + '</span>' + '<span class="region">' + esc(p.kind) + '</span><span class="cat">' + esc(p.cat) + '</span></span></div>'
     + '<h3><a href="' + esc(placeUrlOf(p)) + '" target="_blank" rel="noopener noreferrer" aria-label="' + esc(p.name) + ' 식당 페이지 열기">' + esc(p.name) + "</a></h3>"
-    + (st.key === "unknown" ? "" : '<p class="status-line">' + statusBadge(st)
+    + ('<p class="status-line">' + statusBadge(st)
       + (st.detail ? '<span class="status-detail">' + esc(st.detail) + "</span>" : "") + "</p>")
     + '<p class="evidence"><span class="label">후기 근거</span>' + p.evidence + "</p>"
     + "<dl>"
