@@ -67,7 +67,6 @@
     margin:16px 0 0;font-size:13.5px;font-weight:700;color:var(--ink-2);
   }
   .status-legend .lg{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
-  .status-legend .legend-note{color:var(--ink-3);font-size:12.5px;font-weight:600}
   .dot{flex:none;width:9px;height:9px;border-radius:999px;background:var(--grey-dot);display:inline-block}
   .dot-open{background:var(--green)}
   .dot-lastorder{background:var(--red)}
@@ -5206,8 +5205,7 @@ function renderLegend(){
     + '<span class="lg"><span class="dot dot-lastorder" aria-hidden="true"></span>라스트오더 끝</span>'
     + '<span class="lg"><span class="dot dot-break" aria-hidden="true"></span>브레이크타임</span>'
     + '<span class="lg"><span class="dot dot-closed" aria-hidden="true"></span>영업 종료</span>'
-    + '<span class="lg"><span class="dot dot-unknown" aria-hidden="true"></span>확인불가</span>'
-    + '<span class="legend-note">' + esc(currentNow.label) + " 기준 · 영업 중인 곳부터 보여드립니다 · 등록 영업시간 기준이라 임시휴무는 다를 수 있어요</span>";
+    + '<span class="lg"><span class="dot dot-unknown" aria-hidden="true"></span>확인불가</span>';
 }
 function findPlace(key){
   var found = null;
