@@ -64,6 +64,7 @@
   header{padding:44px 0 8px}
   h1{font-size:clamp(32px,6vw,52px);line-height:1.12;letter-spacing:-.03em;margin:0 0 12px;font-weight:800}
   h1 .accent{color:var(--green)}
+  .install-row[hidden]{display:none!important}
   .install-row{margin-top:14px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
   .install-btn{appearance:none;border:0;cursor:pointer;background:var(--green);color:#fff;
     font:inherit;font-weight:700;font-size:14.5px;padding:10px 18px;border-radius:999px;
@@ -6005,14 +6006,16 @@ document.addEventListener("visibilitychange", function(){
 (function(){
   if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) {
     window.addEventListener("load", function(){
-      navigator.serviceWorker.register("sw.js").catch(function(){});
+      navigator.serviceWorker.register("sw.js").then(function(reg){ reg.update(); document.addEventListener("visibilitychange",function(){ if(!document.hidden) reg.update(); }); }).catch(function(){});
+      var refreshing=false; navigator.serviceWorker.addEventListener("controllerchange",function(){ if(refreshing) return; refreshing=true; location.reload(); });
     });
   }
   var row=document.getElementById("install-row");
   var btn=document.getElementById("install-btn");
   var hint=document.getElementById("install-hint");
-  var standalone=window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone===true;
-  if (standalone || !row || !btn) return;
+  var standalone=["standalone","fullscreen","minimal-ui","window-controls-overlay"].some(function(m){return window.matchMedia("(display-mode: "+m+")").matches;}) || window.navigator.standalone===true || document.referrer.indexOf("android-app://")===0;
+  if (standalone) { if(row) row.hidden=true; return; }
+  if (!row || !btn) return;
   row.hidden=false;
   var deferred=window.__bip||null; if(deferred) hint.hidden=true;
   window.addEventListener("beforeinstallprompt",function(e){
