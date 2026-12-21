@@ -12,14 +12,14 @@
     --bg:#f4f6f3; --surface:#ffffff; --surface-2:#eef2ec;
     --ink:#17211a; --ink-2:#4c5a50; --ink-3:#7c8a7f;
     --line:#dde4db; --green:#0d7a4a; --green-deep:#0a5c38; --green-soft:#e2f1e8;
-    --red:#d6452c; --red-soft:#fbe9e4; --amber:#9a6a12; --amber-soft:#f7ecd2;
-    --orange:#c2610a; --orange-dot:#e07b1f; --orange-soft:#fbeedd;
+    --red:#b3271a; --red-soft:#fbe9e4; --amber:#9a6a12; --amber-soft:#f7ecd2;
+    --orange:#96490a; --orange-dot:#d96f12; --orange-soft:#fbeedd;
     --grey-dot:#9aa39c; --grey-soft:#e8ece8;
-    --yellow:#8a6d00; --yellow-dot:#d9a400; --yellow-soft:#fbf0c8;
+    --yellow:#665000; --yellow-dot:#b98a00; --yellow-soft:#fbf0c8;
     --purple:#6d28a8; --purple-dot:#8b46c7; --purple-soft:#f0e6fa;
     --blue:#1d5fc4; --blue-dot:#2f7de1; --blue-soft:#e3eefc;
     --closed:#4b5563; --closed-dot:#4b5563; --closed-soft:#e5e7eb;
-    --holiday:#7c8a7f; --holiday-dot:#b6beb8; --holiday-soft:#f1f3f1;
+    --holiday:#5c4630; --holiday-dot:#8a6a48; --holiday-soft:#f3ece2;
     --chip:#eef2ec; --shadow:0 1px 2px rgba(23,33,26,.05),0 8px 24px -18px rgba(23,33,26,.35);
   }
   @media (prefers-color-scheme: dark){
@@ -34,7 +34,7 @@
       --purple:#c99af0; --purple-dot:#a86fe0; --purple-soft:#2e213d;
       --blue:#8ab8f5; --blue-dot:#5b9bf0; --blue-soft:#1d2c42;
       --closed:#c3cbd4; --closed-dot:#9aa7b4; --closed-soft:#2b323a;
-      --holiday:#8b9a8e; --holiday-dot:#5f6d62; --holiday-soft:#222a24;
+      --holiday:#d8bfa4; --holiday-dot:#b08d63; --holiday-soft:#2e2820;
       --chip:#242e27; --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px -18px rgba(0,0,0,.7);
     }
   }
@@ -70,28 +70,18 @@
   .status-legend .legend-note{color:var(--ink-3);font-size:12.5px;font-weight:600}
   .dot{flex:none;width:9px;height:9px;border-radius:999px;background:var(--grey-dot);display:inline-block}
   .dot-open{background:var(--green)}
-  .dot-lastsoon{background:var(--yellow-dot)}
-  .dot-soon{background:var(--orange-dot)}
   .dot-lastorder{background:var(--red)}
   .dot-break{background:var(--purple-dot)}
-  .dot-before{background:var(--blue-dot)}
   .dot-closed{background:var(--closed-dot)}
-  .dot-holiday{background:transparent;border:2px solid var(--holiday-dot)}
-  .dot-unknown{background:transparent;border:2px dashed var(--grey-dot)}
   .status{
     display:inline-flex;align-items:center;gap:6px;white-space:nowrap;
     font-size:13px;font-weight:800;border-radius:999px;padding:4px 11px;
   }
   .status .dot{width:8px;height:8px}
   .st-open{color:var(--green-deep);background:var(--green-soft)}
-  .st-lastsoon{color:var(--yellow);background:var(--yellow-soft)}
-  .st-soon{color:var(--orange);background:var(--orange-soft)}
   .st-lastorder{color:var(--red);background:var(--red-soft)}
   .st-break{color:var(--purple);background:var(--purple-soft)}
-  .st-before{color:var(--blue);background:var(--blue-soft)}
   .st-closed{color:var(--closed);background:var(--closed-soft)}
-  .st-holiday{color:var(--holiday);background:var(--holiday-soft)}
-  .st-unknown{color:var(--ink-2);background:transparent;border:1px dashed var(--line);padding:3px 10px}
   .status-line{display:flex;flex-wrap:wrap;align-items:center;gap:6px 9px;margin-top:10px}
   .status-detail{color:var(--ink-2);font-size:13.5px;font-weight:600}
   .card.is-off{background:var(--surface-2)}
@@ -5002,13 +4992,16 @@ function esc(s){
 /* ---------- 영업 상태 ----------
    등록된 영업시간 문자열을 지금 한국 시간 기준으로 해석한다.
    네이버 실시간 정보가 아니므로 임시휴무·당일 시간 변경은 반영되지 않는다.
-   순서: 영업 중 → 곧 마감 → 주문 마감 → 브레이크타임 → 오픈 전
-         → 영업시간 확인 불가 → 오늘 영업 종료 → 오늘 휴무 */
+   상태는 4종만: 영업 중 → 라스트오더 끝 → 브레이크타임 → 영업 종료.
+   영업시간을 모르는 곳은 상태 배지를 표시하지 않는다. */
 var DAY_ORDER = {"월":0,"화":1,"수":2,"목":3,"금":4,"토":5,"일":6};
 var DAY_NAMES = ["일","월","화","수","목","금","토"]; /* Date.getDay() 순서 */
 function toMin(t){
   var a = t.split(":");
   return parseInt(a[0], 10) * 60 + parseInt(a[1], 10);
+}
+function fmtClose(m){
+  return m === 1440 ? "자정" : fmtMin(m);
 }
 function fmtMin(m){
   m = ((m % 1440) + 1440) % 1440;
@@ -5017,12 +5010,17 @@ function fmtMin(m){
 }
 function daySet(spec){
   var set = {}, i;
+  if (spec) spec = spec.replace(/요일/g, "").trim();
   if (!spec || spec === "매일"){
     for (i = 0; i < 7; i++) set[i] = true;
     return set;
   }
   if (spec === "평일"){
     [1,2,3,4,5].forEach(function(d){ set[d] = true; });
+    return set;
+  }
+  if (spec === "주말"){
+    [6,0].forEach(function(d){ set[d] = true; });
     return set;
   }
   spec.split("·").forEach(function(tok){
@@ -5064,8 +5062,12 @@ function parseHours(hours){
       return;
     }
     if (main.indexOf("브레이크") !== -1 && range){
-      var bspec = main.replace("브레이크", "").replace(range[0], "").trim();
-      breaks.push({days:bspec ? daySet(bspec) : null, start:toMin(range[1]), end:toMin(range[2])});
+      var brest = main.replace("브레이크", "").trim();
+      var bre = /(평일|주말|매일|[월화수목금토일](?:[·–][월화수목금토일])*)?\s*(\d{1,2}:\d{2})–(\d{1,2}:\d{2})/g;
+      var bm;
+      while ((bm = bre.exec(brest)) !== null){
+        breaks.push({days:bm[1] ? daySet(bm[1]) : null, start:toMin(bm[2]), end:toMin(bm[3])});
+      }
       return;
     }
     var last = main.match(/(?:마지막 주문|라스트오더)\s*(\d{1,2}:\d{2})/);
@@ -5147,51 +5149,43 @@ function nextOpen(sched, day){
 function statusOf(p){
   if (!p._sched) p._sched = parseHours(p.hours);
   var sched = p._sched, day = currentNow.day, mins = currentNow.minutes;
+  function closed(detail, sortKey){
+    return {key:"closed", rank:3, cls:"st-closed", dot:"dot-closed", label:"영업 종료",
+            detail:detail || "", sortKey:sortKey || 0};
+  }
   /* 어제 시작해 자정을 넘긴 영업 (예: 17:00–01:00) */
   var y = sched[(day + 6) % 7];
   if (y.open !== null && !y.holiday && y.close > 1440 && mins < y.close - 1440){
-    var leftY = y.close - 1440 - mins;
-    if (leftY <= 60)
-      return {key:"soon", rank:1, cls:"st-soon", dot:"dot-soon", label:"곧 마감",
-              detail:fmtMin(y.close) + "까지", sortKey:leftY};
+    if (y.lastOrder !== null && mins + 1440 >= y.lastOrder)
+      return {key:"lastorder", rank:1, cls:"st-lastorder", dot:"dot-lastorder", label:"라스트오더 끝",
+              detail:fmtClose(y.close) + "까지 영업", sortKey:y.close - 1440 - mins};
     return {key:"open", rank:0, cls:"st-open", dot:"dot-open", label:"영업 중",
-            detail:fmtMin(y.close) + "까지", sortKey:0};
+            detail:fmtClose(y.close) + "까지", sortKey:0};
   }
   var t = sched[day];
   if (t.unknown && t.open === null)
-    return {key:"unknown", rank:5, cls:"st-unknown", dot:"dot-unknown",
-            label:"영업시간 확인 불가", detail:"", sortKey:0};
+    return {key:"unknown", rank:4, cls:"", dot:"", label:"", detail:"", sortKey:0};
   if (t.holiday || t.open === null){
     var nx = nextOpen(sched, day);
-    return {key:"holiday", rank:7, cls:"st-holiday", dot:"dot-holiday", label:"오늘 휴무",
-            detail:nx.label, sortKey:nx.sortKey};
+    return closed(nx.label, nx.sortKey);
   }
   if (mins < t.open)
-    return {key:"before", rank:4, cls:"st-before", dot:"dot-before", label:"오픈 전",
-            detail:"오늘 " + fmtMin(t.open) + "부터", sortKey:t.open - mins};
+    return closed("오늘 " + fmtMin(t.open) + "부터", t.open - mins);
   if (mins >= t.close){
     var nx2 = nextOpen(sched, day);
-    return {key:"closed", rank:6, cls:"st-closed", dot:"dot-closed", label:"오늘 영업 종료",
-            detail:nx2.label, sortKey:nx2.sortKey};
+    return closed(nx2.label, nx2.sortKey);
   }
   for (var i = 0; i < t.breaks.length; i++){
     var b = t.breaks[i];
     if (mins >= b.start && mins < b.end)
-      return {key:"break", rank:3, cls:"st-break", dot:"dot-break", label:"브레이크타임",
+      return {key:"break", rank:2, cls:"st-break", dot:"dot-break", label:"브레이크타임",
               detail:fmtMin(b.end) + "부터 영업", sortKey:b.end - mins};
   }
   if (t.lastOrder !== null && mins >= t.lastOrder)
-    return {key:"lastorder", rank:2, cls:"st-lastorder", dot:"dot-lastorder", label:"주문 마감",
-            detail:fmtMin(t.close) + "까지 영업", sortKey:t.close - mins};
-  var left = t.close - mins;
-  if (t.lastOrder !== null && t.lastOrder - mins <= 30)
-    return {key:"lastsoon", rank:1, cls:"st-lastsoon", dot:"dot-lastsoon", label:"주문 마감 임박",
-            detail:fmtMin(t.lastOrder) + "까지 주문", sortKey:t.lastOrder - mins};
-  if (left <= 60)
-    return {key:"soon", rank:1, cls:"st-soon", dot:"dot-soon", label:"곧 마감",
-            detail:fmtMin(t.close) + "까지", sortKey:left};
-  var detail = fmtMin(t.close) + "까지";
-  if (t.lastOrder !== null) detail += " · 주문 " + fmtMin(t.lastOrder) + "까지";
+    return {key:"lastorder", rank:1, cls:"st-lastorder", dot:"dot-lastorder", label:"라스트오더 끝",
+            detail:fmtClose(t.close) + "까지 영업", sortKey:t.close - mins};
+  var detail = fmtClose(t.close) + "까지";
+  if (t.lastOrder !== null) detail += " · 라스트오더 " + fmtMin(t.lastOrder);
   t.breaks.forEach(function(br){
     if (br.start > mins && br.start - mins <= 60)
       detail += " · " + fmtMin(br.start) + " 브레이크";
@@ -5200,20 +5194,16 @@ function statusOf(p){
           detail:detail, sortKey:0};
 }
 function statusBadge(st){
+  if (!st || st.key === "unknown") return "";
   return '<span class="status ' + st.cls + '"><span class="dot ' + st.dot + '" aria-hidden="true"></span>'
     + esc(st.label) + "</span>";
 }
 function renderLegend(){
   document.getElementById("status-legend").innerHTML =
     '<span class="lg"><span class="dot dot-open" aria-hidden="true"></span>영업 중</span>'
-    + '<span class="lg"><span class="dot dot-lastsoon" aria-hidden="true"></span>주문 마감 임박</span>'
-    + '<span class="lg"><span class="dot dot-soon" aria-hidden="true"></span>곧 마감</span>'
-    + '<span class="lg"><span class="dot dot-lastorder" aria-hidden="true"></span>주문 마감</span>'
+    + '<span class="lg"><span class="dot dot-lastorder" aria-hidden="true"></span>라스트오더 끝</span>'
     + '<span class="lg"><span class="dot dot-break" aria-hidden="true"></span>브레이크타임</span>'
-    + '<span class="lg"><span class="dot dot-before" aria-hidden="true"></span>오픈 전</span>'
     + '<span class="lg"><span class="dot dot-closed" aria-hidden="true"></span>영업 종료</span>'
-    + '<span class="lg"><span class="dot dot-holiday" aria-hidden="true"></span>휴무</span>'
-    + '<span class="lg"><span class="dot dot-unknown" aria-hidden="true"></span>확인 불가</span>'
     + '<span class="legend-note">' + esc(currentNow.label) + " 기준 · 영업 중인 곳부터 보여드립니다 · 등록 영업시간 기준이라 임시휴무는 다를 수 있어요</span>";
 }
 function findPlace(key){
@@ -5280,20 +5270,20 @@ function renderQuick(){
         return true;
       });
       if (!picks.length) return "";
-      /* 영업 중인 곳을 앞에, 종료·휴무인 곳을 뒤에 둔다 */
+      /* 영업 중인 곳을 앞에, 영업 종료인 곳을 뒤에 둔다 */
       picks = picks.map(function(it, i){
         var place = findPlace(it[2] || it[0]);
         return {it:it, i:i, st:place ? statusOf(place) : null};
       }).sort(function(a, b){
-        var ra = a.st ? a.st.rank : 5, rb = b.st ? b.st.rank : 5;
+        var ra = a.st ? a.st.rank : 4, rb = b.st ? b.st.rank : 4;
         return ra - rb || a.i - b.i;
       });
       var items = picks.map(function(x){
         var it = x.it, st = x.st;
-        var dot = st ? '<span class="dot ' + st.dot + '" aria-hidden="true"></span>' : "";
+        var dot = st && st.key !== "unknown" ? '<span class="dot ' + st.dot + '" aria-hidden="true"></span>' : "";
         var label = dot + esc(it[0]) + (it[1] ? '<span class="qm">' + esc(it[1]) + "</span>" : "");
-        var off = st && st.rank >= 6 ? ' class="is-off"' : "";
-        var aria = st ? ' aria-label="' + esc(it[0] + " · " + st.label + (st.detail ? " · " + st.detail : "")) + '"' : "";
+        var off = st && st.key === "closed" ? ' class="is-off"' : "";
+        var aria = st && st.key !== "unknown" ? ' aria-label="' + esc(it[0] + " · " + st.label + (st.detail ? " · " + st.detail : "")) + '"' : "";
         return '<button type="button"' + off + aria + ' data-jump="' + esc(it[2] || it[0]) + '">' + label + "</button>";
       }).join("");
       return '<div class="quick-item"><span class="k">' + esc(row[0]) + '</span><span class="v">' + items + "</span></div>";
@@ -5423,11 +5413,11 @@ function cardHTML(p, idx){
   var src = p.src.map(function(s){
     return '<a href="' + esc(s[1]) + '" target="_blank" rel="noopener noreferrer">' + esc(s[0]) + ' <span aria-hidden="true">↗</span></a>';
   }).join('<span class="sep">·</span>');
-  return '<article class="card' + (st.rank >= 6 ? " is-off" : "") + '" id="card-' + idx + '">'
+  return '<article class="card' + (st.key === "closed" ? " is-off" : "") + '" id="card-' + idx + '">'
     + '<div class="card-top"><span class="chips">' + '<span class="region region-chip">' + esc(regionLabel(p)) + '</span>' + '<span class="region">' + esc(p.kind) + '</span><span class="cat">' + esc(p.cat) + '</span></span></div>'
     + '<h3><a href="' + esc(placeUrlOf(p)) + '" target="_blank" rel="noopener noreferrer" aria-label="' + esc(p.name) + ' 식당 페이지 열기">' + esc(p.name) + "</a></h3>"
-    + '<p class="status-line">' + statusBadge(st)
-    + (st.detail ? '<span class="status-detail">' + esc(st.detail) + "</span>" : "") + "</p>"
+    + (st.key === "unknown" ? "" : '<p class="status-line">' + statusBadge(st)
+      + (st.detail ? '<span class="status-detail">' + esc(st.detail) + "</span>" : "") + "</p>")
     + '<p class="evidence"><span class="label">후기 근거</span>' + p.evidence + "</p>"
     + "<dl>"
     + '<div class="row"><dt>추천메뉴</dt><dd>' + esc(p.menu) + "</dd></div>"
@@ -5466,7 +5456,7 @@ function render(){
     var hay = (x.p.name + " " + (x.p.address || "") + " " + (x.p.area || "") + " " + (x.p.note || "") + " " + ((roomOf(x.p) || {}).text || "") + " " + x.p.region + " " + x.p.kind + " " + x.p.cat + " " + x.p.menu + " " + x.p.tags.join(" ")).toLowerCase();
     return hay.indexOf(q) !== -1;
   });
-  /* 영업 중인 곳부터, 종료·휴무인 곳은 뒤로. 같은 상태끼리는 원래 순서 유지 */
+  /* 영업 중인 곳부터, 영업 종료인 곳은 뒤로. 같은 상태끼리는 원래 순서 유지 */
   visible.forEach(function(x){ x.st = statusOf(x.p); });
   visible.sort(function(a, b){
     return a.st.rank - b.st.rank || a.st.sortKey - b.st.sortKey || a.i - b.i;
@@ -5490,7 +5480,7 @@ function render(){
   var label = parts.length ? parts.join(" · ") : "전체 보기";
   document.getElementById("count").innerHTML =
     "<b>" + esc(label) + "</b> — " + visible.length + "곳"
-    + (visible.length ? " · 지금 영업 중 <b>" + visible.filter(function(x){ return x.st.rank <= 1; }).length + "곳</b>" : "");
+    + (visible.length ? " · 지금 영업 중 <b>" + visible.filter(function(x){ return x.st.key === "open"; }).length + "곳</b>" : "");
 }
 
 function jumpTo(idx){
@@ -5684,7 +5674,7 @@ function renderFinder(){
     if (hasTag(p, purpose.tags[0])) score += 2;
     return {p:p, i:i, score:score, matched:matched, st:statusOf(p)};
   }).filter(Boolean);
-  function statusBucket(st){ return st.rank <= 1 ? 0 : (st.rank >= 6 ? 2 : 1); }
+  function statusBucket(st){ return st.key === "open" ? 0 : (st.key === "closed" || st.key === "unknown" ? 2 : 1); }
   scored.sort(function(a, b){
     return statusBucket(a.st) - statusBucket(b.st)
       || b.score - a.score || a.st.rank - b.st.rank || a.i - b.i;
