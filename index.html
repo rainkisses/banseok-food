@@ -5025,7 +5025,8 @@ function esc(s){
    상태는 7종: 영업중 · 라스트오더 끝 · 브레이크타임 · 영업전 · 영업종료 · 휴무 · 확인불가.
    오전 6시를 하루의 기준으로, 6시 이후 영업 시작 전은 영업전,
    마감 이후부터 다음 날 6시까지는 영업종료로 표시한다.
-   휴무인 날은 휴무, 영업시간을 모르는 곳은 확인불가로 표시한다. */
+   휴무인 날도 6시 전까지는 전날 기준으로 영업종료, 6시부터 휴무로 표시한다.
+   영업시간을 모르는 곳은 확인불가로 표시한다. */
 var DAY_ORDER = {"월":0,"화":1,"수":2,"목":3,"금":4,"토":5,"일":6};
 var DAY_NAMES = ["일","월","화","수","목","금","토"]; /* Date.getDay() 순서 */
 function toMin(t){
@@ -5199,6 +5200,8 @@ function statusOf(p){
     return {key:"unknown", rank:6, cls:"st-unknown", dot:"dot-unknown", label:"확인불가", detail:"", sortKey:0};
   if (t.holiday){
     var nxh = nextOpen(sched, day);
+    /* 오전 6시 전에는 전날 기준이라 당일 휴무가 아니라 영업종료 */
+    if (mins < 360) return closed(nxh.label, nxh.sortKey);
     return {key:"holiday", rank:5, cls:"st-holiday", dot:"dot-holiday", label:"휴무",
             detail:nxh.label, sortKey:nxh.sortKey};
   }
