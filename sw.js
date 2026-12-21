@@ -1,6 +1,6 @@
 /* 반석 맛집 서비스 워커 — 설치·오프라인 캐시. 자기 접두사 캐시만 지운다. */
-var CACHE = "banseok-food-v3";
-var CORE = ["", "index.html", "manifest.webmanifest", "icon.svg"].map(function (p) {
+var CACHE = "banseok-food-v4";
+var CORE = ["", "index.html", "manifest.webmanifest?v=4", "icon.svg"].map(function (p) {
   return new URL(p, self.registration.scope).href;
 });
 
