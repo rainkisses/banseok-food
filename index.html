@@ -62,11 +62,6 @@
   .criteria-date{color:var(--ink-3);font-size:12.5px;white-space:nowrap}
 
   /* ---------- 영업 상태 ---------- */
-  .status-legend{
-    display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;
-    margin:16px 0 0;font-size:13.5px;font-weight:700;color:var(--ink-2);
-  }
-  .status-legend .lg{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
   .dot{flex:none;width:9px;height:9px;border-radius:999px;background:var(--grey-dot);display:inline-block}
   .dot-open{background:var(--green)}
   .dot-lastorder{background:var(--red)}
@@ -382,7 +377,6 @@
   <header>
     <h1>반석역 인근 등 주변<br /><span class="accent">맛집·카페 리스트 165곳</span></h1>
     <p class="criteria" id="criteria"><b>선정 기준</b> · 네이버 평점 4.5 이상·리뷰 100건 이상, 타 플랫폼(구글·맛플 등) 평점 4.3 이상·평가 100건 이상, 또는 네이버 방문자 리뷰 1,000건 이상인 곳만 실었습니다. 어디에나 있는 전국 프랜차이즈는 제외했습니다. <span class="criteria-date">2026년 12월 18일 기준</span></p>
-    <p class="status-legend" id="status-legend"></p>
   </header>
 
   <section class="region-gate" id="region-gate" aria-labelledby="gate-title">
@@ -5199,14 +5193,6 @@ function statusBadge(st){
   return '<span class="status ' + st.cls + '"><span class="dot ' + st.dot + '" aria-hidden="true"></span>'
     + esc(st.label) + "</span>";
 }
-function renderLegend(){
-  document.getElementById("status-legend").innerHTML =
-    '<span class="lg"><span class="dot dot-open" aria-hidden="true"></span>영업 중</span>'
-    + '<span class="lg"><span class="dot dot-lastorder" aria-hidden="true"></span>라스트오더 끝</span>'
-    + '<span class="lg"><span class="dot dot-break" aria-hidden="true"></span>브레이크타임</span>'
-    + '<span class="lg"><span class="dot dot-closed" aria-hidden="true"></span>영업 종료</span>'
-    + '<span class="lg"><span class="dot dot-unknown" aria-hidden="true"></span>확인불가</span>';
-}
 function findPlace(key){
   var found = null;
   PLACES.forEach(function(p){ if (!found && p.name === key) found = p; });
@@ -5934,7 +5920,6 @@ document.getElementById("report-form").addEventListener("submit", function(e){
 });
 renderFinder();
 
-renderLegend();
 render();
 
 /* 분이 바뀔 때마다 영업 상태를 다시 계산한다.
@@ -5944,7 +5929,6 @@ setInterval(function(){
   var now = koreaNow();
   if (now.label === currentNow.label) return;
   currentNow = now;
-  renderLegend();
   var sig = PLACES.map(function(p){ return statusOf(p).key; }).join(",");
   if (sig === statusSignature) return;
   statusSignature = sig;
@@ -5964,7 +5948,6 @@ document.addEventListener("visibilitychange", function(){
   var now = koreaNow();
   if (now.label === currentNow.label) return;
   currentNow = now;
-  renderLegend();
   statusSignature = PLACES.map(function(p){ return statusOf(p).key; }).join(",");
   renderQuick();
   syncGate();
